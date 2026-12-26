@@ -21,15 +21,22 @@ import { ALLE, PROJEKTE } from "./_nurBildFaelle.js";
 //  · verwaltung.einsatzFreigabeZurueckziehen (« Einsatz-Freigabe-Entscheidung zurücknehmen », a un écran depuis Wily, 25.12.2026) : au catalogue 1216
 //    seulement ; un Ablauf que ce retrait vide n'existait pas : il part avec lui
 //  · verwaltung.einsatzFreigabeEntscheiden (« Einsatz-Freigabe erteilen oder ablehnen », le même Ablauf, un écran depuis le lot « Ersatz steht », 25.12.2026)
-const GESTEN_SEIT = vi.hoisted(() => ({ ohne: async (laden, seit) => {
+//  · bestaetigung.zusagen.nachziehen (« Zusagen auf den neuen Platz übernehmen », D6, 26.12.2026)
+// Et l'inverse, un seul : « Files: Lauf » (lib_files#3) était au catalogue de la référence ; ce n'est pas un geste (envoi automatique, delta 20261226011200),
+// il en est sorti le 26.12.2026. Il est remis ici, après le pas 2, tel qu'il était.
+const GESTEN_SEIT = vi.hoisted(() => ({ ohne: async (laden, seit, lauf) => {
   const m = await laden(), j = JSON.parse(JSON.stringify(m.default));
+  if (lauf) {
+    const f = j.ablaeufe.find((x) => x.id === "lib_files"); if (!f || f.schritte.length !== 2 || f.schritte.some((s) => s.titel === "Files: Lauf")) throw new Error("lib_files : 2 pas attendus, sans « Lauf »");
+    f.schritte.push({ ...f.schritte[1], nr: 3, titel: "Files: Lauf", kennung: [{ funktion_id: null, titel: "Files: Lauf" }], gesteId: "scan.src/lib/files.js:lauf", geste: "src/lib/files.js:442", schirm: "src/modules/dispoteam/components/DispoTeamPanel.jsx:463" });
+  }
   for (const g of seit) {
     const a = j.ablaeufe.filter((x) => x.schritte.some((s) => s.gesteId === g)); if (a.length !== 1) throw new Error(`${g} : ${a.length} Ablauf`);
     a[0].schritte = a[0].schritte.filter((s) => s.gesteId !== g); if (!a[0].schritte.length) j.ablaeufe = j.ablaeufe.filter((x) => x !== a[0]);
   }
   return { default: j };
 } }));
-vi.mock("../../../../ablaeufeV2_1216.gen.json", (laden) => GESTEN_SEIT.ohne(laden, ["projekte.vertragsdatenSpeichern", "verwaltung.einsatzFreigabeEntscheiden", "verwaltung.einsatzFreigabeZurueckziehen"])); vi.mock("../../../../ablaeufeKatalog1217.gen.json", (laden) => GESTEN_SEIT.ohne(laden, ["projekte.vertragsdatenSpeichern"]));
+vi.mock("../../../../ablaeufeV2_1216.gen.json", (laden) => GESTEN_SEIT.ohne(laden, ["projekte.vertragsdatenSpeichern", "verwaltung.einsatzFreigabeEntscheiden", "verwaltung.einsatzFreigabeZurueckziehen", "bestaetigung.zusagen.nachziehen"], true)); vi.mock("../../../../ablaeufeKatalog1217.gen.json", (laden) => GESTEN_SEIT.ohne(laden, ["projekte.vertragsdatenSpeichern"]));
 
 const REF = path.join(__dirname, "_nurBildRef.json");
 const SCHREIBEN = process.env.NUR_BILD_REF === "schreiben";

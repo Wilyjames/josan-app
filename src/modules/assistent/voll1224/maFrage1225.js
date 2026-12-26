@@ -126,7 +126,19 @@ export function feierabendWann(welt, jetzt = new Date()) {
   for (const d of [-1, 0]) for (const x of schichtenAm(M, berlinTagPlus(h, d))) { const u = /^(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/u.exec(x.uhrzeit || ""); if (!u) continue; const von = `${u[1].padStart(2, "0")}:${u[2]}`, bis = `${u[3].padStart(2, "0")}:${u[4]}`, n = d + (bis <= von ? 1 : 0); if (n > 0 || (n === 0 && bis > uhr)) l.push([n, bis]); }
   l.sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)); return l.length ? `${l[0][0] ? "morgen" : "heute"} um ${l[0][1]} Uhr` : null;
 }
+/** MA-3 26.12 (Rest der blinden Listen) : was die App nicht zurückholt, sagt Wily ehrlich und gibt es weiter ; eine Bitte um einen frühen Feierabend ist keine Frage nach der Uhrzeit ; mehr Leute als geplant, eine abgesagte Baustelle : das muss die Disposition wissen. */
+const VERSEHEN = re("versehen\\S*|versehntlich|falsch\\s+(?:gedrückt|getippt|geklickt)|zu\\s+früh\\s+(?:gedrückt|gemeldet|getippt)|rückgängig|zurück\\s?(?:nehmen|holen|setzen)?|storn\\S*|wieder\\s+(?:weg|raus|auf)|lösch\\S*|doch\\s+(?:nicht|kein\\S*)"), ZAHL = "zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\\d{1,2}";
+export function maRest(roh) {
+  const s = txt(roh).replace(/[?.!]+$/u, ""), hat = (x) => re(x).test(s); if (s.length < 8 || s.length > 160 || /:\s|^(?:schreib|sag|frag)\S*\s/iu.test(s)) return null;
+  if (hat("\\bfeierabend") && VERSEHEN.test(s) && !hat("\\b(?:wann|zurück\\s+(?:nach|zum|zur|in|ins))\\b")) return { f: { kopf: "Einen gemeldeten Feierabend kann ich nicht zurückholen.", mehr: ["Die Disposition kann dir helfen, damit deine Stunden stimmen."], frage: "Soll ich es ihr schreiben?", chips: [{ text: "Disposition schreiben", frage: "Schreib der Disposition: Ich habe aus Versehen Feierabend gemeldet. Ich arbeite noch." }] } };
+  if (/^(?:bitte\s+)?(?:lösch|entfern|nimm)\S*\s.*\b(?:foto|bild)(?:er|s)?\b/iu.test(s)) return { f: { kopf: "Ein gesendetes Foto kann ich nicht löschen.", mehr: ["Das macht das Büro."], frage: "Soll ich es der Disposition schreiben?", chips: [{ text: "Disposition schreiben", frage: "Schreib der Disposition: Bitte löscht mein letztes Foto. Es war ein Versehen." }] } };
+  if (/^(?:krieg|bekomm|kann|könnt|darf|dürft)\p{L}*\s+(?:ich|isch|ick|i)\b/iu.test(s) && hat("\\bheute|\\bheut\\b|\\bmorgen\\b") && hat("\\bfrüher|\\beher\\b") && hat("\\b(?:frei|gehen|weg|schluss|heim|nach\\s+hause|feierabend|aufhören|los)\\b")) return { satz: `Schreib der Disposition: ${gross(s)}?` };
+  if (new RegExp(`(?:^|\\s)(?:${ZAHL})\\s+(?:leut|mann|person|arbeiter)\\p{L}*\\s.*\\b(?:statt|anstatt|geplant)\\b`, "iu").test(s) || new RegExp(`\\bstatt\\s+(?:${ZAHL})(?:\\s+(?:leut|mann|person)\\p{L}*)?\\s.*\\b(?:posten|sipo|aufsicht)`, "iu").test(s)) return { satz: `Schreib der Disposition: ${gross(s)}${/\b(?:reicht|genügt|brauchen|was)\b/iu.test(s) ? "?" : ""}` };
+  if (/^(?:die\s+|unsere\s+|meine\s+|hier\s+)?(?:baustelle|schicht|sperrung|sperrpause|arbeit)\s+(?:ist\s+|is\s+|wurde\s+|wird\s+|hier\s+|heute\s+)*(?:abgesagt|ausgefallen|abgeblasen|gestrichen)(?![\p{L}])/iu.test(s) && !/^(?:ist|is|wurde)\b/iu.test(s)) return { satz: `Schreib der Disposition: ${gross(s)}` };
+  return null;
+}
 export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
+  const rest = maRest(roh); if (rest) return rest;
   const vorn = txt(roh); if (vorn.length >= 6 && vorn.length < 300 && !/^[^:]{3,40}:\s/u.test(vorn) && !/^Melde meine Ist-Zeiten\b/u.test(vorn)) { const th = maThema(vorn, { M: welt && welt.ma, jetzt }); if (th && !(th.satz && th.satz.toLowerCase().replace(/[?.!]+$/u, "") === vorn.toLowerCase().replace(/[?.!]+$/u, ""))) return th; }
   const q = txt(roh).replace(/\bu(?:h)?r\s+laub(\S*)/giu, "Urlaub$1").replace(/(^|\s)über\s+stunden(?![\p{L}])/giu, "$1Überstunden").replace(/\bnisch?t\b/giu, "nicht"); if (q.length < 6 || /^Melde meine Ist-Zeiten\b/u.test(q) || /^(?:schreib|sag|frag)\S*\s+(?:der|dem|den|meinem|unserem)\s|^[^:]{3,40}:\s/iu.test(q)) return null;   // eine fertige Bitte (« Schreib der Disposition: … ») bleibt, wie sie ist
   const M = welt && welt.ma, s = tageWorte(q.replace(/(?:\b|\B(?=[äöüÄÖÜ]))(?:äh+m?|ähm|hm+)\b/giu, " ").replace(/\s+/gu, " ")), t = tagGesagt(s), hat = (x) => re(x).test(s), frag = hat("\\?|\\b(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\\S*|wie\\s*viel\\S*)\\b");
@@ -153,7 +165,7 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
     return { satz: `Wie viel Feiertagszuschlag bekomme ich${mw ? ` ${mw}` : ""}?` };
   }
   if (hat("\\b(?:gib|geben|brauche?|bekommen|kriegen|haben)\\b") && hat("\\b(?:vorher|voraus|vorab)\\b") && geld(s)) return { satz: `Ich brauche einen Vorschuss von ${euroGesagt(geld(s))}` };
-  if (hat("\\b(?:iban|bank\\S*|konto)\\b") && hat("\\b(?:neue?s?|andere?s?|geändert|gewechselt)\\b") && !hat("\\b(?:stunden?|plus|minus)\\b") && !/^(?:wo|wie)\b/iu.test(s)) return { satz: "Mein Anliegen: Meine Bankverbindung hat sich geändert" };
+  if (hat("\\b(?:iban|bank\\S*|konto)\\b") && hat("\\b(?:neue?s?|andere?s?|geändert|gewechselt)\\b") && !hat("\\b(?:bank\\S*|konto|iban)\\s+(?:\\S+\\s+){0,3}(?:gleich|bleibt|selbe|dieselbe)(?=\\s|$)") && !hat("\\b(?:stunden?|plus|minus)\\b") && !/^(?:wo|wie)\b/iu.test(s)) return { satz: "Mein Anliegen: Meine Bankverbindung hat sich geändert" };
 
   // --- Papiere und Schulung
   const nw = /\bg\s?(\d{2})\b/iu.exec(s), papier = nw ? `G${nw[1]}` : (/\b(sipo|sakra|sas|büp|bup|ersthelfer|führerschein)\S*\b/iu.exec(s) || [])[1];

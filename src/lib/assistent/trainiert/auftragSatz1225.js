@@ -5,6 +5,7 @@
 // ============================================================
 export const AUFTRAG_SATZ = `
 g:aufgabe: Aufgabe geben | Weise [{p} ]eine Aufgabe zu[: {t}]
+dossier-anlegen: Dossier öffnen | Leg ein Dossier an[ zu {o}]
 dauerauftrag-anlegen: Regelmäßig melden | Sag mir jeden Tag[: {t}]
 erinnern: Erinnern | Erinnere {p} an die Bestätigung[ {z}] || Erinnere alle, die noch nicht bestätigt haben
 g:fahrzeug: Fahrzeug zuweisen | Gib {p} [{z} ]den {f} || Gib {p} [{z} ]ein Fahrzeug

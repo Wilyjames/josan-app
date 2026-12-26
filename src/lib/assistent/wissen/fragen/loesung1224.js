@@ -113,7 +113,7 @@ function darfDirekt(d, k) {
  * @returns null | { wer: "", frage, text, satz, sofort?, ziel?, worte? } : la forme de `nachfrage` (formulierung.js), que « Ja » et « Mach das » lisent déjà
  */
 function eigene(id, antwort, { kontext = null, titel = "", morgen = "", tag = "" } = {}) {
-  const e = FOLGEN[id] || FOLGEN_STADT[id], k = kontext || {}; if (!e || !k.drole || !loesungAn() || !wasJetzt(id, antwort, k.drole).length || (antwort.zeilen || []).some((z) => z && z.tun)) return null;
+  const e = FOLGEN[id] || FOLGEN_STADT[id], k = kontext || {}; if (!e || !k.drole || !loesungAn() || !wasJetzt(id, antwort, k.drole).length || (antwort.zeilen || []).some((z) => z && z.tun && !z.tun.neben)) return null;
   const d = DIREKT[id], direkt = d && darfDirekt(d, k) ? d.tun(antwort, { tag, drole: k.drole }) : null; if (direkt) return { wer: "", ...(RAPPEL.has(id) ? alsRappel(id, direkt, antwort) : direkt) };
   const an = e.dran && e.dran !== k.drole ? AN[e.dran] : null; if (!an) return oeffnen(id, antwort, k);
   const was = aufgabeText(id, e, titel); const menue = sichtVon(k.drole);
