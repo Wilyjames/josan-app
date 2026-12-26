@@ -7,12 +7,12 @@
 // ============================================================
 import GrussPlatz from "./GrussPlatz.jsx";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { schirmName } from "../../planspielFassung/direkt/gesten/tabelle.js";
 import LageGruss from "./LageGruss.jsx";
 import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « 12 Sachen gelernt » sous « Bei dir » (clé zwilling:ein_gedaechtnis_1224)
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
-import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand, LageFremd } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
+import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand, LageFremd, LageNeuDa } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
 import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { stelleHier } from "../../../lib/zwilling/rueckStelle1225.js"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js"; import LnStand from "../../zwillingNeu/mein/LnStand1225.jsx";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
@@ -71,13 +71,15 @@ function Dringend({ g, erste, oeffnen, jetzt }) {
 const hierGeste = (x) => (x.ziel && x.ziel.view === "lage" && x.geste === "Zur Lage" ? { ...x, geste: "Ansehen" } : x);
 /** Ce que Josan sait faire de cette chose, quand « Josan macht es » (JosanTat.jsx) n'y a pas déjà sa touche : un second bouton dans sa feuille ; il ouvre Josan, la carte y attend le « Ja ». */
 const mitJosan = (x, profil, onAssistent) => { const a = onAssistent && profil && !x.auch && !tatVon(x, profil) ? auftragFuer(profil, x) : null; return a ? { ...x, auch: [{ geste: `Wily: ${tt(a.wort)}`, tun: () => { auftragLegen(a); onAssistent(); } }] } : x; };
-const inDerLage = (l, onAssistent) => ({ ...l, ...Object.fromEntries(["eintraege", "vorn", "karten", "gruppen", "andere"].map((k) => [k, l[k] && l[k].map((x) => (k === "gruppen" ? hierGeste(x) : mitJosan(hierGeste(x), l.profil, onAssistent)))])) });
+const inDerLage = (l, onAssistent) => ({ ...l, ...Object.fromEntries(["eintraege", "vorn", "karten", "danachKarten", "gruppen", "andere"].map((k) => [k, l[k] && l[k].map((x) => (k === "gruppen" ? hierGeste(x) : mitJosan(hierGeste(x), l.profil, onAssistent)))])) });
+// « Fehlende Tankbelege: 2 » dit déjà son nombre : pas « 2 (2) »
+const ZAHL_DRIN = (e) => new RegExp(`(^|\\D)${e.anzahl}(\\D|$)`).test(e.was);
 /** Une chose en une ligne : toute la ligne est le bouton. */
 function Reihe({ e, oeffnen }) {
   const ort = [e.wo, e.wann].filter(Boolean).join(" · ");
   return (
     <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}>
-      <span><b>{tt(e.was)}{e.anzahl > 1 ? ` (${e.anzahl})` : ""}</b>{ort ? <small>{ort}</small> : null}</span><i aria-hidden="true">›</i>
+      <span><b>{tt(e.was)}{e.anzahl > 1 && !ZAHL_DRIN(e) ? ` (${e.anzahl})` : ""}</b>{ort ? <small>{ort}</small> : null}</span><i aria-hidden="true">›</i>
     </button></li>
   );
 }
@@ -112,7 +114,11 @@ function Dimensionen({ dimensionen, oeffnen, onAssistent }) {
           <li key={d.id}><details data-dimension={d.id} data-gelesen={d.zahl === null ? "nein" : "ja"}>
             <summary><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : zahlOderStrich(d.zahl)}</span></summary>
             <p className="zn-satz">{tt(d.satz)}</p>
-            {d.eintraege.length ? <Reihen liste={d.eintraege} oeffnen={oeffnen} leer="" /> : null}
+            {d.reihen.length ? <Reihen liste={d.reihen} oeffnen={oeffnen} leer="" /> : null}
+            {d.ungelesen.map((u) => <p key={u.regel} className="zn-satz" data-ungelesen={u.regel}>{tt(u.thema)}: {tt("noch nicht geprüft")}</p>)}
+            {d.ungelesen.map((u) => <ZnKnopf key={u.regel} onClick={() => oeffnen(u.ziel)}>{tt(u.geste)}</ZnKnopf>)}
+            {d.zahl === 0 ? <p className="zn-satz" data-leer="">{tt(leerSatz("Dafür ist nichts offen."))}</p> : null}
+            {!d.reihen.length && !d.ungelesen.length && d.schirm ? <ZnKnopf onClick={() => oeffnen({ view: d.schirm })}>{schirmName(d.schirm)} {tt("öffnen")}</ZnKnopf> : null}
             {d.id === "assistent" && onAssistent ? <ZnKnopf onClick={onAssistent}>{tt("Wily fragen")}</ZnKnopf> : null}
           </details></li>))}
       </ul>
@@ -193,7 +199,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       <LageAngekuendigt profil={(liste && liste.profil) || ""} /><Geloest />
       <GelerntHost profil={liste && liste.profil} drole={liste && liste.profil} wo="lage" />
       {nochNicht ? null : <ErsatzplaeneZeile />}{nochNicht ? null : <BerichtZeile geh={(view) => oeffnen({ view })} />}{nochNicht ? null : <KostenFehlenLage profil={(liste && liste.profil) || ""} geh={(view) => oeffnen({ view })} />}{liste && liste.profil === "master" ? <AdminMorgen Block={Block} bereit={zahlen} profil="master" plan={plan} geh={(view, anker = null) => oeffnen({ view, anker })} /> : null}
-      {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? <LageBestand.Provider value={bestand}><LageFremd.Provider value={fremd}>{alt("rest")}</LageFremd.Provider></LageBestand.Provider> : null}</div> : null}
+      {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? <LageBestand.Provider value={bestand}><LageFremd.Provider value={fremd}><LageNeuDa.Provider value={true}>{alt("rest")}</LageNeuDa.Provider></LageFremd.Provider></LageBestand.Provider> : null}</div> : null}
       <Block anker="lage.mehr" titel={<b>{tt("Mehr zur Lage")}</b>} auf={mehr} setAuf={setMehr}>
         <div className="lgn-spalte">
             {satz || start.length ? <ZnAbschnitt titel={tt("Nach Dringlichkeit")} data-anker="lage.ursachen">

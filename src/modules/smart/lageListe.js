@@ -9,14 +9,14 @@
 //
 //  Clé josan:zwilling_eins_1223 ; éteinte, rien d'ici n'est appelé.
 // ============================================================
-import { wasLiegtBei } from "../zwillingNeu/kern/liste.js"; import { zahlenVon } from "../zwillingNeu/kern/bestand.js";
-import { teileAusApp } from "../zwillingNeu/kern/teile.js";
+import { wasLiegtBei, zielVon } from "../zwillingNeu/kern/liste.js"; import { zahlenVon } from "../zwillingNeu/kern/bestand.js";
+import { teileAusApp } from "../zwillingNeu/kern/teile.js"; import { wortVon } from "../zwillingNeu/kern/worte.js"; import { ansichtenVon } from "../../lib/roles.js";
 import { gruppeVon } from "../zwillingNeu/kern/info.js"; import { woText } from "../zwillingNeu/kern/gruppe.js";
 import { berlinJetzt } from "../zwillingNeu/kern/zeit.js";
 import { GRUPPEN } from "../gemeinsam/info/info.js";
 import { zustandStand } from "../zwillingZustand/zustand.js";
 import { orteZahl, wocheMitTag } from "../../lib/smart/startTag.js";
-import { DIMENSION, DIMENSIONEN, dimensionVonRegel } from "../../lib/smart/dimensionen.js";
+import { DIMENSION, DIMENSIONEN, dimensionVonRegel, dimensionZiel } from "../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND, BEIFAHRER_MAX, fremderSatz, gleicheZusammen } from "../../lib/smart/beifahrer.js";
 import { erfahrungSaetze } from "../../lib/smart/erfahrungSaetze.js";
 import { HORIZONT, horizontVon } from "../../lib/smart/lage.js";
@@ -107,16 +107,21 @@ export const DIMENSION_TITEL = Object.freeze({ zwilling: "Berechnete Fälle", vo
 export function dimensionenVon(liste, { auftraege, lektionen } = {}) {
   const alle = [...L(liste.eintraege), ...L(liste.danach)], ohne = (w) => L(liste.nichtGelesen).some((x) => s(x) === w);
   const je = (id) => alle.filter((e) => dimensionVon(e) === id);
+  // A6 26.12 : une règle que personne n'a lue n'est pas un 0. Ce qui manque se nomme, avec le geste qui le fait lire.
+  const offen = (id) => L(liste.themenOffen).filter((x) => x && !L(liste.laedt).includes(x.thema) && dimensionVon(x) === id).map((x) => ({ regel: x.regel, thema: x.thema, geste: wortVon(x.regel).geste, ziel: zielVon({ regel: x.regel }, liste.profil) }));
+  const zahlVon = (id) => (!liste.gelesen || (!je(id).length && offen(id).length) ? null : je(id).length);
+  // les mêmes cartes que « Bei dir » : huit fois la même ligne en devient une ; le nombre du titre reste celui des choses
+  const karten = L(liste.karten).length || L(liste.danachKarten).length ? [...L(liste.karten), ...L(liste.danachKarten)] : alle, reihen = (id) => (id === DIMENSION.KOMPASS ? karten : id === DIMENSION.ZWILLING ? karten.filter((e) => e.art === "fall") : karten.filter((e) => dimensionVon(e) === id));
   const zahl = {
     [DIMENSION.KOMPASS]: [liste.gelesen ? alle.length : null, alle],
-    [DIMENSION.VORSCHAU]: [liste.gelesen ? je(DIMENSION.VORSCHAU).length : null, je(DIMENSION.VORSCHAU)],
-    [DIMENSION.RADAR]: [liste.gelesen ? je(DIMENSION.RADAR).length : null, je(DIMENSION.RADAR)],
+    [DIMENSION.VORSCHAU]: [zahlVon(DIMENSION.VORSCHAU), je(DIMENSION.VORSCHAU)],
+    [DIMENSION.RADAR]: [zahlVon(DIMENSION.RADAR), je(DIMENSION.RADAR)],
     [DIMENSION.KETTE]: [ohne("Laufende Abläufe") && !je(DIMENSION.KETTE).length ? null : je(DIMENSION.KETTE).length, je(DIMENSION.KETTE)],
     [DIMENSION.ZWILLING]: [ohne("Berechnete Fälle der Woche") ? null : alle.filter((e) => e.art === "fall").length, alle.filter((e) => e.art === "fall")],
     [DIMENSION.ASSISTENT]: [Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen").length : null, []],
     [DIMENSION.ERFAHRUNG]: [Array.isArray(lektionen) ? lektionen.filter((x) => x && x.stand === "treffen").length : null, []],
   };
-  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1] }));
+  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1], reihen: zahl[d.id][1].length ? reihen(d.id) : [], ungelesen: d.id === DIMENSION.KOMPASS ? [] : offen(d.id), schirm: d.id === DIMENSION.KOMPASS || d.id === DIMENSION.ASSISTENT ? null : dimensionZiel(d.id, ansichtenVon(liste.profil)) }));
 }
 
 const SCHWERE = (e) => (e.schwere === "rot" || e.dringend ? "rot" : e.schwere || "info");
