@@ -15,7 +15,7 @@
 import { trifft } from '../direkt/lauf.js'
 import { namenAus } from '../direkt/ressourcen.js'
 import { kanalZustand } from '../../../lib/kanalstatus.js'
-import { aufTabellen } from '../../../data/tabellenKlingel1226.js'
+import { aufTabellen } from '../../../data/tabellenRuf1226.js'
 import { einstellungAbonnieren } from '../../zwillingRegler/leitstand/einstellungSofort1225.js'
 
 /** Une rafale : relue après RUHE_MS de calme, au plus tard FENSTER_MS après son début. NETZ_MS : l'heure, et tout si le canal est coupé.

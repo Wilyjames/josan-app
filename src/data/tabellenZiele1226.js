@@ -29,6 +29,7 @@ export const TABELLEN_ZIELE = Object.freeze([
   [/^standardwerte$|^betriebswerte_verlauf$/, [["fuhrpark"]]],
   [/^bautagebuch_eintraege$|^projekt_dokumentation$/, [["projekte"]]],
   [/^psa_ausgaben$|^arbeitsunfaelle$/, [["verwaltung"]]],
+  [/^ln_mail_/, [["ln"], ["admin-morgen"]]],
   [/^leistungsnachweise$|^ln_/, [["ln"]]],
   [/^papierkorb$/, [["papierkorb"], ["fahrgemeinschaft", "papierkorb"], ["sonstige_antraege", "papierkorb"]]],
   [/^fahrzeug/, [["fuhrpark"], ["kraftstoff"]]],

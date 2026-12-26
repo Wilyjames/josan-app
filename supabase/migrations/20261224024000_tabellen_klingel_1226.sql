@@ -63,7 +63,7 @@ returns table (tabelle text, thema text, name text) language sql immutable set s
     'kraftstoff_beleg_stellvertretend', 'lohn_auszahlungen', 'lohn_freigaben', 'lohn_klaerungsfaelle', 'lohn_abrechnungsstand', 'lohn_stundensaetze', 'lohn_funktionszusaetze', 'material_lohnabzuege',
     'kosten_zuordnungen', 'standardwerte', 'betriebswerte_verlauf',
     -- Projekte, Personal, LN, Verwaltung, System
-    'bautagebuch_eintraege', 'projekt_dokumentation', 'arbeitsunfaelle', 'arbzg_ausnahmen', 'vertrag_kontingent_freigaben', 'leistungsnachweise', 'ln_mail_eingang', 'ln_nummer_journal', 'zuweisungen',
+    'bautagebuch_eintraege', 'projekt_dokumentation', 'arbeitsunfaelle', 'arbzg_ausnahmen', 'vertrag_kontingent_freigaben', 'leistungsnachweise', 'ln_mail_eingang', 'ln_mail_versand', 'ln_mail_einstellungen', 'ln_mail_absender', 'ln_nummer_journal', 'zuweisungen',
     'papierkorb', 'rechte_je_konto', 'v2_baustelle_sicht_1220', 'sicherungen', 'divergenz_marken', 'planungs_faelle',
     'fahrzeuge', 'fahrzeug_zuordnungen']) t
 $$;

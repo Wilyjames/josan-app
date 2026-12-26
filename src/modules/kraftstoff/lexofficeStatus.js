@@ -7,7 +7,7 @@
 //  lui-même est le fait du serveur seul.
 //  Fiche : docs/schalter/lexoffice-tankbeleg-1201.md
 // ============================================================
-import { aufTabellen } from "../../data/tabellenKlingel1226.js";
+import { aufTabellen } from "../../data/tabellenRuf1226.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";

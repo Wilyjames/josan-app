@@ -1,6 +1,6 @@
 // ZWILLING-LOHN 1223 (Z4) — le mois de paie, lu une fois et gardé cinq minutes pour ce compte (en mémoire seulement : rien de la paie sur l'appareil).
 //  Relu dès qu'un magasin de la paie change, ici ou sur un autre appareil ; pendant ce temps le dernier état reste, avec son heure.
-import { aufTabellen } from "../../../data/tabellenKlingel1226.js"; import { useCallback, useEffect, useState } from "react";
+import { aufTabellen } from "../../../data/tabellenRuf1226.js"; import { useCallback, useEffect, useState } from "react";
 import { berlinTag } from "../../../lib/dates.js";
 import { aufSchreiben, kontoAktuell } from "../../../lib/storage.js";
 import { medizinAbonnieren } from "../../verwaltung/medizinUrteil.js";

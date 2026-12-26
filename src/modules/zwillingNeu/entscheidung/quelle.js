@@ -18,7 +18,7 @@ import { schirmLesen } from "../server/schirm.js";
 import { schnellNeu } from "./schnell.js";
 import { ausgangLaden, kostenLaden, lade, NACH } from "./laden.js";
 import { gruppeNeu } from "./arbeiter.js";
-import { dossiersOhne, ohneMedizin } from "./privat.js"; import { aufTabellen } from "../../../data/tabellenKlingel1226.js";
+import { dossiersOhne, ohneMedizin } from "./privat.js"; import { aufTabellen } from "../../../data/tabellenRuf1226.js";
 
 /** Ce qui a été décidé : petit, donc ici. Le reste (laden.js) va au Worker. */
 export const entschiedenLaden = () => lade([import("../../planspielFassung/direkt/teile/entschieden.js")]);

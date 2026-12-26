@@ -7,7 +7,7 @@
 //  par les mêmes portes filtrées qu'avant. Le signal ne porte rien : aucune donnée ne passe par lui.
 //  Les minuteries restent le filet (canal refusé, hors ligne, démo). Clé éteinte : aucun abonnement.
 // ============================================================
-import { aufTabellen } from "../../data/tabellenKlingel1226.js"; import { echoStillAn, signalDrossel } from "./echoStill.js";   // FIX-SERVEUR 16.12 : clé zwilling:echo_still_1216 (AUS : l'abonné d'hier)
+import { aufTabellen } from "../../data/tabellenRuf1226.js"; import { echoStillAn, signalDrossel } from "./echoStill.js";   // FIX-SERVEUR 16.12 : clé zwilling:echo_still_1216 (AUS : l'abonné d'hier)
 
 export const ZWILLING_THEMA = "zwilling";
 

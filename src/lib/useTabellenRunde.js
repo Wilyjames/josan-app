@@ -1,7 +1,7 @@
 // TEMPS RÉEL POUR TOUS LES PROFILS (Z4, 26.12.2026) — le crochet des écrans qui lisent eux-mêmes (useEffect) : un compteur qui monte quand une de leurs tables a changé ailleurs.
 // On le met dans les dépendances de la lecture. Clé echtzeit:tabellen_1226 AUS : personne ne sonne, il reste à 0.
 import { useEffect, useRef, useState } from "react";
-import { aufTabellen } from "../data/tabellenKlingel1226.js";
+import { aufTabellen } from "../data/tabellenRuf1226.js";
 
 export function useTabellenRunde(muster) {
   const [runde, setRunde] = useState(0), q = muster.source;

@@ -14,7 +14,7 @@
 //  AUS → aucun appel, aucune carte, au bit près comme hier.
 //  Trois états : `undefined` = rien à montrer ; `null` = pas lu ; objet = lu.
 // ============================================================
-import { aufTabellen } from "../../data/tabellenKlingel1226.js"; import { useEffect, useState } from "react";
+import { aufTabellen } from "../../data/tabellenRuf1226.js"; import { useEffect, useState } from "react";
 import { readFromKarte } from "../../data/backendFlag.js";
 
 export const RELAIS_SCHALTER = "smart.staffelstab_lage";

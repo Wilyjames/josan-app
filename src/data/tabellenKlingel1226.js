@@ -10,18 +10,12 @@
 import { queryClient } from "./queryClient.js";
 import { schalterAn } from "../lib/schalterKarte.js";
 import { zieleDerTabelle, istReglerTabelle } from "./tabellenZiele1226.js";
+import { aufTabellen, tabellenMelden } from "./tabellenRuf1226.js";
+export { aufTabellen, tabellenMelden };
 
 export const TABELLEN_SCHALTER = "echtzeit:tabellen_1226", THEMA_BUERO = "tabellen", THEMA_ALLE = "tabellen_alle";
 export const RUHE_MS = 150, MAX_MS = 900, ZERSTREUT_MS = 500, KANAL_MS = 5000, KARTE_MS = 2000;
 export const tabellenKlingelAn = () => { try { return schalterAn(TABELLEN_SCHALTER) === true; } catch { return false; } };
-
-const HOERER = new Set();
-/** f(Set des tables) quand une table qui va avec `muster` (RegExp) a changé, ailleurs ou ici. → se désabonner */
-export function aufTabellen(muster, f) { const h = { muster, f }; HOERER.add(h); return () => { HOERER.delete(h); }; }
-/** Prévenir les écrans : `alles` = une coupure est passée, on ne sait pas ce qui a manqué. */
-export function tabellenMelden(namen, alles = false) {
-  for (const h of [...HOERER]) { try { if (alles || [...namen].some((n) => h.muster.test(n))) h.f(new Set(namen)); } catch (e) { console.warn("[tabellen]", e && e.message); } }
-}
 
 const einstellungEcht = () => import("../modules/zwillingRegler/leitstand/einstellungSofort1225.js").then((m) => m.einstellungGeaendert({ an: () => true })).catch(() => { /* les minuteries restent */ });
 /** Une rafale de noms → une relecture. Pur : tout s'injecte. */
