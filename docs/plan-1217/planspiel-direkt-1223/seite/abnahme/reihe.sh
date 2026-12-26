@@ -17,7 +17,7 @@ case $n in test-54*|test-55-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS
 test-06|test-33-nur-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/seite/abnahme/daten-naechste.json timeout 600 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
 # diese rechnen die Vergangenheit nach: dieselbe Lesung mit einer Geschichte (daten-verlauf.mjs)
 test-12-*|test-13-*|test-21-*|test-50-neun-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten-verlauf.json timeout 600 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
-test-10-einst) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
+test-10-einst|test-62-stadt-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
 test-32-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung timeout 400 node abnahme/$n.mjs $W/bau/bloecke > "$o" 2>&1; r=$?;; *)
 if [ $n = direkt ]; then timeout 600 node pruefen-direkt.mjs ../oeffentlich/planspiel-fassung ../muster > "$o" 2>&1; r=$?
 else timeout 400 node abnahme/$n.mjs muster.html > "$o" 2>&1; r=$?

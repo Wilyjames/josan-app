@@ -49,6 +49,7 @@ const GESTEN = (() => {
     if (h === 'lohn' || /Lohn bleibt geschlossen/.test(o.g || '')) return 'Der Lohn bleibt geschlossen. Hier wird nichts bedient.';
     if (o.si != null) return 'Eine Art von Meldung. Erledigt wird sie bei dem Fall, der sie auslöst.';
     if (o.prc) return 'Ein Profil. Oben kannst du die Stadt mit seinen Augen ansehen.';
+    if (STAU.istFrist(o)) return 'Eine Frist. Erledigt wird die Sache bei dem, der dran ist.';
     if (o.a === 'uhr') return 'Ein Ablauf. Hier siehst du seine Schritte; erledigt wird jeder Schritt bei dem, der dran ist.';
     if (o.a === 'werkzeug') return 'Dieses Teil ist noch nicht gebaut. Deshalb gibt es noch keinen Handgriff.';
     if (o.z === 's') return 'Hier ist gerade nichts zu tun.';

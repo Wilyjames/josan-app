@@ -197,6 +197,6 @@ const STAU = (() => {
   /** Der Text neben der großen Zahl: „Schichten stehen still“ ; eine Meldung und ein Hinweis nennen sich selbst */
   const klT = (k, l) => { const t = KL[k][l.length === 1 ? 0 : 1]; if (/^(meldung|hinweis)$/.test(k)) return t; const v = wovon(l); return v.ein ? `${v.ein} ${t}` : `${t}<small>${v.teile}</small>`; };
   const wort = d => { const q = von(d), o = OBJ[d]; return !q ? '' : q.kl === 'meldung' ? (o.z === 'x' ? 'Frist vorbei' : 'nicht bestätigt') : q.kl === 'hinweis' ? 'Hinweis' : q.kl === 'termin' ? 'kommt noch' : ''; };
-  return { KL, KLR, U, titel, von, haus, alle, einmal, raumMal, mal, malT, wer, namen, dran, satz, sache, nurZahl, wovon, klT, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
+  return { KL, KLR, U, titel, von, istFrist, haus, alle, einmal, raumMal, mal, malT, wer, namen, dran, satz, sache, nurZahl, wovon, klT, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
 })();
 window.STAU = STAU;   // für die Proben (abnahme/test-25)
