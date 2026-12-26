@@ -1,7 +1,7 @@
 // A4, 26.12.2026 (Auftrag von COORD : die Sätze des Labors, die noch falsch ankommen, nach Ursache) — UNTERKUNFT, FAHRTEN UND PROJEKTE, FREI GESAGT. Drei Ursachen auf einmal :
 //   1. ein Auftrag, der wie eine Frage klingt (« Kann Sverres Zimmer noch zwei Nächte dazubekommen? ») ; 2. ein Tag in zwei Buchstaben (« mo », « di ») ; 3. ein Nachname allein (« brachfeld zieht später ein »).
 // Jede Zeile sagt den Satz, den die Karte schon liest. Was fehlt, fragt die Karte. Eine echte Frage bleibt eine Frage. PUR.
-import { txt, maVon } from "../handelnBueroHilfe.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { hausDeutsch } from "./hausDeutsch1225.js"; import { umgestellt } from "./tlWorte1225.js";
+import { txt, maVon } from "../handelnBueroHilfe.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { hausDeutsch } from "./hausDeutsch1225.js"; import { umgestellt } from "./tlWorte1225.js"; import { dauerNach } from "./bisDatum1225.js"; import { anzeigeTag } from "../../../lib/dates.js";
 
 const W = (s) => new RegExp(`(?:^|[^\\p{L}\\d])(?:${s})(?![\\p{L}\\d])`, "iu"), gross = (s) => txt(s).replace(/^\p{L}/u, (c) => c.toUpperCase());
 const KURZ = { mo: "Montag", di: "Dienstag", mi: "Mittwoch", do: "Donnerstag", fr: "Freitag", sa: "Samstag", so: "Sonntag" };
@@ -26,7 +26,21 @@ const F = "fahrgemeinschaft", U = "unterkunft", P = "projekt";
 const an = (x) => (x.am ? ` ${x.am}` : ""), nach = (x) => (x.ort ? ` nach ${x.ort}` : ""), wessen = (x) => (x.ort ? ` nach ${x.ort}` : x.P[0] ? ` von ${x.P[0]}` : ""), inH = (x) => (x.h ? ` in ${x.h}` : ""), fuerO = (x) => (x.ort ? ` für ${x.ort}` : ""), vonH = (x) => (x.h ? (/^(?:Pension|Wohnung)/u.test(x.h) ? `der ${x.h}` : `vom ${x.h}`) : "der Unterkunft"), einer = (x) => x.P.length === 1;
 /** « …: max mit arvid » : wer nach dem Doppelpunkt zuerst steht, fährt. Kennt die App ihn nicht, bleibt der Fahrer offen. */
 const vorne = (x) => { const w = (/:\s*(?:de[rmn]\s+|die\s+)?(\p{L}+)/u.exec(x.s) || [])[1]; return !!w && x.P[0].toLowerCase().split(/\s+/u).includes(w.toLowerCase()); };
+/** « den arvid in zimmer zwei » : wer vor dem Zimmer steht, zieht um ; der andere ist nur der Grund. */
+const ZAHL = { eins: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9 };
+const insZimmer = (x) => { const m = /(?:steck|leg|pack|setz|schieb|verleg|gib)\p{L}*\s+(?:mal\s+|bitte\s+)?(?:de[rnm]\s+|die\s+)?(\p{L}+)(?:\s+\p{L}+)?\s+(?:mal\s+|bitte\s+)?(?:in(?:s)?|auf)\s+(?:das\s+)?(zimmer|bett)\s+(?:nummer\s+|nr\.?\s*)?(\d+|eins|zwei|zwo|drei|vier|fünf|sechs|sieben|acht|neun)(?!\p{L})/iu.exec(x.s), p = m && x.P.find((n) => n.toLowerCase().split(/\s+/u).includes(m[1].toLowerCase())); return p ? { p, wo: `${gross(m[2].toLowerCase())} ${ZAHL[m[3].toLowerCase()] || m[3]}` } : null; };
+const isoVon = (d) => d.split(".").reverse().join("-");
+/** « für zwei Wochen », « zwei Wochen lang » ab dem gesagten Tag : das Ende als Datum. */
+const endeVon = (x) => { const m = /(?:für\s+)?(\d{1,2}|eine?|zwei|drei|vier|fünf|sechs)\s+(tage?|nächte?|wochen?|monate?)(?!\p{L})/iu.exec(x.s), iso = m && x.tag ? dauerNach(isoVon(x.tag), `${m[1]} ${/^n/iu.test(m[2]) ? "Tag" : /^t/iu.test(m[2]) ? "Tag" : /^w/iu.test(m[2]) ? "Woche" : "Monat"}`) : ""; return iso ? ` bis ${anzeigeTag(iso)}` : ""; };
+/** « Heizung kaputt, gib dem Vermieter Bescheid » : der Schaden ohne den Boten. */
+const schaden = (x) => gross(((s) => s.replace(/^\s*(tropft|klemmt|leckt)\s+(der|die|das)\s+(\p{L}+)/iu, (_, v, a, d) => `${gross(d)} ${v.toLowerCase()}`))(x.s.split(/\s*,\s*/u).filter((t) => !W("vermieter\\p{L}*").test(t)).join(", ").replace(HAUS, " ").replace(/(?:^|\s)(?:in\s+der|im|in|bei|vom|von\s+der)(?=\s+\p{L}+(?:t|n)?\s|\s*$)/iu, " ").replace(/\s{2,}/gu, " ")));
+const KALENDER = /(?:^|\s)(besprechung|meeting|termin|treffen|gespräch|telefonat|begehung)(?:\s+(mit|bei|wegen|zu)\s+(?:de[mnr]\s+)?((?:Kunde\s+)?[\p{L}\d-]+))?/iu;
 const ZEILEN = [
+  // ---- A4 26.12 : die Ratees nach Ursache (POIDS-27d948a492a), eigene Sätze -----------------------------------------------------------
+  [F, "fg_weg", (x) => einer(x) && W("(?:wirf|werf\\p{L}*|schmeiß\\p{L}*|kick|hau|streich\\p{L}*|nimm|nehmt|hol|lösch|fliegt|muss|kann|soll)").test(x.s) && W("aus\\s+(?:de[rm]|unserer?)\\s+(?:\\p{L}+tags)?(?:fahrt|auto|wagen|bus|kombi|tour|fahrgemeinschaft|mitfahrgelegenheit)").test(x.s) && !W("wer|warum|schlüssel|werkzeug|statt|einsteigen").test(x.s), (x) => `Nimm ${x.P[0]}${an(x)} aus der Fahrgemeinschaft`],
+  [U, "uk_bett", (x) => !!insZimmer(x) && !W("wer|warum|nicht").test(x.s), (x) => { const z = insZimmer(x); return `Leg ${z.p} in ${z.wo}`; }],
+  [U, "uk_buchen", (x) => einer(x) && !!x.h && !!x.tag && W("(?:einzel|doppel)?zimmer|bett").test(x.s) && W("bekommen|bekommt|kriegt|kriegen|gib|besorg\\p{L}*|braucht").test(x.s) && !!endeVon(x) && !W("um|statt|tausch\\p{L}*|ander\\p{L}*|verlänger\\p{L}*|länger|raus").test(x.s), (x) => `Buche eine Unterkunft für ${x.P[0]}${inH(x)} ab ${x.tag}${endeVon(x)}`],
+  [U, "uk_problem", (x) => !!x.h && W("vermieter\\p{L}*").test(x.s) && W("geht\\s+(?:nicht|nimmer|nich|net|ned)|kaputt|defekt|tropft|leckt|klemmt|ausgefallen|undicht|schimmel\\p{L}*|kalt").test(x.s) && !W("repariert|wieder\\s+(?:ganz|heil)|miete|vertrag|wer|wann").test(x.s), (x) => `Melde ein Problem ${/^(?:Pension|Wohnung)/u.test(x.h) ? "in der" : "im"} ${x.h}: ${schaden(x)}`],
   // ---- Fahrten -------------------------------------------------------------------------------------------------------------------
   [F, "fg_adresse", (x) => W("schick|sag|gib|durch|funk").test(x.s) && W("wo(?:hin)?\\s.*(?:muss|fährt|hin|baustelle|no\\s?moß|soll)").test(x.s) && !W("treffpunkt|unterkunft|wohnt|mitfahrern?|allen|halten|wer").test(x.s) && x.P.length < 2, (x) => `Schick ${einer(x) ? `dem Fahrer ${x.P[0]}` : x.wagen[0] ? `dem Fahrer von ${x.wagen[0]}` : "den Fahrern"} die Adresse ${x.ort ? `von ${x.ort}` : "der Baustelle"}`],
   [F, "fg_adresse", (x) => einer(x) && W("(?:treffpunkt\\s.*)?standort\\s+an").test(x.s), (x) => `Schick dem Fahrer ${x.P[0]} die Adresse der Baustelle`],
@@ -113,13 +127,24 @@ const ZEILEN = [
   [P, "nachtrag", (x) => W("(?:will|wollte)\\s+mehr\\s+arbeit").test(x.s) && W("nachtrag").test(x.s), (x) => `Lege einen Nachtrag an${fuerO(x)}`],
   [P, "pj_notiz", (x) => /^du\s+notieren\s+bei\s+(?:der\s+)?baustelle,\s*.{4,}/iu.test(x.s), (x) => `Notier ${x.ort ? `bei ${x.ort}` : "beim Projekt"}: ${gross(/baustelle,\s*(.+)$/iu.exec(x.s)[1])}`],
 ];
+/** Fragen, die eine Antwort der App schon trägt, und der eigene Termin im Kalender : mundAmt1225.js liest sie zuerst. */
+const FRAGEN = [
+  [F, "fg-f10", (x) => W("(?:zwei|beiden?|drei|mehrere)\\s+(?:autos|wagen|fahrten|touren|busse)").test(x.s) && W("zusammen(?:legen|packen|führen)?|in\\s+einem|zu\\s+einer|ein\\s+auto\\s+reicht").test(x.s) && !W("problem|gefahren").test(x.s), (x) => `⇢fg-f10 Welche Fahrten${nach(x)}${an(x)} kann ich zusammenlegen?`],
+  [[F, U, P], "plan-f17", (x) => einer(x) && !!x.tag && /^(?:fährt|kommt|arbeitet|ist|steht|hat|geht|schafft)\s/iu.test(x.s) && /\soder\s+(?:ist|is|hat|liegt)\s+(?:(?:er|sie|der|die)\s+)?(?:da\s+)?(?:immer\s+)?(?:noch\s+)?(?:krank|urlaub|flach|im\s+urlaub|frei)/iu.test(x.s), (x) => `⇢plan-f17 Arbeitet ${x.P[0]} ${x.am}?`],
+  [F, "fz-f4", (x) => !x.P.length && /^(?:wer|welche[rn]?)\s/iu.test(x.s) && W("führerschein|fahrerlaubnis|lappen").test(x.s) && W("keinen|ohne|ungültig\\p{L}*|abgelaufen\\p{L}*").test(x.s), () => "⇢fz-f4 Wer hat keinen gültigen Führerschein?"],
+  [U, "unt-f8", (x) => einer(x) && /(?:^|,\s*|\s)(?:hat|reicht|bleibt|behält|gilt|läuft)\s/iu.test(x.s) && W("bett|zimmer|buchung|quartier").test(x.s) && W("über\\s.*(?:hinaus|wochenende)|noch\\s+(?:nach|über|am)|dann\\s+(?:über|noch)").test(x.s) && !W("verlänger\\p{L}*|buch|trag|gib").test(x.s), (x) => `⇢unt-f8 Wann zieht ${x.P[0]} aus?`],
+  [P, "frei-f2", (x) => W("aufträgen?|baustellen|projekten?").test(x.s) && W("ansprechpartner|bauleiter|bauleitung").test(x.s) && W("ohne|kein\\p{L}*|fehlt|fehlen").test(x.s) && !x.nr("A"), () => "⇢frei-f2 Welche Schichten sind ohne Ansprechpartner?"],
+  [P, "pro-f3", (x) => W("prozent\\p{L}*|fertigstellung\\p{L}*|baufortschritt|fortschritt").test(x.s) && W("projekt\\p{L}*|baustelle").test(x.s) && !W("nachlass|rabatt|aufschlag|setz|trag|änder\\p{L}*|budget|mwst|steuer").test(x.s), (x) => { const m = /projekt\s+(?:übung\s+)?(\p{L}+|\d+|P-\d+)/iu.exec(x.s); return `⇢pro-f3 Baufortschritt ${x.nr("P") ? `von ${x.nr("P")}` : m && !/^(?:ist|fertig|wie|schon|jetzt)$/iu.test(m[1]) ? `vom Projekt ${gross(m[1])}` : x.ort ? `von ${x.ort}` : "der Projekte"}`; }],
+  [P, "erinnerung", (x) => !!x.tag && KALENDER.test(x.s) && W("kalender|trag\\s.*ein|eintragen|vormerken|merk\\s+(?:mir|dir)|notier\\p{L}*").test(x.s) && !W("kundentermin|vorbereit\\p{L}*|bereite|schulung|absag\\p{L}*|verschieb\\p{L}*|werkstatt|tüv|wann").test(x.s), (x) => { const m = KALENDER.exec(x.s), u = /um\s+(\d{1,2}(?::\d{2})?)|(\d{1,2}(?::\d{2})?)\s*uhr/iu.exec(x.s), z = u && (u[1] || u[2]), mit = m[3] && !/^(?:um|am|ein|der|die|das)$/iu.test(m[3]) ? ` ${m[2].toLowerCase()} ${m[3].split(" ").map(gross).join(" ")}${/^kunde$/iu.test(m[3]) ? "" : ""}` : ""; return `Erinner mich ${x.am}${z ? ` um ${z.includes(":") ? z : `${z}:00`} Uhr` : ""} an: ${gross(m[1].toLowerCase())}${mit}`; }],
+];
 const PROFIL = (drole) => (drole === F ? [F] : drole === U ? [U] : ["projektmanager", "koordinator", "chefin", "master"].includes(drole) ? [P] : []);
 /** Der Auftrag, frei gesagt : { id, satz } ; `null` : hier steht nichts davon. */
-export function hausFrei(roh, { welt = null, jetzt = new Date(), drole = null } = {}) {
+export function hausFrei(roh, { welt = null, jetzt = new Date(), drole = null, zeilen = ZEILEN } = {}) {
   const meine = PROFIL(drole), t = txt(roh); if (!meine.length || !t || t.length > 260 || t.startsWith("⇢") || /["„“]/u.test(t)) return null;
   const s0 = tage(t), w = werteImSatz(hausDeutsch(s0, welt).replace(/(\d\.)?[\s.!?]+$/u, "$1"), { welt, jetzt }), wz = werteImSatz(hausDeutsch(s0, welt).replace(/(\d\.)?[\s.!?]+$/u, "$1"), { welt, jetzt, zurueck: true }), s = txt(w.s), namen = maVon(welt).map((m) => txt(m && m.name)).filter(Boolean);
   const h = HAUS.exec(s), T = [...s.matchAll(/\d\d\.\d\d\.\d{4}/gu)].map((m) => m[0]), hz = [...s.matchAll(new RegExp(`(?:in|ins|zu|nach)\\s+(?:die\\s+|das\\s+|der\\s+)?${HAUS.source.replace("(?:^|\\s)", "")}`, "gu"))].at(-1);
   const x = { s, P: leute(s, namen), ort: w.ort || "", tag: w.tag || "", am: w.tag ? `am ${w.tag}` : "", letzter: w.bisTag || T.at(-1) || w.tag || "", vergangen: wz.tag || "", h: h ? `${gross(h[1].toLowerCase())} ${gross(h[2])}` : "", zielH: hz ? `${/^(?:pension|wohnung)$/iu.test(hz[1]) ? "die" : "das"} ${gross(hz[1].toLowerCase())} ${gross(hz[2])}` : "", wagen: [...s.matchAll(/(?:Kastenwagen|Kleinwagen|Kombi|Bus) \d{1,2}/gu)].map((m) => m[0]), nr: (b) => { const m = new RegExp(`(?:^|[^\\p{L}])(${b}-\\d+)`, "iu").exec(s); return m ? m[1].toUpperCase() : ""; } };
-  for (const [p, id, wann, tun] of ZEILEN) { if (![p].flat().some((m) => meine.includes(m)) || !wann(x)) continue; const satz = tun(x); if (satz) return { id, satz: satz.replace(/\s{2,}/gu, " ") }; }
+  for (const [p, id, wann, tun] of zeilen) { if (![p].flat().some((m) => meine.includes(m)) || !wann(x)) continue; const satz = tun(x); if (satz) return { id, satz: satz.replace(/\s{2,}/gu, " ") }; }
   return null;
 }
+export const hausFrage = (roh, o = {}) => { const r = hausFrei(roh, { ...o, zeilen: FRAGEN }); return r ? r.satz : null; };

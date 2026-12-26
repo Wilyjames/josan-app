@@ -233,7 +233,7 @@ const WAGEN = /(?:^|\s)(?:kombi|bus|kleinbus|kastenwagen|transporter|sprinter|pk
 const ANDERE = [
   [/^kosten_/u, (q) => WAGEN.test(q) && /versicherung|kfz-?steuer|(?:^|\s)steuer(?!\p{L})|leasing/iu.test(q)],
   [/^kosten_/u, (q) => !/(?:^|\s)(?:trag|buch|erfass|notier)\p{L}*\s/iu.test(q) && (/(?:^|\s)kostet?\s+(?:jetzt|neuerdings|ab\s|nun)/iu.test(q) || /(?:pro|je|das|per)\s+(?:stück|meter|liter|paar|karton|packung)(?!\p{L})/iu.test(q) || /(?:^|\s)(?:preis|stückpreis)\s+(?:vom|von|für|der|des)\s/iu.test(q))],
-  [/^kunde_/u, (q) => !/kunde/iu.test(q) && WAGEN.test(q)], [/^kunde_neu$/u, (q) => /(?:^|\s)angebot(?!\p{L})/iu.test(q)],
+  [/^kunde_/u, (q) => !/kunde/iu.test(q) && WAGEN.test(q)], [/^kunde_neu$/u, (q) => /(?:^|\s)(?:angebot|meeting|besprechung|kalender)(?!\p{L})/iu.test(q)],
   [/^ln$/u, (q) => /^(?:bitte\s+)?erinner\p{L}*\s+(?:die|den|das)\s+(?:verwaltung|abteilung|buchhaltung|lohn\p{L}*|büro|qm|einsatzleitung|geschäftsführung)(?!\p{L})/iu.test(q)],
   [/^tb-auftrag$/u, (q) => /^(?:bitte\s+)?übernimm/iu.test(q)], [/^abschlusssim$/u, (q) => /abweichung|befund|audit/iu.test(q)],
 ];
