@@ -233,3 +233,5 @@ Branche `c4/vorschlag-sichtbar-1226`, base c4/zug63d-stand-0745.
 Contrôles : 22 197 essais verts. Restent 7 rouges, les mêmes sur la base sans mes changements (App.jsx-empreintes 3, compte des migrations 2, cycles 2), et 1 (tailles de police) qui vient de la base et que 2a14d3eda11 répare déjà.
 Pas photographié : Ersatzplan sofort, Ersatz jetzt entscheiden, Entscheidungen du Lohn, Ersatz nach Wirkung et Planspiel (essais seulement).
 Images 390 et 1440 : `prets/vorschlag-1226/`
+
+**À prendre : 40b17ccf22c** (`c4/vorschlag-sichtbar-zug65-1226`) = 0c69a770089 déjà fusionné sur c4/zug65-stand-0940. Un seul conflit (imports d'AntwortRuhig.jsx), réglé. Sur cette version : 2827 essais verts des modules touchés, 1 rouge déjà présent sur zug65 seul (motor-id-1217, fichier du serveur ≠ générateur).
