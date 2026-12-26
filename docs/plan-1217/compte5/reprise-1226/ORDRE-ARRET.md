@@ -26,3 +26,16 @@ Le nouveau compte ne voit NI ta conversation, NI ta machine, NI tes messages. Il
 ## 10. Rendez-vous et tâches programmées (heure, texte complet), à recréer dans l'autre compte
 ```
 Écris des phrases complètes : la personne qui lit n'a rien vu de tout ça. Pas de « comme dit plus haut dans le chat ». Une chose non vérifiée se dit « non vérifié ».
+
+## AJOUT, ordre du Chef, 26.12., ~12:13, pour TOUTES les fenêtres, même celles qui ont déjà fini
+« Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecrire leur passé present et futur..parler de tt ce qu ils on appris les erreurs , les interdit , leur erfahrung , ttes mes instructions , les strategies etc..et ca pour ttes les fenetres »
+
+Ajoute à ton passé ces cinq parties, avec tes mots et des cas vrais :
+```
+## 11. Ce que j'ai appris (Erfahrung) : comment l'app, le code, les données et le Chef fonctionnent vraiment ; ce que j'aurais voulu savoir le premier jour
+## 12. Mes erreurs : laquelle, sa cause, ce qu'elle a coûté, comment ne plus la refaire. Les miennes et celles que j'ai trouvées chez d'autres
+## 13. Les interdits : tout ce que le Chef a interdit et qui touche mon travail, mot pour mot ; ce qui casse l'app si on y touche ; les sha, clés et migrations à ne pas prendre
+## 14. TOUTES les instructions du Chef que j'ai reçues (de lui ou par COORD), mot pour mot, avec la date ; pour chacune : faite, en cours ou pas faite
+## 15. Mes stratégies : ce qui marche pour trouver, réparer, essayer, mesurer et livrer vite ; ce qui fait perdre du temps ; ma recommandation pour la suite
+```
+Déjà écrit dans une autre partie : une phrase et le numéro de la partie suffisent. Aucun secret, aucun vrai nom, aucun montant réel. Pousse, puis une ligne « PASSÉ COMPLET · <fenêtre> · <commit du bus> ».
