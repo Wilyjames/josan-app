@@ -49,3 +49,13 @@ Une seule fonction dit pour une personne et un jour : `ja` / `nein` / `nicht gep
 | **Z3** | Le banc : un « Nicht verfügbar » change les propositions partout en quelques secondes, aussi sans réseau |
 
 Clé : `plan:verfuegbarkeit_woche_1226`, une seule pour tout. Un train à elle seule, sans attendre les autres. Ce travail passe devant le reste chez ces six fenêtres ; finir seulement un essai déjà lancé.
+
+## Troisième ajout du Chef, 26.12. 18:19
+
+Mot pour mot : « Le zwilling doit avoir acces a cette liste la..si cette liste n es pas gepflegt..elle doit prendre la liste par defaut ».
+
+1. Fiche remplie : le Zwilling la suit, partout (Empfehlung, Ersatzsuche, trois plans, « Woche vorschlagen », ville, zwilling-nacht, zwilling-ersatz), et Wily et Smart aussi.
+2. Semaine jamais remplie : la Mitarbeiterliste, exactement comme aujourd'hui.
+3. Remplie à moitié : la fiche pour ceux qui ont une réponse, la Mitarbeiterliste pour les autres.
+
+C'est la condition de pose. Juge : le banc de Z3.

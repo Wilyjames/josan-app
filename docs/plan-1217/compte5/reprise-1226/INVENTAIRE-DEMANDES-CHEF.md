@@ -1,7 +1,7 @@
 # Inventaire de tout ce que le Chef a demandé · 24.12., 11:26 au 26.12., 13:55
 Écrit par l'ancien COORD sur l'ordre du Chef (26.12.) et transmis au nouveau COORD. Les numéros renvoient à `CHEF-MOT-POUR-MOT.md`. Les demandes répétées sont réunies en une ligne.
 
-**64 lignes, relues le 26.12. à 17:20 contre le 67b (3f69a399b1a) : 43 ✅ · 17 🟡 en partie · 4 ❌ pas encore visibles en production.**
+**État du 26.12. à 18:30, après le 68 : 65 lignes avec « Wer ist da? » : 44 ✅ · 16 🟡 en partie · 5 ❌ pas encore visibles en production.** (À 17:20, contre le 67b : 43 · 17 · 4 sur 64.)
 « En ligne » veut dire ici : le commit est dans 3f69a399b1a (`git merge-base --is-ancestor`), et la clé est notée allumée par COORD dans cette page. LOTS-RESTES n'a pas accès à la production et n'a pas rejoué les écrans.
 
 Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tiens cette page à jour après chaque train.**
@@ -23,7 +23,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 | ✅ | Nom et couleur sur chaque bâtiment | 80, 81 | train 41 |
 | 🟡 | Un bouton pour régler chaque problème depuis le jumeau (Tankbeleg, LN, tous les profils et Abteilungen) | 78, 79 | En ligne pour beaucoup de cas (`zwilling:loest_alles_1224`). Manque : « Heute nicht da » et « Team: Abwesend » (cfb3016b38f). **Train Leitstand, SMART-3** |
 | 🟡 | Ville et options moins encombrées, premium | 15, 120, 121, 123 | Vue calme en ligne (`zwilling:ruhe_1224`). Manque : la carte de la partie D. **Train Leitstand, JUMEAU-1** |
-| 🟡 | Toutes les fautes du Zwilling réparées, à 100 % | 122, 155, 156 | 6323843515f et dd00a3f7001 **en ligne avec le 68, 17:53**. Manque : Nachweise non lus et données à moitié chargées (**67e**) ; ce que la série du Leitstand trouvera : train Leitstand |
+| 🟡 | Toutes les fautes du Zwilling réparées, à 100 % | 122, 155, 156 | 6323843515f et dd00a3f7001 **en ligne avec le 68, 17:53**. Nachweise non lus : dit par chaque plan, **en ligne avec le 67d, 18:27**. Manque : absences pas encore chargées, Wily peut proposer quelqu'un en Urlaub (**67e**, S5) ; ce que la série du Leitstand trouvera : train Leitstand |
 | ✅ | La nuit calculée sur le serveur, prête le matin | 82, 136 | en ligne |
 
 ## Smart
@@ -74,7 +74,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 ## Écrans et aspect
 | | Demande | Messages | État et ce qui manque |
 |---|---|---|---|
-| 🟡 | Remettre les écrans cassés ou masqués, tous les modules | 128 à 133, 142, 145 | 15 profils relus contre le 22.12. par A4 (`ECRANS-REVENIR-1225.md`). **Une vraie perte trouvée** : Teamleiter, Lohn-Monat, « Was den Abschluss aufhält » et les points ouverts, depuis le 24.12. Remis dans 1a851eeda6d. **67d, A4** |
+| 🟡 | Remettre les écrans cassés ou masqués, tous les modules | 128 à 133, 142, 145 | 15 profils relus contre le 22.12. par A4 (`ECRANS-REVENIR-1225.md`). **Une vraie perte trouvée** : Teamleiter, Lohn-Monat, « Was den Abschluss aufhält » et les points ouverts, depuis le 24.12. Remis, **en ligne avec le 67d, 26.12. 18:27**. Manque : Projektmanager, Statistiker et Geschäftsführung à relire contre le 22.12. (**A4**, après « Wer ist da? ») |
 | ✅ | Changer de semaine et de date dans les modules (LN, Material…) | 129, 130 | en ligne |
 | ✅ | Fonctions sans écran : inventaire et correction | 128, 133, 145 | relu contre le 66b par MA-3 (`CODES-SANS-ECRAN-1226.md`) : une seule fonction restait sans écran, la source d’un LN manquant (« Woher weiß Wily das? »), faite, part avec le 70 |
 | 🟡 | CSS ultra premium partout, au téléphone aussi | 25, 123, 125 | Smart, ville, polices faits. Manque : Lage (**train Lage**), puis Anträge, Dokumente, Finanzen, Rechnungen (34536a5ec7e, pas encore vert). **CSS-BUERO, écran par écran, train à fixer** |
@@ -160,6 +160,8 @@ Ordre du Chef, 26.12., 14:03 : « Tout ce que j'ai demandé doit aller aussi ég
 **67c EN PRODUCTION 26.12. 17:24** (c120626dc0f, `index-D7sX6rRE.js`, démarrage vu à 1440 et 390 ; 254 écrans, 14 249 essais de Wily verts) : « den Krankenstand » ne devient plus « den Bus 5 » ; carte Ketten au réseau coupé. La vraie réparation suit dans le **67d** (règle réunie d0755daa435, Monatsabschluss du Teamleiter, « Bruno fällt aus » dans un chat, message à tous). **68** (la ville) part au TEST.
 
 **68 EN PRODUCTION 26.12. 17:53** (af7aa2909ed, `index-7YT2tXC5.js`, démarrage vu à 1440 et 390 ; 254 écrans, 0 faute ; Wily 12 578 verts, 0 rouge ; dix bancs de la ville sur dix) : la ville. Fonctions zwilling-ersatz et zwilling-nacht redéployées à 17:54. Leitstand et film éteints.
+
+**67d EN PRODUCTION 26.12. 18:27** (1eda2fa4430, posé 78b417bed54, `index-DCT9k_vO.js`, démarrage vu à 1440 et 390 ; 254 écrans, 0 faute ; gardes 1 785 fichiers, 22 587 verts, les rouges restants sont anciens) : Nachweise non lus dits dans les trois plans, Monatsabschluss du Teamleiter revenu, « Bruno fällt aus » dans un chat, règle réunie de Wily. Aucune fonction, aucune migration, aucune clé.
 
 67 = Wily et Lage ; 67b = accident « kleinen Unfall », Umsatz d'un client, ligne TÜV (S5 040599862e0) ; 68 = la ville ; 69 = poste de pilotage.
 
