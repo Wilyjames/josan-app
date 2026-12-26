@@ -1,6 +1,7 @@
 // S5, 25.12.2026 (Auftrag von COORD : die Messung von Z0 zeigte 13 % richtige Aufträge) — DIE TAFEL DER AUFTRÄGE UND EIN EINZIGER FÜLLER.
 // Eine Zeile je Auftrag : seine Karte, was getan wird, womit, und welche Werte sie braucht. {wer} muss gesagt sein ; [, {wann}] kommt dazu, wenn es gesagt ist.
 // Der Füller liest die Werte aus jeder Wendung (werteImSatz1225.js) und sagt den Auftrag so, wie die Karte ihn liest. Was fehlt, fragt die Karte. Neu ist ein Auftrag mit EINER Zeile, nie mit einer Liste von Sätzen. PUR : hier wird nichts geschrieben.
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { gebrochen } from "../fest1225.js"; import { frageMitten } from "../../../lib/assistent/frageMitten1225.js";
 import { txt, klein, orteIm, alsMuster } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { MA_TAFEL, TEAMLEITER_TAFEL, dazuMa } from "./auftragTafelMa1225.js"; import { mundart } from "./maMundart1225.js"; import { hausTafel, dazuHaus, hausProfil, kurzGefragt } from "./auftragTafelHaus1225.js"; import { hausDeutsch } from "./hausDeutsch1225.js"; import { hausFrei } from "./hausFrei1226.js"; import { nichtsVerloren } from "./nichtsVerloren1226.js"; import { stammBitte } from "./auftragTafelStamm1225.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
 

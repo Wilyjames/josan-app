@@ -1,5 +1,6 @@
 // S2, 25.12.2026 (Prüfung von Z0) — WER SICH IM SATZ VERBESSERT, MEINT DAS ZWEITE. « Gib Enno 300 Euro Vorschuss, nein 400 » → 400 ; « 10 Helme, ne 20 » → 20 ; « Setz Enno, nein Bruno, am Montag … ein » → Bruno ;
 // « um 9, ich meine 10 Uhr » → 10 Uhr. Ersetzt wird nur Gleiches durch Gleiches : Tag, Uhrzeit, Zahl, Person, Baustelle. Steht nach dem « nein » nichts davon, bleibt der Satz, wie er ist. PUR.
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { txt, klein, maVon, orteIm, TAGWORT } from "../handelnBueroHilfe.js";
 
 const WENDE = /(?:[\s,.;–-]*(?:\s|,)(?:nein|nee|nö|noi|ne\s+wart(?:e|et)?|ne\s+moment|quatsch|falsch|sorry|korrektur|korrigiere|ich\s+mein(?:e|te)?|besser\s+gesagt|vielmehr|äh+m?\s+nein)|[\s,]*\soder\s+(?:mach\S*|nimm|lieber|besser|doch)|\s*,\s*(?:ne\s+wart(?:e|et)?|ne\s+moment|moment|wart(?:e|et)?|ne|na|nä|noi|nö|doch|äh+m?|besser|lieber|halt|stopp))(?=[\s,:;.–-])[\s,:;.–-]*(?:(?:nein|doch|lieber|besser|ich\s+mein(?:e|te)|halt|quatsch|falsch|stopp|moment|wart(?:e|et)?)(?=[\s,])[\s,]*)*/iu;   // MA-1 25.12 : « ne quatsch, mittwoch »
@@ -28,7 +29,8 @@ const PAAR = [
 ];
 /** « fährt bei, äh, Cleo mit » : nach « bei », « nach », « den » fehlt noch das Wort. Das « äh » verbessert nichts. */
 const LAUT = /((?:^|\s)(?:beim?|nach|vom?|von|am|an|den|dem|der|die|das|zum|zur|im|in|ab|bis|für|mit))[\s,]+äh+m?[\s,]+(?=\S)/giu;
-export function selbstKorrektur(roh, welt = null) {
+export function selbstKorrektur(...a) { return merk("selbstKorrektur", a, () => selbstKorrekturEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function selbstKorrekturEinmal(roh, welt = null) {
   const q0 = nummerKlar(txt(roh)).replace(LAUT, "$1 "); if (!q0 || q0.length > 400 || /\?\s*$/u.test(q0)) return null; const paar = PAAR.reduce((s, [re, z]) => s.replace(re, z), q0), l = paar !== q0 ? eine(paar, welt) || paar.replace(/[\s,]+äh+m?[\s,]+/giu, " ").replace(/(\bN-\d+),\s+(?=ist\s)/u, "$1 ") : eine(q0, welt); if (l) return l;
   // « das Budget vom Projekt, äh, Übungstal auf 50000, nein 55000 » : ein « äh » ohne Verbesserung ist nur ein Laut
   const ohne = q0.replace(/^äh+m?[\s,]+/iu, "").replace(/[\s,]+äh+m?[\s,]+/giu, " "); return ohne === txt(roh) ? null : eine(ohne, welt) || ohne;

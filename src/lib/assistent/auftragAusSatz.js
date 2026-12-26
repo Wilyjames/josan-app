@@ -18,6 +18,7 @@
 //  RIEN NE PART D'ICI. L'écran montre l'aperçu ; le oui de la personne
 //  appelle le livre des ordres, qui appelle les portes de l'hôte.
 // ============================================================
+import { merk } from "./lauf1226.js";
 import { istAenderungsauftrag } from "./auftragOffen1224.js";
 import { fragenAn } from "./wissen/fragen/schalter.js";
 import { lesen } from "./grammatik.js"; import { klarerKopf } from "./klarerKopf1225.js";
@@ -59,7 +60,8 @@ const NUR_FRAGE = /^(wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|woher|wan
  *  @returns `null`, ou `{ auftrag, fehlt, titel, lesart }`
  */
 const AUFMACHEN = /^(?:bitte\s+)?(?:öffne|zeig|geh|gehe|spring|wechsel|bring\s+mich|navigier|führ\s+mich|show|open)\p{L}*(?!\p{L})|\b(?:mach|schlag)\p{L}*\b.*\bauf[.!]*$|\baufmachen\b/iu;
-export function auftragAusSatz(text, { erkannt = false, tueren = null, woerter = null, jetzt = null, zusatz = null } = {}) {   // G3 : `zusatz` (ex. ["antrag"]) passé à lesen et zuAuftrag ; absent = comme avant
+export function auftragAusSatz(...a) { return merk("auftragAusSatz", a, () => auftragAusSatzEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function auftragAusSatzEinmal(text, { erkannt = false, tueren = null, woerter = null, jetzt = null, zusatz = null } = {}) {   // G3 : `zusatz` (ex. ["antrag"]) passé à lesen et zuAuftrag ; absent = comme avant
   if (erkannt) return null;
   const t = String(text || "").trim();
   if (!t || (NUR_FRAGE.test(t) && fragenAn())) return null;

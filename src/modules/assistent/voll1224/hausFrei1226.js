@@ -1,6 +1,7 @@
 // A4, 26.12.2026 (Auftrag von COORD : die Sätze des Labors, die noch falsch ankommen, nach Ursache) — UNTERKUNFT, FAHRTEN UND PROJEKTE, FREI GESAGT. Drei Ursachen auf einmal :
 //   1. ein Auftrag, der wie eine Frage klingt (« Kann Sverres Zimmer noch zwei Nächte dazubekommen? ») ; 2. ein Tag in zwei Buchstaben (« mo », « di ») ; 3. ein Nachname allein (« brachfeld zieht später ein »).
 // Jede Zeile sagt den Satz, den die Karte schon liest. Was fehlt, fragt die Karte. Eine echte Frage bleibt eine Frage. PUR.
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { txt, maVon } from "../handelnBueroHilfe.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { hausDeutsch } from "./hausDeutsch1225.js"; import { umgestellt } from "./tlWorte1225.js"; import { dauerNach } from "./bisDatum1225.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
 
 const W = (s) => new RegExp(`(?:^|[^\\p{L}\\d])(?:${s})(?![\\p{L}\\d])`, "iu"), gross = (s) => txt(s).replace(/^\p{L}/u, (c) => c.toUpperCase());
@@ -139,7 +140,8 @@ const FRAGEN = [
 ];
 const PROFIL = (drole) => (drole === F ? [F] : drole === U ? [U] : ["projektmanager", "koordinator", "chefin", "master"].includes(drole) ? [P] : []);
 /** Der Auftrag, frei gesagt : { id, satz } ; `null` : hier steht nichts davon. */
-export function hausFrei(roh, { welt = null, jetzt = new Date(), drole = null, zeilen = ZEILEN } = {}) {
+export function hausFrei(...a) { return merk("hausFrei", a, () => hausFreiEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function hausFreiEinmal(roh, { welt = null, jetzt = new Date(), drole = null, zeilen = ZEILEN } = {}) {
   const meine = PROFIL(drole), t = txt(roh); if (!meine.length || !t || t.length > 260 || t.startsWith("⇢") || /["„“]/u.test(t)) return null;
   const s0 = tage(t), w = werteImSatz(hausDeutsch(s0, welt).replace(/(\d\.)?[\s.!?]+$/u, "$1"), { welt, jetzt }), wz = werteImSatz(hausDeutsch(s0, welt).replace(/(\d\.)?[\s.!?]+$/u, "$1"), { welt, jetzt, zurueck: true }), s = txt(w.s), namen = maVon(welt).map((m) => txt(m && m.name)).filter(Boolean);
   const h = HAUS.exec(s), T = [...s.matchAll(/\d\d\.\d\d\.\d{4}/gu)].map((m) => m[0]), hz = [...s.matchAll(new RegExp(`(?:in|ins|zu|nach)\\s+(?:die\\s+|das\\s+|der\\s+)?${HAUS.source.replace("(?:^|\\s)", "")}`, "gu"))].at(-1);

@@ -1,6 +1,7 @@
 // WILY · KEINE ANGABE GEHT VERLOREN (MA-1, 25.12.2026) — was ein Tag mit seiner Woche meint, steht als Datum da, bevor eine Karte liest. PUR.
 //  « freitag nächste woche », « übernächste woche dienstag », « freitag in einer woche », « montag bis mittwoch nächster woche », « letzte woche montag », « kw 2 dienstag » : jede Karte las das bisher anders, oft als ganze Woche.
 //  Nur wo Tag und Woche zusammen gesagt sind. « nächsten Freitag », « nächste Woche » allein, « auf nächste Woche » (kopieren, verlegen) bleiben, wie sie sind.
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { euroGesagt } from "../../../lib/format.js";
 import { alsMuster } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js";
 
@@ -37,7 +38,8 @@ function dauerAus(s, jetzt) {
   return s.replace(m ? AB_N : N_AB, (_, v) => `${v}vom ${de(von)} bis ${de(berlinTagPlus(von, n - 1))}`);
 }
 /** Der Satz mit ausgeschriebenen Tagen ; ohne Tag samt Woche derselbe Satz. Nach einem Doppelpunkt steht ein Text, der bleibt. */
-export function tageAusschreiben(satz, jetzt = new Date()) {
+export function tageAusschreiben(...a) { return merk("tageAusschreiben", a, () => tageAusschreibenEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function tageAusschreibenEinmal(satz, jetzt = new Date()) {
   const s = String(satz == null ? "" : satz), i = s.search(/:\s/u), kopf = i > 0 ? s.slice(0, i) : s, rest = i > 0 ? s.slice(i) : ""; if (!/woch|(?:^|\s)kw\s*\d|einschl|inkl|übern|viertel|tage?(?!\p{L})/iu.test(kopf)) return s;
   let k = kopf.replace(new RegExp(`(^|\\s)bis\\s+(?:einschließlich|einschliesslich|einschl\\.?|inklusive|inkl\\.?)\\s+`, "giu"), "$1bis ");
   k = k.replace(UEBER, (g, v, t, ab, ganz) => { const h = berlinTag(jetzt), da = (nr(t) - ((new Date(`${h}T12:00:00Z`).getUTCDay() + 6) % 7) + 7) % 7; return `${v}${mitWort(`${ganz.slice(0, ab)}${v}`, de(berlinTagPlus(h, (da || 7) + 7)))}`; });   // « übernächsten Dienstag » war der nächste

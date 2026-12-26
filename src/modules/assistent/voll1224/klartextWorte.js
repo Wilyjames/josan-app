@@ -1,5 +1,6 @@
 // S2, 25.12.2026 (Prüfung von Z0 : 318 Sätze, in Berlin, in Schwaben, in Bayern, am Telefon gesagt) — DAS WORT, WIE ES GESAGT WIRD → DAS WORT, WIE ES GESCHRIEBEN WIRD.
 // Mundart, Zahlwörter (« achtaneinzgtausndzwoahundat »), Tage (« bis achten januar », « ende november 2029 ») und Wagen (« kasten zwoa », « bus sechse »). Nur für klartext1225.js : der Satz der Person bleibt auf dem Schirm, wie sie ihn sagte. PUR.
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { MUND_DREI } from "./klartextDrei1225.js";
 
 const MUND = [
@@ -65,4 +66,5 @@ export const wagenKlar = (s) => s.replace(/(^|[\s,(])(kasten(?:wagen)?|kleinwag(
 
 export const mundart = (s) => MUND.reduce((x, [re, z]) => x.replace(re, z), LAUT.reduce((x, [re, z]) => x.replace(re, z), s));
 /** Der ganze Satz in Schriftdeutsch. */
-export function schriftdeutsch(roh, jetzt, zurueck = false) { const s = wagenKlar(mundart(String(roh || "").replace(/\s+/gu, " ").trim())); return zahlen(tageKlar(s, jetzt, zurueck)).replace(/(\d) (?:euro|€) (\d\d)(?!\d)/giu, "$1,$2 Euro").replace(/\s+/gu, " "); }
+export function schriftdeutsch(...a) { return merk("schriftdeutsch", a, () => schriftdeutschEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function schriftdeutschEinmal(roh, jetzt, zurueck = false) { const s = wagenKlar(mundart(String(roh || "").replace(/\s+/gu, " ").trim())); return zahlen(tageKlar(s, jetzt, zurueck)).replace(/(\d) (?:euro|€) (\d\d)(?!\d)/giu, "$1,$2 Euro").replace(/\s+/gu, " "); }

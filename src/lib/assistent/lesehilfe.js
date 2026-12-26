@@ -13,12 +13,15 @@
 //  rend `null`, une semaine hors de 1 à 53 n'est pas une semaine. Ce fichier
 //  ne connaît ni la maison, ni les droits, ni l'écran : il lit du texte.
 // ============================================================
+import { wort } from "./lauf1226.js";
 import { isoDay, berlinTag, berlinTagPlus } from "../dates.js";
 
 /** Le texte, mis à plat : apostrophes unifiées, lettres turques et polonaises
  *  ramenées à leur base, signes retirés, minuscules. C'est la forme sur
  *  laquelle TOUS les motifs travaillent. */
-export function normalisieren(text) {
+const normal = wort(normalRoh);   // Z2 26.12 : dieselben Namen und Wörter nur einmal (lauf1226.js)
+export function normalisieren(text) { return normal(text); }
+function normalRoh(text) {
   return String(text == null ? "" : text)
     .replace(/[’`´]/g, "'")
     .replace(/ı/g, "i").replace(/İ/g, "I").replace(/ł/g, "l").replace(/Ł/g, "L")

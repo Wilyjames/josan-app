@@ -3,11 +3,13 @@
 //  Une carte se montre seulement si elle porte ce que la phrase nomme : la personne, l'argent, le jour, et le verbe (löschen, ablehnen, freigeben …).
 //  Sinon pas de carte : une phrase calme dit ce qui a été compris et ce qui manque, et que rien n'est fait. Rien ne s'écrit ici.
 // ============================================================
+import { merk } from "../../../lib/assistent/lauf1226.js";
 import { maOhneGefahr } from "./gefahr1225.js"; import { probeStatt } from "./nurProbe1226.js"; import { mundart } from "./klartextWorte.js"; import { verbessert } from "../../../lib/assistent/freieSaetze1225.js"; import { RUF, txt, klein, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { ohneVerworfenes, selbstKorrektur } from "./selbstKorrektur.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js"; import { besser, deckung, wege, TACH } from "./kartenDeckung1225.js"; import { richtigRum, GEGEN_TITEL } from "./gegenteil1225.js"; import { nichtLuecke } from "./nichtWache1225.js"; import { tageGesagt } from "./angaben1225.js"; import { mitWagen } from "./ressourcenWort1225.js"; import { tagFragen } from "./wochentagHeute1225.js";
 
 const worte = (s) => txt(s).split(/[^\p{L}\d'-]+/u).filter(Boolean);
 /** Les personnes dites : nom entier, prénom (aussi au génitif), « Herr/Frau X ». Un prénom porté par plusieurs : l'une d'elles suffit. → [[noms possibles], …] */
-export function genannte(satz, leute) {
+export function genannte(...a) { return merk("genannte", a, () => genannteEinmal(...a), true); }   // Z2 26.12 : einmal je Lauf (lauf1226.js)
+function genannteEinmal(satz, leute) {
   const l = (leute || []).filter((m) => m && txt(m.name) && !m.deletedAt).map((m) => txt(m.name)), k = ` ${worte(satz).join(" ").toLowerCase()} `, out = [], w = worte(satz);
   const ganz = l.filter((n) => n.includes(" ") && k.includes(` ${worte(n).join(" ").toLowerCase()} `)); for (const n of new Set(ganz)) out.push([n]);
   const vor = new Set(ganz.flatMap((n) => worte(n).map((x) => x.toLowerCase())));
