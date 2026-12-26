@@ -58,3 +58,5 @@ html.leit #zeit.film.zl #filmz .fz-geste:before{content:"";position:absolute;ins
 html.leit #rahmen #schilder .s.smartn:not(.lk){height:23px;min-height:0;padding-top:0;padding-bottom:0}html.leit #rahmen #schilder .s.smartn:not(.lk)>.snr{height:17px;min-height:0;line-height:17px;padding-top:0;padding-bottom:0}
 html.leit.ruhe #rahmen#rahmen[data-lsu]:not(.voll) #zband.direkt :is(.dwas,.dda){margin-top:5px}}
 html.leit #schilder .lkr>i{font-style:normal}
+/* Über der hellen Stadt am Tag bleibt der kleine Name lesbar */
+@media(max-width:950px){html.leit #rahmen #schilder .s.still.sn:not(:hover):not(:focus-visible){background:#06131e8f;border-radius:4px;color:#dde7ef}}
