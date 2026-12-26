@@ -5,6 +5,9 @@
 //  Le moteur est celui de la ville (simkern/index.js, rechnen) : aucun deuxième calcul, le même nombre partout. Rien n'est écrit.
 //  Tout est chargé à la demande : l'écran du geste ne porte pas ce code.
 // ============================================================
+import { werDaZeichen } from "../../lib/verfuegbarkeit/nummer1226.js";
+import { standWirksam } from "../../lib/verfuegbarkeit/wirksam1226.js";
+
 export const WORKER_MAX_MS = 20000;
 let fabrik = () => new Worker(new URL("./folgen.worker.js", import.meta.url), { type: "module" });
 /** Pour les essais : la fabrique du Worker ; null = pas de Worker. Rend la fonction qui remet l'ancienne. */
@@ -75,7 +78,7 @@ export function vorherSetzen(stand, ereignisse) {
  */
 export async function folgenRechnen(ereignisse, o = {}) {
   if (o.standVon) return rechnenJetzt(ereignisse, o);
-  const k = JSON.stringify(ereignisse), da = GEMERKT.get(k);
+  const k = `${werDaZeichen() || ""}${JSON.stringify(ereignisse)}`, da = GEMERKT.get(k);   // « Wer ist da? » : une réponse a changé, le calcul d'avant ne vaut plus
   if (da && Date.now() - da.am < MERK_MS) return da.p;
   const p = (REIHE = REIHE.then(() => rechnenJetzt(ereignisse, o), () => rechnenJetzt(ereignisse, o)));   // un seul calcul à la fois, dans l'ordre des demandes
   GEMERKT.set(k, { am: Date.now(), p }); p.then((x) => { if (!x) GEMERKT.delete(k); }, () => GEMERKT.delete(k));
@@ -128,7 +131,7 @@ export async function standHeute(AS, laden, { imPlan = imWochenplan, uhr = Date.
   if (!FRISCH.p || uhr() - FRISCH.am > FRISCH_MS) FRISCH = { am: uhr(), p: Promise.resolve().then(laden).catch(() => null) };
   const n = await FRISCH.p, s = AS.appStand(); if (!n || !Array.isArray(n.weeks) || !n.weeks.length || !s) return s;
   const neu = new Map(n.weeks.map((w) => [txt(w.tag), w])), alt = (s.weeks || []).map((w) => { const t = txt(w && w.tag), x = neu.get(t); neu.delete(t); return x || w; });
-  return { ...s, ...Object.fromEntries(["sd", "verf", "antraege", "qualis"].filter((k) => n[k]).map((k) => [k, n[k]])), weeks: neu.size ? [...alt, ...neu.values()].sort((a, b) => String(a.monday).localeCompare(String(b.monday))) : alt };
+  return standWirksam({ ...s, ...Object.fromEntries(["sd", "verf", "antraege", "qualis"].filter((k) => n[k]).map((k) => [k, n[k]])), weeks: neu.size ? [...alt, ...neu.values()].sort((a, b) => String(a.monday).localeCompare(String(b.monday))) : alt });   // `n.verf` est lu brut : le mot de l'Einsatzleitung (« Wer ist da? ») revient par-dessus, sinon il se perdait hors du Wochenplan
 }
 /** Dieselben Nachweise wie « Bester Plan » (planung:plan_ungeprueft_1226 ; aus : derselbe Stand). */
 const mitNachweisen = async (stand, jetzt = Date.now()) => (await import("../einsatzsteuerung/besterPlan/nachweise1226.js")).nachweiseFuerPlan(stand, { jetzt });
@@ -149,7 +152,7 @@ export async function mitFernenWochen(stand, ereignisse, { laden = null, heute =
   const da = new Set(wochen.map((w) => txt(w && w.tag))), a = fern[0], z = fern[fern.length - 1];
   const dazu = L.weeks.filter((w) => { const m = montagIso(w); return w && m && txt(w.tag) && !da.has(txt(w.tag)) && m <= z && isoPlus(m, 6) >= a; });
   if (!dazu.length) return stand;
-  const mehr = { ...stand, weeks: [...wochen, ...dazu].sort((a, b) => String(a.monday).localeCompare(String(b.monday))) };
+  const mehr = standWirksam({ ...stand, weeks: [...wochen, ...dazu].sort((a, b) => String(a.monday).localeCompare(String(b.monday))) });   // aussi pour les jours ajoutés
   return mehr.nachweise ? mitNachweisen(mehr, h.getTime()) : mehr;   // die neuen Tage brauchen auch ihr Ja / Nein
 }
 async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null, wocheLaden = null, fernLaden = null } = {}) {

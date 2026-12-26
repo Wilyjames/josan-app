@@ -4,6 +4,7 @@
 // ============================================================
 import { ERSATZ_TUER, ersatzWissenSetzen, wissenVon } from "./u-ersatz.js";
 import { nichts, uhr, viele } from "./vertrag.js";
+import { werDaZeichen } from "../../verfuegbarkeit/nummer1226.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), motor = () => import("../../../modules/zwillingFolgen/ersatzLoesen.js");
 const UNGELESEN = "Der Plan ist gerade nicht gelesen. Es wurde nichts geändert.";
@@ -14,7 +15,7 @@ const anders = (w) => `Der Plan hat sich inzwischen geändert, diese Lösung pas
 /** Bett oder Fahrt ging nicht, der Plan steht : der Knopf führt genau dorthin, wo der Rest eingetragen wird. */
 const NACHHOLEN = { unterkunft: "Unterkunft öffnen", fahrgemeinschaft: "Fahrgemeinschaft öffnen" }, nachholen = (e) => { const p = L(e.nachholen).find((x) => NACHHOLEN[x]); return p ? { oeffnen: { text: NACHHOLEN[p], view: p } } : {}; };
 /** Liest und rechnet nur : die Namen für die Knöpfe. */
-async function wissen({ ursache, dinge }) { const M = await motor(), l = L(dinge).map(DING), r = await wegeFuer(M, ursache, l); if (r) ersatzWissenSetzen(ursache, r.je); return { gelesen: !!r }; }
+async function wissen({ ursache, dinge }) { const M = await motor(), l = L(dinge).map(DING), z = werDaZeichen(), r = await wegeFuer(M, ursache, l); if (r) ersatzWissenSetzen(ursache, r.je, z); return { gelesen: !!r }; }
 
 async function einsetzen({ ursache, dinge }, wer) {
   const M = await motor(), l = L(dinge).map(DING), r = await wegeFuer(M, ursache, l.map(({ kennung, ...d }) => d)); if (!r) return nichts(l, UNGELESEN);   // eslint-disable-line no-unused-vars
