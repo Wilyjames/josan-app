@@ -124,6 +124,16 @@ describe("Wily wartet auf den ganzen Stand", () => {
     const s = await standVon({ welt }, null, { dazu: async () => {}, frist: 5000 }); expect(s.antraege).toEqual([{ id: "u1" }]); expect(s.qualis).toEqual([]);
     AS._appStandLeeren(); AS.appStandMelden({ ...voll, antraege: null }, da); expect(await standVon({ welt }, null, { dazu: async () => {}, frist: 20 })).toEqual({ knapp: ["Abwesenheiten"] }); AS._appStandLeeren();
   }, 60000);
+  it.each(["master", "chefin", "einsatzleiter"])("%s ohne Leserecht : die drei Pläne bleiben, und Wily sagt, was nicht einsehbar ist", async (drole) => {
+    const { standVon } = await import("../wily.js"), AS = await import("../../v2/anschluss/appStand.js"), ohne = { ...voll, antraege: null, qualis: null }, lies = (darf, st = ohne) => { AS._appStandLeeren(); return standVon({ welt }, null, { dazu: async () => { AS.appStandMelden(st, da); }, frist: 300, darf }); };
+    const s = await lies(async () => false); expect(s.knapp).toBeUndefined(); expect(s.zu).toEqual(["Abwesenheiten", "Qualifikationen"]);
+    const o = O("Baustelle X, 3 Leute, KW 49"), r = await _zielLesenMit({ ...o, kontext: { ...o.kontext, drole } }, { stand: s, opt: {} }), text = r.antwort.saetze.map((x) => x.text).join(" ");
+    expect(r.antwort.vorschlaege.length).toBeGreaterThan(0); expect(text).toContain("Abwesenheiten nicht einsehbar, bitte prüfen."); expect(text).toContain("Qualifikationen nicht einsehbar, bitte prüfen.");
+    expect((await lies(async (k) => k !== "state:antraege")).zu).toEqual(["Abwesenheiten"]);
+    const leer = await lies(async () => true); expect(leer.zu).toBeUndefined(); expect(leer.antraege).toEqual([]);   // erlaubt, am Server steht nichts
+    expect(await lies(async () => null)).toEqual({ knapp: ["Abwesenheiten", "Qualifikationen"] });   // keine Antwort : nicht gelesen, kein Plan
+    expect((await lies(async () => false, voll)).zu).toBeUndefined(); AS._appStandLeeren();
+  }, 60000);
   it("warum : ohne die Anträge stünde jemand im Urlaub im Plan", () => {
     const O3 = { heute: "2026-11-23", ziel: { baustelle: "Baustelle X", anzahl: 3, montag: "2026-11-30" }, rolle: "chefin" }, leute = (s) => new Set(dreiPlaene(s, O3).plaene.flatMap((x) => x.zuteilungen.map((z) => z.ressourceId)).filter((x) => !x.startsWith("extern:")));
     const wer = [...leute({ ...STAND, antraege: [] })][0], frei = [{ id: "u1", typ: "urlaub", status: "genehmigt", mitarbeiterId: wer, maId: wer, von: "2026-11-30", bis: "2026-12-06" }];
