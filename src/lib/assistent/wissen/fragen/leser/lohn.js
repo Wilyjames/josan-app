@@ -64,6 +64,9 @@ const name = (zb) => txt(zb.person && zb.person.name);
 const punktWort = (p, L) => (p.id === "bestaetigt" && L.laeuft ? `${punktText(p).replace("nicht bestätigt", "im ganzen Monat nicht bestätigt")}` : punktText(p));
 const PRUEF = ["lohnPruefung", "antraege"];
 
+/** « vergessen sich auszustempeln », « nicht abgemeldet » ; « früher Feierabend gemacht als geplant ». */
+const OHNE_ENDE = /aus(?:zu)?\s?(?:ge)?stempel|aus(?:zu)?\s?(?:ge)?checken|ausgecheckt|abzumelden|(?:nicht|nich|ned|net|vergessen)\s(?:\p{L}+\s){0,2}ab\s?(?:ge|zu)?melde/iu, FRUEHER = /(?:früher|eher|zu früh|vor der zeit|vorzeitig)\s(?:\p{L}+\s){0,3}(?:feierabend|schluss|gegangen|weg|heim|nach hause|abgehauen|aufgehört|abgemeldet|fertig)|(?:feierabend|schluss)\s(?:\p{L}+\s){0,2}(?:früher|eher|zu früh)/iu;
+
 export const LOHN = {
   "lohn-f1": {
     titel: "Lohn-Monat prüfen", quelle: "Lohn-Monat (Prüfpunkte vor dem Abschluss)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["lohnGeld"],
@@ -113,6 +116,13 @@ export const LOHN = {
       const AUTO = x.drole === "einsatzleiter" ? { view: "durchfuehrung" } : LOHN_AUTO;
       const z = zeitraum(x.f, "monat"), l = befunde(x, z, (zb) => schichtBeendet(zb.tag, zb.plan.von, zb.plan.bis, x.jetzt.getTime())).map((zb) => ({ zb, s: istStand(zb) })).sort((a, b) => a.zb.tag.localeCompare(b.zb.tag)), fehlt = l.filter((e) => e.s === "fehlt"), offen = l.filter((e) => e.s === "entscheiden");
       if (!l.length) return satz(`${z.wort}: Es gibt noch keine beendete Schicht im geladenen Plan.`, [], { ziel: AUTO });
+      const roh = `${txt(x.f.roh)} ${txt(x.f.text)}`, offenEnde = OHNE_ENDE.test(roh), frueher = !offenEnde && FRUEHER.test(roh);   // Z0 26.12 (l3, o5) : gemeldet gegen geplant, aus denselben Zeiten
+      if (offenEnde || frueher) {
+        const I = (e) => e.zb.ist || {}, da = l.filter((e) => txt(I(e).von)), minuten = (e) => { const [a, b] = [txt(I(e).bis), txt(e.zb.plan.bis)].map((s) => { const m = /^(\d{1,2}):(\d{2})/u.exec(s); return m ? +m[1] * 60 + +m[2] : null; }); return a == null || b == null ? 0 : ((b - a + 2160) % 1440) - 720; };
+        const F = da.filter((e) => (offenEnde ? !txt(I(e).bis) : minuten(e) > 0)), n = einmal(F.map((e) => name(e.zb))), grenze = `Gezählt sind beendete Schichten mit gemeldeter Zeit: ${da.length} von ${l.length}.`, zeile = (e) => ({ text: `${name(e.zb)}: ${tagWort(e.zb.tag)}, ${txt(e.zb.plan.baustelle) || "ohne Baustelle"}, ${offenEnde ? `Beginn ${I(e).von}, Ende fehlt` : `Ende ${I(e).bis} statt ${e.zb.plan.bis}, ${minuten(e)} Minuten früher`}`, ziel: AUTO });
+        if (!da.length) return satz(`${z.wort}: Zu keiner beendeten Schicht ist eine Zeit gemeldet. Ob ${offenEnde ? "sich jemand nicht abgemeldet hat" : "jemand früher gegangen ist"}, kann ich deshalb nicht sagen.`, [], { ziel: AUTO });
+        return satz(F.length ? `${z.wort}: ${n.slice(0, 5).join(", ")}${n.length > 5 ? ` und ${n.length - 5} weitere` : ""} ${n.length === 1 ? "hat" : "haben"} ${offenEnde ? "einen Beginn gemeldet, aber kein Ende" : "früher aufgehört als geplant"}.` : `${z.wort}: ${offenEnde ? "Bei jeder gemeldeten Zeit steht auch das Ende." : "Niemand hat nach den gemeldeten Zeiten früher aufgehört."}`, F.map(zeile), { ziel: AUTO, grenze });
+      }
       const wer = einmal(fehlt.map((e) => name(e.zb)));
       return satz(fehlt.length || offen.length ? `${z.wort}: ${/freigegeben/i.test(x.f.text) && !offen.length && l.length > fehlt.length ? `Alle ${l.length - fehlt.length} eingetragenen Ist-Zeiten sind freigegeben. ` : ""}${fehlt.length ? `${zahlWort(fehlt.length, "Ist-Zeit fehlt", "Ist-Zeiten fehlen")} von ${zahlWort(wer.length, "Person", "Personen")}` : "Es fehlt keine Ist-Zeit"}${offen.length ? `, ${offen.length} ${offen.length === 1 ? "ist" : "sind"} noch nicht entschieden` : ""}.` : `${z.wort}: Alle ${l.length} Ist-Zeiten sind da.`,
         [...fehlt, ...offen].map((e) => ({ text: `${name(e.zb)}: ${tagWort(e.zb.tag)}, ${txt(e.zb.plan.baustelle) || "ohne Baustelle"}${e.s === "fehlt" ? "" : `, gemeldet ${e.zb.ist.von}–${e.zb.ist.bis}, Entscheidung offen`}`, ziel: AUTO, ...(e.s === "fehlt" && !x.f.person && e.zb.ort ? ding(tagDing("schicht", e.zb.tag, e.zb.ort.bi), `${txt(e.zb.plan.baustelle) || "ohne Baustelle"}, ${tagWort(e.zb.tag)}`) : {}) })), { ziel: AUTO, grenze: "Gezählt sind beendete Schichten. Wer abwesend war, zählt nicht mit." });

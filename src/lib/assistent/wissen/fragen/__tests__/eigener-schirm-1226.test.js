@@ -18,3 +18,10 @@ it("das QM hört die Arbeitsunfälle aus seinem Register, nie aus dem Verbandbuc
   const leer = frag("qm", "Hatten wir einen Arbeitsunfall?", { ...welt(), abweichungen: [] }); expect(leer.refus.code).toBe("kein_recht"); expect(leer.refus.text).toContain("In den Abweichungen steht kein Arbeitsunfall");
   expect(frag("einsatzleiter", "Hatten wir einen Arbeitsunfall?").refus.code).toBe("kein_recht"); expect(mit).toBeTruthy();
 });
+it("wer sich nicht abgemeldet hat und wer früher ging : aus den gemeldeten Zeiten, nie geraten", () => {
+  const w = istWelt(), P = w.fragen.istPruefung.wert, id0 = Object.keys(P.ist).find((k) => P.ist[k] && P.ist[k].von && P.ist[k].bis); expect(id0).toBeTruthy();
+  const mitIst = (z) => ({ ...w, fragen: { ...w.fragen, istPruefung: { ...w.fragen.istPruefung, wert: { ...P, ist: { ...P.ist, [id0]: { ...P.ist[id0], ...z } } } } } });
+  const alle = text(frag("einsatzleiter", "⇢lohn-f4 Wer hat diesen Monat früher Feierabend gemacht als geplant?", mitIst({ bis: "09:00" }))); expect(alle).toContain("früher aufgehört als geplant"); expect(alle).toContain("Ende 09:00 statt");
+  expect(text(frag("einsatzleiter", "⇢lohn-f4 Wer hat diesen Monat vergessen sich auszustempeln?", mitIst({ bis: "" })))).toMatch(/kein Ende|kann ich deshalb nicht sagen/u);
+  const ohne = { ...w, fragen: { ...w.fragen, istPruefung: { ...w.fragen.istPruefung, wert: { ...P, ist: {} } } } }; expect(text(frag("einsatzleiter", "⇢lohn-f4 Wer hat diesen Monat vergessen sich auszustempeln?", ohne))).toContain("ist eine Zeit gemeldet");
+});

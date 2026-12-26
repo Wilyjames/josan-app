@@ -28,7 +28,13 @@ function mitAbwesenden(x, q, r) {
   return { ...r, kopf: `${r.kopf} ${hin}` };
 }
 
-export function planFrageAntwort(x, q0) { return mitAbwesenden(x, q0, planFrageRechnen(x, q0)); }
+export function planFrageAntwort(x, q0) { return mitQuote(x, q0, mitAbwesenden(x, q0, planFrageRechnen(x, q0))); }
+/** Z0 26.12 : wie viel Prozent der Leute an diesem Tag eingeteilt sind. Nur ein Tag ; ohne Mitarbeiterliste keine Prozente. */
+function mitQuote(x, q, r) {
+  const z = q.zeiten.length === 1 ? q.zeiten[0] : null; if (!q.quote || !r || !r.kopf || r.gemessen === false) return r; const alle = x.leute.filter((m) => m.aktiv !== false && !m.archiviert && !m.ausgetreten).length; if (!z || z.art !== "tag" || z.rand || !alle) return r;
+  const n = new Set(schichtenIn(x, z).filter((e) => (!q.ort || txt(e.baustelle).toLowerCase() === q.ort.toLowerCase()) && (!q.nacht || istNachtEinsatz(e)) && (!q.funktion || funktionsCode(e.funktion) === q.funktion)).map(wer)).size;
+  return { ...r, kopf: `${z.wort}: ${Math.round((n * 100) / alle)} Prozent. ${n} von ${alle} Mitarbeitern ${n === 1 ? "ist" : "sind"} eingeteilt${q.nacht ? ", in der Nachtschicht" : ""}${q.ort ? `, auf ${q.ort}` : ""}.` };
+}
 function planFrageRechnen(x, q0) {
   const H = x.heute, q = q0.bisher ? { ...q0, zeiten: q0.zeiten.map((z) => (!z.rand && z.von < H && z.bis > H && z.art !== "tag" ? { ...z, bis: H, wort: `${z.wort.replace(/ \(.*\)$/u, "")} bis heute, ${datum(H)}` } : z)) } : q0, uhrJetzt = (() => { const d = new Date(x.jetzt); return hm(d.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" })) || 0; })();
   const fe = new Set([+H.slice(0, 4) - 1, +H.slice(0, 4), +H.slice(0, 4) + 1].flatMap((j) => deutscheFeiertage(j)).map((t) => txt(t).slice(0, 10)));
