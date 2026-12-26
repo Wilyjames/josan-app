@@ -69,7 +69,7 @@ export function wacheAusSatz(roh, { baustellen = [], jetzt = new Date() } = {}) 
     const rest = txt(satz.replace(MICH, "").replace(IN, " ").replace(UHR, " ").replace(ZEITWORTE, " ").replace(/[.!]+$/u, ""));
     const text = txt(rest.replace(/^[:,\s]+/u, "").replace(/^an\s+/iu, "Denk an ").replace(/^(?:daran,?\s+)?dass\s+/iu, "Dass "));
     const fehlt = [...(z.fehlt ? [z.fehlt === "zeit" ? "zeit" : z.fehlt === "vorbei" ? "wache_vorbei" : "uhrzeit"] : []), ...(text ? [] : ["wache_text"])];
-    return fehlt.length ? { art: "zeit", fehlt } : { art: "zeit", text: text[0].toUpperCase() + text.slice(1), am: z.am };
+    return fehlt.length ? { art: "zeit", fehlt } : { art: "zeit", text: text.replace(/^an:\s*(?=\S)/iu, "").replace(/^\p{L}/u, (c) => c.toUpperCase()), am: z.am };
   }
   const s = SAG.exec(satz); if (!s) return null;
   const was = s[1]; const fakt = faktAusSatz(was, satz); if (fakt) return fakt;
