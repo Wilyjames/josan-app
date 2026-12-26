@@ -51,8 +51,9 @@ await setzen(a1.vorher); await warten("2-rueckgaengig", (n, l) => gleich(l, ref[
 // ② niemand ist da : niemand darf vorgeschlagen werden, nirgends
 const a2 = await setzen(zeilen(NAMEN, "nicht")); await warten("3-niemand-da", (n, l) => !l.length);
 await setzen(a2.vorher); await warten("4-rueckgaengig", (n, l) => gleich(l, ref[n]));
-// ③ ein « Verfügbar » allein nimmt niemandem den Platz : wer kein Wort hat, wird weiter vorgeschlagen
-if (ref["Wily"].length) { const a3 = await setzen(zeilen([ref["Wily"].at(-1)], "da")); await warten("5-eine-ja-die-anderen-ohne-wort", (n, l) => gleich([...l].sort(), [...ref[n]].sort())); await setzen(a3.vorher); }
+// ③ die Fiche ist halb gefüllt (Wort des Chefs, 18:19) : wer ein Wort hat, für den gilt die Fiche ; für alle anderen die Mitarbeiterliste
+if (ref["Wily"].length > 2) { const nein = [...new Set([...opfer, ref["Wily"][1]])], ja = ref["Wily"].filter((n) => !nein.includes(n)).slice(0, 3), a3 = await setzen([...zeilen(nein, "nicht"), ...zeilen(ja, "da")]); console.log(`\nHalb gefüllt : nicht ${nein.join(", ")} · verfügbar ${ja.join(", ")} · alle anderen ohne Wort`);
+  await warten("5-halb-gefuellt", (n, l) => (n === "Smart" ? null : n === "Wily" ? gleich([...l].sort(), ref[n].filter((x) => !nein.includes(x)).sort()) : flaechen[n].zahl ? !gleich(l, ref[n]) && l.length > 0 : !l.some((x) => nein.includes(x)))); await setzen(a3.vorher); await warten("6-rueckgaengig", (n, l) => gleich(l, ref[n])); }
 // ④ nichts bleibt liegen
 const rest = (await b.db.query("select count(*)::int n from public.verfuegbarkeit_woche")).rows[0].n; if (rest) rot++; console.log(`\n${rest ? "ROT" : "gut"}  Zeilen nach allem Zurücknehmen : ${rest}`);
 const pannen = [...new Set(geraete.flatMap((s) => s.konsole.filter((x) => /pageerror/.test(x))))].slice(0, 4); if (pannen.length) { rot++; console.log("Pannen : " + pannen.join(" | ")); }
