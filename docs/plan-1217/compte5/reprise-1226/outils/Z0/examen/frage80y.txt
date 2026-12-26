@@ -1,0 +1,40 @@
+einsatzleiter|frage|Kannst du mir kurz sagen, wen ich Samstag alles verplant habe?|Welche Mitarbeiter sind am Samstag, 26.12.2026 eingeteilt, und auf welcher Baustelle jeweils?|tag
+chefin|frage|sind wir di komplett od klemmts wo|Sind am Dienstag, 29.12.2026 alle Schichten voll besetzt, und wo fehlen gegebenenfalls wie viele Leute?|tag
+einsatzleiter|frage|brauch nen ersatzman für donnerstag, wer hätt luft|Welche Mitarbeiter sind am Donnerstag, 31.12.2026 nicht eingeteilt und verfügbar (kein Urlaub, nicht krank)?|tag
+chefin|frage|Mit wie vielen Leuten waren wir am Dienstag unterwegs?|Wie viele Mitarbeiter haben am Dienstag, 22.12.2026 gearbeitet?|tag
+einsatzleiter|frage|personal 5.1.?|Welche Mitarbeiter sind am Dienstag, 05.01.2027 eingeteilt, und auf welcher Baustelle jeweils?|tag
+chefin|frage|Gibt es am Sonntag irgendwo Betrieb, und falls ja, mit welcher Mannschaft?|Auf welchen Baustellen sind am Sonntag, 27.12.2026 Schichten geplant, und welche Mitarbeiter sind dafür eingeteilt?|tag
+einsatzleiter|frage|mittwoch abend die nachtschichtler, namen bitte|Welche Mitarbeiter sind in der Nacht von Mittwoch, 30.12.2026 auf Donnerstag, 31.12.2026 in der Nachtschicht eingeteilt?|tag
+chefin|frage|wer macht grad blau.. äh is krankgeschriebn mein ich, u wie lang noch|Welche Mitarbeiter sind am Donnerstag, 24.12.2026 krankgemeldet, und bis zu welchem Datum jeweils?|tag
+einsatzleiter|frage|Zweite Januarwoche: Wer ist da nicht verfügbar?|Welche Mitarbeiter sind in der KW 2 (11.01. bis 17.01.2027) wegen Urlaub, Krankheit oder aus einem anderen Grund abwesend?|tag
+chefin|frage|letzte woch gsamtstunden alle zam?|Wie viele Arbeitsstunden haben alle Mitarbeiter in der KW 51 (14.12. bis 20.12.2026) zusammen geleistet?|tag
+einsatzleiter|frage|falk di früh od nacht?|Ist Falk Demowski am Dienstag, 29.12.2026 in einer Frühschicht oder in einer Nachtschicht eingeteilt?|person
+chefin|frage|Was hat Gesa letzten Monat an Stunden zusammengebracht?|Wie viele Arbeitsstunden hat Gesa Platzhalter im November 2026 (01.11. bis 30.11.2026) geleistet?|person
+einsatzleiter|frage|kan ich dario am so anrufen od hat der urlaub|Hat Dario Beispiel am Sonntag, 27.12.2026 Urlaub?|person
+chefin|frage|Elifs freie Tage: Was steht ihr dieses Jahr noch zu?|Wie viele Resturlaubstage hat Elif Übungsberg für das Jahr 2026 am Donnerstag, 24.12.2026 noch?|person
+einsatzleiter|frage|brauch ma schnell brunos nummer|Welche Telefonnummer ist für Bruno Probst-Probe hinterlegt?|person
+chefin|frage|Ist Arvid inzwischen wieder gesund gemeldet?|Ist Arvid Brachfeld am Donnerstag, 24.12.2026 noch krankgemeldet, und falls ja, bis zu welchem Datum?|person
+chefin|frage|falk befristet od fest angstellt|Ist der Arbeitsvertrag von Falk Demowski befristet oder unbefristet, und falls befristet, bis zu welchem Datum?|person
+einsatzleiter|frage|Beispielhausen am Mittwoch: Welche Truppe fährt da hin?|Welche Mitarbeiter sind am Mittwoch, 30.12.2026 auf der Baustelle Beispielhausen Bf eingeteilt?|baustelle
+chefin|frage|letzter tag probeheim is wann|Bis zu welchem Datum ist die Baustelle Probeheim Strecke geplant?|baustelle
+einsatzleiter|frage|wohin genau müssn die jungs in musterstadt, strasse?|Welche Adresse oder welcher Treffpunkt ist für die Baustelle Musterstadt Gbf hinterlegt?|baustelle
+chefin|frage|Auf wie vielen Baustellen sind wir momentan gleichzeitig tätig?|Wie viele Baustellen laufen am Donnerstag, 24.12.2026?|baustelle
+einsatzleiter|frage|testdorf dienstag anfang wieviel uhr|Um wie viel Uhr beginnt am Dienstag, 29.12.2026 die Schicht auf der Baustelle Testdorf BÜ?|baustelle
+einsatzleiter|frage|Reicht die Besetzung im Tunnel am Montag oder brauche ich dort Verstärkung?|Ist die Baustelle Übungstal Tunnel am Montag, 28.12.2026 voll besetzt, und wie viele Leute fehlen gegebenenfalls?|baustelle
+chefin|frage|was kommt im feb an neuen bst dazu|Welche Baustellen beginnen im Februar 2027 (01.02. bis 28.02.2027), und an welchem Datum jeweils?|baustelle
+chefin|frage|kunde drei, da noch was unbezahlt??|Welche Rechnungen von Kunde Drei sind am Donnerstag, 24.12.2026 noch offen, und wie hoch sind sie?|geld
+chefin|frage|Kannst du mir den Oktoberumsatz nennen?|Wie hoch war der Umsatz im Oktober 2026 (01.10. bis 31.10.2026)?|geld
+chefin|frage|heut was aufs konto gekommen?|Welche Zahlungen sind am Donnerstag, 24.12.2026 eingegangen, und wie hoch sind sie?|geld
+chefin|frage|Welcher Kunde steht bei uns am tiefsten in der Kreide?|Welcher Kunde hat am Donnerstag, 24.12.2026 den höchsten offenen Rechnungsbetrag, und wie hoch ist er?|geld
+chefin|frage|personalkostn okt wieviel warens|Wie hoch waren die gesamten Lohnkosten im Oktober 2026 (01.10. bis 31.10.2026)?|geld
+chefin|frage|Haben wir für Testdorf den November schon abgerechnet, oder liegt das noch bei uns?|Sind die Leistungen auf der Baustelle Testdorf BÜ vom 01.11. bis 30.11.2026 schon in Rechnung gestellt?|geld
+chefin|frage|rg die nächste woche fällig wern, welche u wie hoch|Welche unserer offenen Rechnungen an Kunden werden in der KW 53 (28.12.2026 bis 03.01.2027) fällig, und wie hoch sind sie?|geld
+einsatzleiter|frage|Kann ich den Kombi 4 am Mittwoch einplanen, oder ist der schon vergeben?|Ist Kombi 4 (XX-UE 103) am Mittwoch, 30.12.2026 noch nicht verplant und einsatzbereit?|fahrzeug
+einsatzleiter|frage|kastenwagn 2 bei wem|Welcher Mitarbeiter hat am Donnerstag, 24.12.2026 Kastenwagen 2 (XX-UE 101)?|fahrzeug
+chefin|frage|Wie lange hat der Bus 5 noch TÜV?|Bis zu welchem Datum ist die Hauptuntersuchung (TÜV) von Bus 5 (XX-UE 104) gültig?|fahrzeug
+chefin|frage|spritkostn november insges.|Wie hoch waren die Tankkosten aller Fahrzeuge im November 2026 (01.11. bis 30.11.2026)?|fahrzeug
+einsatzleiter|frage|wohnung modell, wen ham wir da untergebracht|Welche Mitarbeiter sind am Donnerstag, 24.12.2026 in der Unterkunft Wohnung Modell untergebracht?|gemischt
+chefin|frage|Liegen Urlaubswünsche für Januar vor, zu denen ich noch nichts gesagt habe?|Welche Urlaubsanträge für den Zeitraum 01.01. bis 31.01.2027 sind am Donnerstag, 24.12.2026 noch nicht genehmigt oder abgelehnt, und von wem sind sie?|gemischt
+einsatzleiter|frage|stdzettel letzte wo fehlt da noch einer|Welche Mitarbeiter haben für die KW 51 (14.12. bis 20.12.2026) noch keinen Stundenzettel abgegeben?|gemischt
+chefin|frage|Habe ich irgendeine Aufgabe verschlafen, die längst fertig sein müsste?|Welche Aufgaben der Geschäftsführerin sind am Donnerstag, 24.12.2026 überfällig, und seit wann?|gemischt
+einsatzleiter|frage|helme lager bestand?|Wie viele Schutzhelme sind am Donnerstag, 24.12.2026 im Lager vorhanden?|gemischt

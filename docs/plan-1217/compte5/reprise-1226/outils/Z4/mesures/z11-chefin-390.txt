@@ -1,0 +1,140 @@
+
+0. Der Vertrag · 17/17 · SMART-1
+   gut  dossierOeffnen ist da
+   gut  dossierWahl ist da
+   gut  dossierPruefen ist da
+   gut  dossierZurueck ist da
+   gut  1 · zurück : Ort, Filter, Stelle und Auswahl
+   gut  2 · der weggelassene Schritt überlebt das neue Öffnen
+   gut  4 · Quelle nicht gelesen : keine Antwort, nie « gleich »
+   gut  5 · zwei Gründe, ein Dienst
+   gut  6 · kein Name in der Kennung
+   gut  7 · andere Fassung : geändert
+   gut  7 · andere Uhrzeit : geändert
+   gut  7 · nichts mehr offen : weg
+   gut  7 · unverändert : gleich
+   gut  9 · die Hälfte gelesen ist nicht fertig
+   gut  9 · nicht gelesen ist kein Erfolg
+   gut  10 · alles nachgelesen : geprüft
+   gut  10 · dasselbe Problem kommt später wieder : nicht mehr « geprüft » — offen
+[bank] welt-faelle : 21.12-27.12.26
+[bank] carte : 2205 clés (+planspiel:fassung_1223, planspiel:fassung_alle_profile_1223, zwilling:loest_alles_1224, josan:wily_plattform_1224, zwilling:ziel_drei_plaene_1224, planung:bester_plan_vor_senden_1224, zwilling:nacht_probe_1224, zwilling:dossier_1225, planung:nur_einsatzleitung_1225, zwilling:angekuendigt_1225, vernetzung:angaben_1225, vernetzung:ln_anfordern_1225, vernetzung:konflikt_weg_1225)
+
+1. Hin und zurück · chefin · 390 · 13/13 · SMART-1, LOTS-VILLE
+   gut  Smart ist offen
+   gut  die Stadt ist offen — Im Zwilling ansehen
+   gut  die Stadt kennt das Dossier — 4 Dinge, jetzt
+   gut  die Tafel des Dossiers ist offen
+   gut  jeder Ort des Dossiers steht darauf — fehlt : keiner
+   gut  kein Name im Schlüssel — josan-dossier-1225
+   gut  zurück in Smart, nicht am Anfang der App — /assistent
+   gut  die offene Liste ist wieder offen
+   gut  dieselbe Stelle — 140 → 140
+   gut  dieselbe Auswahl
+   gut  « Probe starten » : das Band « Probe · Keine Änderung am Plan » — Probe · Keine Änderung am Plan Ausgangslage Prüfen Ergebnis Nur bis morgen 07:00: danach hat die Schicht Lindental Abzweig schon begonnen. Worum es geht 4 von 4
+   gut  « Zurück zu … » führt nach Smart — /assistent
+   gut  die Konsole ist leer
+[bank] welt-faelle : 21.12-27.12.26
+[bank] carte : 2205 clés (+planspiel:fassung_1223, planspiel:fassung_alle_profile_1223, zwilling:loest_alles_1224, josan:wily_plattform_1224, zwilling:ziel_drei_plaene_1224, planung:bester_plan_vor_senden_1224, zwilling:nacht_probe_1224, zwilling:dossier_1225, planung:nur_einsatzleitung_1225, zwilling:angekuendigt_1225, vernetzung:angaben_1225, vernetzung:ln_anfordern_1225, vernetzung:konflikt_weg_1225)
+
+2. Ein Schritt weggelassen · chefin · 390 · 6/6 · SMART-1, LOTS-VILLE, SMART-4
+   gut  ein Schritt lässt sich weglassen — Sa 26.12. · 07–15 Uhr Lindental Abzweig Arvid Brachfeld springt ein als Sicherun
+   gut  die Stadt ist offen — Im Zwilling ansehen
+   gut  genau dieser Schritt fehlt im Dossier — ["21.12-27.12.26|6|5|arvid-brachfeld"]
+   gut  die Stadt sagt, was nicht dabei ist
+   gut  zurück : er ist noch weggelassen
+   gut  die Konsole ist leer
+[bank] welt-faelle : 21.12-27.12.26
+[bank] carte : 2205 clés (+planspiel:fassung_1223, planspiel:fassung_alle_profile_1223, zwilling:loest_alles_1224, josan:wily_plattform_1224, zwilling:ziel_drei_plaene_1224, planung:bester_plan_vor_senden_1224, zwilling:nacht_probe_1224, zwilling:dossier_1225, planung:nur_einsatzleitung_1225, zwilling:angekuendigt_1225, vernetzung:angaben_1225, vernetzung:ln_anfordern_1225, vernetzung:konflikt_weg_1225)
+
+3. Eine ältere Stadt · chefin · 390 · 7/7 · LOTS-VILLE
+   gut  auch die ältere Stadt öffnet — Im Zwilling ansehen
+   gut  das Dossier bleibt
+   gut  sie sagt « Gesamtansicht geöffnet »
+   gut  und bietet « Fall wiederfinden »
+   gut  nach 95 Sekunden ist es nicht stumm verschwunden
+   gut  der Weg zurück zum Fall steht noch da
+   gut  die Konsole ist leer
+[bank] welt-faelle : 21.12-27.12.26
+[bank] carte : 2205 clés (+planspiel:fassung_1223, planspiel:fassung_alle_profile_1223, zwilling:loest_alles_1224, josan:wily_plattform_1224, zwilling:ziel_drei_plaene_1224, planung:bester_plan_vor_senden_1224, zwilling:nacht_probe_1224, zwilling:dossier_1225, planung:nur_einsatzleitung_1225, zwilling:angekuendigt_1225, vernetzung:angaben_1225, vernetzung:ln_anfordern_1225, vernetzung:konflikt_weg_1225)
+
+4. Eine Quelle fehlt · chefin · 390 · 8/8 · SMART-2
+   gut  die Stadt ist offen — Im Zwilling ansehen
+   gut  mit Dossier
+   gut  Machbarkeit : « Nicht geprüft »
+   gut  die Quelle ist genannt — Machbarkeit Nicht geprüft 20:09 Uhr 4 Schichten nicht geprüft: Fuhrpark nicht gelesen Neu lesen 4 Schichten besetzt · Fahrzeug dabei · Bett als Aufgabe · 3 Personen informiert Beste Lösung für alle 4 übernehmen Mehr Wily · Was fehlt für Lindental Abzweig?
+   gut  nirgends « Bereit »
+   gut  « Neu lesen » ist da
+   gut  danach ist sie geprüft
+   gut  die Konsole ist leer
+[bank] welt-faelle : 21.12-27.12.26
+[bank] carte : 2205 clés (+planspiel:fassung_1223, planspiel:fassung_alle_profile_1223, zwilling:loest_alles_1224, josan:wily_plattform_1224, zwilling:ziel_drei_plaene_1224, planung:bester_plan_vor_senden_1224, zwilling:nacht_probe_1224, zwilling:dossier_1225, planung:nur_einsatzleitung_1225, zwilling:angekuendigt_1225, vernetzung:angaben_1225, vernetzung:ln_anfordern_1225, vernetzung:konflikt_weg_1225)
+
+5. Zwei Gründe, ein Dienst · chefin · 390 · 8/8 · SMART-2
+   gut  « Mein Überblick » nennt die offene Baustelle — Sicherungsposten fällt aus Sa 26.12.· Lindental Abzweig
+   gut  die Stadt ist offen — Im Zwilling ansehen
+   gut  mit Dossier
+   gut  jeder Dienst steht einmal im Dossier — 1 / 1
+   gut  die Zahl der gesperrten Dienste steht da, bei einem Dienst reicht « Gesperrt » — Gesperrt
+   gut  nicht mehr gesperrte als Dienste — 1
+   gut  beide Gründe sind genannt — Machbarkeit Gesperrt 20:09 Uhr Es fehlt 2 × Sicherungsposten: 24 abwesend. Fahrzeug oder Fahrer fehlt. Das hilft: Ein freies Fahrzeug mit Fahrer finden. Danach fehlen noch 2 Personen. Die Einsatzleitung bekommt eine Aufgabe bis morgen: Schicht besetzen. Aufgabe an die Einsatzleitung Mehr Wily · Was fehlt für Lindental Abzweig?
+   gut  die Konsole ist leer
+[bank] welt-faelle : 21.12-27.12.26
+[bank] carte : 2205 clés (+planspiel:fassung_1223, planspiel:fassung_alle_profile_1223, zwilling:loest_alles_1224, josan:wily_plattform_1224, zwilling:ziel_drei_plaene_1224, planung:bester_plan_vor_senden_1224, zwilling:nacht_probe_1224, zwilling:dossier_1225, planung:nur_einsatzleitung_1225, zwilling:angekuendigt_1225, vernetzung:angaben_1225, vernetzung:ln_anfordern_1225, vernetzung:konflikt_weg_1225)
+
+6. Das Recht ist weg · chefin · 390 · 4/4 · SMART-1
+   gut  vorher : Dossier da
+   gut  das neue Profil trägt die alten Dienste nicht mit — leer
+   gut  die Stadt zeigt den Fall nicht mehr
+   gut  die Konsole ist leer
+[bank] welt-faelle : 21.12-27.12.26
+[bank] carte : 2205 clés (+planspiel:fassung_1223, planspiel:fassung_alle_profile_1223, zwilling:loest_alles_1224, josan:wily_plattform_1224, zwilling:ziel_drei_plaene_1224, planung:bester_plan_vor_senden_1224, zwilling:nacht_probe_1224, zwilling:dossier_1225, planung:nur_einsatzleitung_1225, zwilling:angekuendigt_1225, vernetzung:angaben_1225, vernetzung:ln_anfordern_1225, vernetzung:konflikt_weg_1225)
+
+7. Der Plan hat sich geändert · chefin · 390 · 7/7 · SMART-4
+   gut  die offene Baustelle hat ihren Knopf — Arvid einsetzen
+   gut  was die andere Person gespeichert hat, steht noch da — [[5,"100 SI","Petra Anders"],[6,"100 SI","Petra Anders"]]
+   gut  nichts ist geschrieben
+   gut  der Schirm sagt, dass der Plan inzwischen anders ist — Person fehlt Inzwischen ist Petra Anders am Sa. 26.12. in Lindental Abzweig eingeteilt. Es wurde nichts überschrieben. Neu gerechnet: Dort fehlt niemand mehr. Hier ist nichts mehr offen. Schließen
+   gut  nach der Klingel ist das Fenster noch offen
+   gut  und bietet den besetzten Tag nicht mehr an — Person fehlt Inzwischen ist Petra Anders am Sa. 26.12. in Lindental Abzweig eingeteilt. Es wurde nichts überschrieben. Neu gerechnet: Dort fehlt niemand mehr. Hier ist nichts mehr offen. Schließen
+   gut  die Konsole ist leer
+[bank] welt-faelle : 21.12-27.12.26
+[bank] carte : 2205 clés (+planspiel:fassung_1223, planspiel:fassung_alle_profile_1223, zwilling:loest_alles_1224, josan:wily_plattform_1224, zwilling:ziel_drei_plaene_1224, planung:bester_plan_vor_senden_1224, zwilling:nacht_probe_1224, zwilling:dossier_1225, planung:nur_einsatzleitung_1225, zwilling:angekuendigt_1225, vernetzung:angaben_1225, vernetzung:ln_anfordern_1225, vernetzung:konflikt_weg_1225)
+
+8. Zweimal gedrückt · chefin · 390 · 8/8 · SMART-4
+   gut  die offene Baustelle hat ihren Knopf — Arvid einsetzen
+   gut  ein Druck reicht, keine Rückfrage
+   gut  besetzt — [[5,"100 SI","Arvid Brachfeld"],[6,"100 SI",""]]
+   gut  kein zweiter Eintrag daneben — 2 → 2 Zeilen
+   gut  niemand steht am selben Tag doppelt
+   gut  der Plan ist nicht öfter geschrieben als bei einem Druck (eingesetzt, gesendet) — Version +2
+   gut  niemand bekommt dieselbe Nachricht zweimal — {"ma:arvid-brachfeld Neue Schicht zugewiesen Lindental Abzweig — bitte bestätigen.":1,"dispo:projektmanager Plan gesendet · geplante Stunden und LV-Rest Beispielhausen Bf · 21.12-27.12.26 · geplant 112,5 Std. · keine LV-Position in Stunden":1,"dispo:projektmanager Plan gesendet · geplante Stunden und LV-Rest Lindental Abzweig · 21.12-27.12.26 · geplant 7,5 Std. · kein Projekt mit dieser Baustelle":1,"dispo:projektmanager Plan gesendet · geplante Stunden und LV-Rest Modellingen Hbf · 21.12-27.12.26 · geplant 30 Std. · keine LV-Position in Stunden":1,"dispo:projektmanager Plan gesendet · geplante Stunden und LV-Rest Musterstadt Gbf · 21.12-27.12.26 · geplant 112,5 Std. · keine LV-Position in S
+   gut  die Konsole ist leer
+[bank] welt-faelle : 21.12-27.12.26
+[bank] carte : 2205 clés (+planspiel:fassung_1223, planspiel:fassung_alle_profile_1223, zwilling:loest_alles_1224, josan:wily_plattform_1224, zwilling:ziel_drei_plaene_1224, planung:bester_plan_vor_senden_1224, zwilling:nacht_probe_1224, zwilling:dossier_1225, planung:nur_einsatzleitung_1225, zwilling:angekuendigt_1225, vernetzung:angaben_1225, vernetzung:ln_anfordern_1225, vernetzung:konflikt_weg_1225)
+   von selbst gesendet : ja, 18 s nach der Störung
+   Basis : während der Störung geschrieben [state:wa_ohne,state:wa], von selbst danach [state:msgs,state:fahrgemeinschaft_vorschlaege], abgewiesen [/rest/v1/app_state,/rest/v1/rpc/verlauf_anhaengen,/rest/v1/rpc/kv_tabellen_lesen_versioniert,/rest/v1/rpc/zwilling_fakten_melden]
+
+9. Bett oder Fahrt bricht ab · chefin · 390 · 10/10 · SMART-4
+   gut  « Ein Ziel, drei Pläne » öffnet
+   gut  « Einsetzen und alles mitregeln » ist da — plan macht, material offen, unterkunft offen, fahrten macht, team macht
+   gut  Bett oder Fahrt gehört zu diesem Plan — fahrten
+   gut  die Störung hat wirklich getroffen — /rest/v1/app_state, /rest/v1/rpc/verlauf_anhaengen, /rest/v1/rpc/kv_tabellen_lesen_versioniert, /rest/v1/rpc/zwilling_fakten_melden
+   gut  der Schirm sagt über den Plan, was in der Basis steht — Basis geschrieben, Schirm eingetragen
+   gut  der abgebrochene Teil ist genannt — Fahrten wartet Noch nicht gesendet: 1 Vorschlag, noch nicht bestätigt. Der Eintrag geht von selbst raus, sobald wieder Netz da ist.
+   gut  nichts heisst fertig oder geprüft
+   gut  der Rest lässt sich nachholen oder geht von selbst hinaus — state:fahrgemeinschaft_vorschlaege
+   gut  der Plan steht danach nicht doppelt da
+   gut  die Konsole ist leer
+[bank] welt-faelle : 21.12-27.12.26
+[bank] carte : 2205 clés (+planspiel:fassung_1223, planspiel:fassung_alle_profile_1223, zwilling:loest_alles_1224, josan:wily_plattform_1224, zwilling:ziel_drei_plaene_1224, planung:bester_plan_vor_senden_1224, zwilling:nacht_probe_1224, zwilling:dossier_1225, planung:nur_einsatzleitung_1225, zwilling:angekuendigt_1225, vernetzung:angaben_1225, vernetzung:ln_anfordern_1225, vernetzung:konflikt_weg_1225)
+
+10. Nachgelesen am Tag danach · chefin · 390 · 6/6 · SMART-3
+   gut  die offene Baustelle hat ihren Knopf — Arvid einsetzen
+   gut  besetzt, in der Basis gelesen — Arvid Brachfeld
+   gut  am Tag danach steht « geprüft » mit der Uhrzeit — Zuletzt gelöst Lindental Abzweig, 26.12.2026: Schicht besetzt Gelöst gestern um 20:14 · geprüft · in Wily : auch
+   gut  in der Basis steht niemand mehr
+   gut  die Person fällt weg : der Fall ist wieder offen — Wieder offen: war gestern um 20:14 gelöst. Hier fehlt noch jemand. Ersatz holen · in Wily : nicht
+   gut  die Konsole ist leer
+
+Vertrag : ganz gut · Proben ganz gut : 10 von 10

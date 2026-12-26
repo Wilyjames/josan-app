@@ -1,0 +1,58 @@
+po_person_zeit	zwei	Dario hört am Mittwoch um 12 auf, und gib Dario dafür Montag die lange Schicht.	wer=Dario Beispiel; wann=30.12.2026; text=bis 12:00
+po_zeit	rede	Die Schicht in Beispielhausen am Donnerstag, setz die mal auf Beginn halb sechs.	ort=Beispielhausen Bf; wann=31.12.2026; text=ab 05:30
+au_erinnern	zwei	Mahn bei Elif die Krankmeldung an, und wenn Freitag nix da ist, sag mir's.	wer=Elif Übungsberg
+erinnern	zwei	Schubs Elif wegen der Bestätigung an, und Bruno gleich hinterher.	wer=Elif Übungsberg
+plan-a10	ohnewort	Die sieben Tage ab dem 4. Januar sollen sich ab dem 11. exakt wiederholen.	wann=04.01.2027-10.01.2027; text=auf KW 2
+wetter	tipp	wie kalt wirds am 4.1 im tunel	ort=Übungstal Tunnel; wann=04.01.2027
+psa_bestand	kurz	Warnleuchte: Lager jetzt 55	text=Warnleuchte; menge=55
+ma_unsicher	tipp	weis noch nich ob ich am 29 kann	wann=29.12.2026
+ma_unsicher	zwei	Ob ich am 31. kann, weiß ich nicht, und für den 1. auch nicht	wann=31.12.2026
+ma_doch	rede	Also vergiss, was ich wegen Mittwoch gesagt hab, ich komm	wann=30.12.2026
+ma_ist	mundart	Ick hab von achte bis um sechse malocht	text=08:00-18:00
+ma_urlaub	rede	Du, ich hätt gern Urlaub in der ersten Februarwoche	wann=01.02.2027-05.02.2027
+ma_team_schreiben	zwei	Sag allen aus der Schicht, der Zaun fehlt, und melde es auch der Dispo	text=Zaun fehlt
+ma_gelesen	rede	Du, da stehen zwanzig Hinweise bei mir, setz die alle auf gelesen	-
+regel-note	rede	Du, beim fehlenden Tankbeleg sind sechs Punkte Abzug zu hart, mach drei.	text=Tankbeleg fehlt; menge=-3
+ziel_stand	tipp	ziel inventur nich erreicht melden	text=Inventur: nicht erreicht
+bedarf	mundart	Leg fir Probeheim dr Bedarf a, zwölf Lampe bis am achta Januar.	ort=Probeheim Strecke; menge=12; text=Handlampe; wann=08.01.2027
+plan-a4	diktat	fülle die offenen posten der ka we drei und fünfzig	wann=28.12.2026-03.01.2027
+wetter	zwei	Wie ist das Wetter morgen, und pack sonst zwei Warnleuchten extra ein	wann=25.12.2026
+uk_neu	mundart	Mir hen a neue Bleibe: Gasthof Erprobung, Kirchweg 2, Testdorf, 6 Better, leg die a	text=Gasthof Erprobung, Kirchweg 2, Testdorf; menge=6
+nachtrag	diktat	er fasse einen nach trag für projekt übung eins nacht stunden zwölf stunden sechs hundert euro	text=Projekt Übung Eins: Nachtstunden; menge=12; betrag=600
+sonderfall-neu	diktat	sonder fall für joris am zwei und zwanzigsten zwölften sturm	wer=Joris Fernbach; wann=22.12.2026; text=Sturm
+motiv_eintragen	diktat	schlecht wetter für joris am acht und zwanzigsten zwölften	wer=Joris Fernbach; wann=28.12.2026; text=Schlechtwetter
+nk-m-zurueck	rede	Hallo, wir haben eben besprochen dass die Maßnahme für die Baustelle Probeheim so keinen Sinn ergibt, nimm sie bitte wieder zurück	ort=Probeheim Strecke
+qa-freigabe	wenigdeutsch	QM sagt OK für Liste Check Testdorf, Freigabe machen	text=Checkliste Testdorf
+ma_panne	mundart	am Kaschtawaga eins isch a Reifa platt	wagen=Kastenwagen 1; text=Reifen platt
+ma_frage	diktat	ähm büro frage gibt es nächste woche eine schulung	text=Gibt es nächste Woche eine Schulung?
+ma_urlaub	diktat	ur laub be antragen vom elften bis fünf zehnten januar	wann=11.01.2027-15.01.2027
+ma_ja	diktat	schicht be stätigen acht und zwanzigster zwölfter	wann=28.12.2026
+ma_verf_nein	diktat	ähm vom elften bis dreizehnten januar nicht ein planen nicht verfügbar	wann=11.01.2027-13.01.2027
+ma_ruhe	diktat	handy ruhe bis sieben und zwanzigster zwölfter	wann=27.12.2026
+bericht	diktat	wochenbericht kw zwei und fünfzig keine besonderen vor kommnisse abschicken	text=keine besonderen Vorkommnisse; wann=KW 52
+rueckgabe	ohnewort	Die zwei Lampen die Enno seit drei Wochen hat sind immer noch nicht wieder hier, erinner ihn	wer=Enno Sandmark
+ausgabe_geben	zwei	Gib Cleo 3 Handlampen aus und mahne danach bei Enno die Rückgabe an	wer=Cleo Musterfeld; text=Handlampe; menge=3
+ln_foto	diktat	unter schriebenen zettel modellingen von gestern als foto ab legen	ort=Modellingen Hbf; wann=23.12.2026
+josan-wache	ma3	chef vom kunden will morgen um neun mit mir reden mach ne erinnerung
+ma_urlaub	ma3	will urlaub vom 2. bis 13. februar
+ma_nachricht	ma3	bin wieder da ab montag
+ma_problem	ma3	zwei leute von der firma haben keinen helm
+ma_urlaub	ma3	frei vom 5. bis 9. april bitte
+g:person_feld	z0	geburtsdatum von Joris ist falsch, richtig ist 3.5.1989, nicht 88		chefin
+g:ist-aendern	z0	sverre hat dienstag bis 18 uhr gearbeitet nicht bis 16, bitte korrigieren und pause auf 45		chefin
+g:ln_foto	z2	Ich hab hier das Foto vom unterschriebenen Nachweis Modellingen von gestern, leg das bitte dazu ab
+g:meldungag	z2	In Übungstal steht ein Bagger im Weg und wir können nicht anfangen, das muss der Kunde schriftlich von uns kriegen, nicht dass es nachher heißt, wir wären schuld
+g:ln_erhalten	z2	Ach ja, der Joris hat mir den Nachweis von gestern aus Testdorf grad über WhatsApp geschickt, der ist also da
+g:ln_foto	z2	Ich hab hier ein Foto vom unterschriebenen Nachweis Musterstadt, der ist vom Dienstag, leg das bitte dazu ab
+g:meldungag	z2	Der Bus 6 steht im Stau, gib dem Auftraggeber von Modellingen bitte offiziell Bescheid, dass wir heute eine Stunde später anfangen
+g:uk_buchen	a4	Bruno braucht ab dem 11. Januar ein Bett in der Pension Probe, drei Nächte.
+g:uk_neu	a4	Leg das Gästehaus Beispiel in Modellingen neu an, acht Betten.
+g:uk_neu	a4	wir haben eine neue wohnung gemietet, testdorf, vier plätze, trag die ein
+ma_ist	neu140	Trag bitte ein: heute 14 bis 22 Uhr gearbeitet, Beispielhausen.		mitarbeiter
+g:bw-neu	neu55	beschwerde von kunde eins aufnehmen, posten war am handy, übungstal dienstagnacht		qm
+ma_urlaub	x	Urlaub vom 28. bis 3. Februar bitte
+ma_urlaub	x	ich will vom 2.-13. Februar frei
+ma_urlaub	x	urlaub vom 5. bis zum 9. april 2027
+ma_urlaub	x	Ich möchte vom 3. bis 7. Mai Urlaub
+urlaub_eintragen	x	Trag für Cleo Urlaub ein vom 2. bis 13. Februar
+ma_krank	x	ich bin krank vom 28. bis 30. dezember
