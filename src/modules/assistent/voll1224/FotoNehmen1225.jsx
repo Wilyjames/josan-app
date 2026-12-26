@@ -14,7 +14,7 @@ export default function FotoNehmen({ titel, text, okLabel, accept = "image/*", m
     <div className="modal-bg frage-bg" role="dialog" aria-modal="true" aria-label={titel} data-anker="wily.foto">
       <div className="modal frage-box">
         <div className="modal-h"><b>{titel}</b><button className="m-x" aria-label={tt("Schließen")} onClick={() => onFertig(null)}>×</button></div>
-        <div className="frage-b">
+        <div className="frage-b" style={{ marginInline: 0, paddingInline: "clamp(16px, 5vw, 24px)" }}>{/* Z1 26.12 : blattFuss1224.js zieht den Text sonst an den Rand */}
           <p className="frage-t">{text}</p>
           {dateien.map((d, i) => <div key={i} style={{ marginTop: 10, textAlign: "center" }}><Bild datei={d} /></div>)}
           <input ref={feld} type="file" accept={accept} multiple={mehrere} hidden data-anker="wily.foto-datei" onChange={(e) => { const l = [...(e.target.files || [])]; e.target.value = ""; if (l.length) setDateien((a) => (mehrere ? [...a, ...l] : l.slice(0, 1))); }} />
