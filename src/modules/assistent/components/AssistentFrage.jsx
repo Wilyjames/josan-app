@@ -35,6 +35,7 @@ import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
 import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
+import { ladenNachWily } from "../../../lib/nachDerLage.js";
 import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { gesteVoll, mitVollTueren, szenarioNachrechnen } from "../vollHandelnTueren.js"; import { useFragen } from "../wissen/useFragen.js"; import { mitAuftragGesten, vollBefehl, auftragVorWissen } from "../../../lib/assistent/wissen/vollHandeln.js"; /* Z1 josan:voll_handeln_1213 (AUS : chaque appel rend son entrée) */ import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, kiOffen, nachbarnZeigen, kiZuerst, fehltAntwort, handbuchNebenBefehl, befehlEintrag, auswahlAntwort } from "../kiFluss.js"; import { oderNeu, trainiertAn, trainiertLaden, trainiertLesen, gegenprobe, regelKarteVon, andereKarte, regelKlar, regelSpricht, bleibtGanz, geputztLesen, namenlos, sagbar, liestNeu } from "../trainiert1225.js";
 import { anSeinenPlatz } from "../kiFluss.js";   // 26.12 : eine späte Antwort bleibt an ihrem Platz
 import { heuteLage } from "../../../lib/assistent/heute.js"; import { leichterEintrag, leichtErbt } from "../../../lib/assistent/leicht1224.js"; import { maWorteAn } from "../../../lib/maWorte1225.js"; import { briefKopf, mitWorten, lesartSatz, korrigierteFrage, zeigtRueckmeldung, relaisErgebnis } from "../fadenRegeln.js"; import { useWirt } from "../wirt1224.js";   // audit 11.11.2026
@@ -396,7 +397,7 @@ export default function AssistentFrage({
   const wissenQ = useWissenQuellen(kontext); const fragen = useFragen(kontext); const weltJetzt = () => fragen.welt(weltBasis()); const weltBasis = () => {   // JOSAN VOLL (Z1, 13.12.2026, josan:wissen_voll_1213) : AUS → {} sans appel, le monde d'hier
     const w0 = typeof welt === "function" ? welt() : welt; const w = jetzt && w0 && !w0.jetzt ? { ...w0, jetzt } : w0; if (!wissenAn()) return w; const file = typeof fileWelt === "function" ? fileWelt() : fileWelt;
     return { ...(w || {}), file: file || (w && w.file) || null, ...(maWochen && !(w && w.maWochen) ? { maWochen } : {}), wissen: { ...((w && w.wissen) || {}), ...wissenQ } };   // JOSAN VOLL : + le monde de la file et ce que l'hôte a lu pour Josan
-  }; useEffect(() => { trainiertLaden(); }, []); const kiWissen = useRef(null); useEffect(() => { if (ki && kiBereitFuer(ki)) import("../../../lib/ki/beispiele1224.js").then((m) => { kiWissen.current = m; }, () => {}); }, [ki]); const textStets = useRef(""); useEffect(() => { textStets.current = text; }); const weltStets = useRef(weltBasis); useEffect(() => { weltStets.current = weltBasis; });   /* le monde du dernier rendu : une réponse qui attend une lecture la voit arriver (EIN KOPF) */
+  }; useEffect(() => { ladenNachWily(trainiertLaden); }, []); const kiWissen = useRef(null); useEffect(() => { if (ki && kiBereitFuer(ki)) import("../../../lib/ki/beispiele1224.js").then((m) => { kiWissen.current = m; }, () => {}); }, [ki]); const textStets = useRef(""); useEffect(() => { textStets.current = text; }); const weltStets = useRef(weltBasis); useEffect(() => { weltStets.current = weltBasis; });   /* le monde du dernier rendu : une réponse qui attend une lecture la voit arriver (EIN KOPF) */
   // 01.10.2026 · Wortlaut 324 et 331 (concept version 4, section 5 ①) — IL PARLE
   // LE PREMIER. À l'ouverture de son écran, l'assistant a déjà lu ce qui
   // concerne la personne : la journée pour qui lit le plan, sa Schicht pour le
@@ -421,12 +422,12 @@ export default function AssistentFrage({
   useEffect(() => {
     if (!drBeginnt) return undefined; let lebt = true, uhr = 0; const los = (rest) => import("../wilyBeginnt1225.js").then((m) => m.beginnt(drBeginnt, { jetzt: jetzt || new Date() })).then((b) => { if (!lebt) return; if (b && b.warten) { if (rest.length) uhr = setTimeout(() => los(rest.slice(1)), rest[0]); return; }
       if (b && b.f) setFaden((l) => (l.some((x) => !x.briefing || x.beginnt) ? l : [{ id: "b0", text: "", e: { erkannt: true, frage: null, verstanden: [] }, f: b.f, zeit: (jetzt || new Date()).toISOString(), briefing: true, beginnt: true }, ...l.filter((x) => x.oeffnung)])); }, () => {});
-    los([1500, 3000, 5000, 10000, 20000, 40000]); return () => { lebt = false; clearTimeout(uhr); };
+    ladenNachWily(() => { if (lebt) los([1500, 3000, 5000, 10000, 20000, 40000]); }); return () => { lebt = false; clearTimeout(uhr); };
   }, [drBeginnt]);   // eslint-disable-line react-hooks/exhaustive-deps
   // S1 25.12 (josan:wily_denkt_weiter_1225) : was die Person gleich gefragt hätte (läuft ab, neu seit gestern, von selbst gelaufen), einmal, nach der Öffnung und solange niemand etwas gefragt hat.
   const drOeffnung = viel && !maModus && kontext && kontext.drole && sprache === "de" && fragen.an() && denktAn() && !faden.some((x) => !x.briefing || x.oeffnung) ? kontext.drole : null;
   useEffect(() => {
-    if (!drOeffnung) return undefined; let lebt = true; const uhr = setTimeout(() => import("../oeffnung1225.js").then((m) => m.oeffnung({ kontext, welt: weltBasis, sprache, tag: (faden.find((x) => x.id === "a0") || {}).text || null })).then((b) => { if (lebt && b) setFaden((l) => (l.some((x) => !x.briefing || x.oeffnung) ? l : [...l.filter((x) => x.beginnt), { id: "b1", text: "", e: { erkannt: true, frage: null, verstanden: [] }, f: b.f, zeit: (jetzt || new Date()).toISOString(), briefing: true, oeffnung: true }])); }, () => {}), 2500);
+    if (!drOeffnung) return undefined; let lebt = true, uhr = 0; ladenNachWily(() => { if (lebt) uhr = setTimeout(() => import("../oeffnung1225.js").then((m) => m.oeffnung({ kontext, welt: weltBasis, sprache, tag: (faden.find((x) => x.id === "a0") || {}).text || null })).then((b) => { if (lebt && b) setFaden((l) => (l.some((x) => !x.briefing || x.oeffnung) ? l : [...l.filter((x) => x.beginnt), { id: "b1", text: "", e: { erkannt: true, frage: null, verstanden: [] }, f: b.f, zeit: (jetzt || new Date()).toISOString(), briefing: true, oeffnung: true }])); }, () => {}), 2500); });   // beide nach Wilys Katalog : ihre Türen ziehen die Schirme des Büros (A5, 26.12.)
     return () => { lebt = false; clearTimeout(uhr); };
   }, [drOeffnung]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [ergebnis, setErgebnis] = useState(null);
@@ -1096,7 +1097,7 @@ export default function AssistentFrage({
       {reiter === "gespraech" ? <GelerntHost profil={lernProfil} drole={lernProfil} wo="wily" /> : null}
 
       <div className={"ja-eingabe" + klasse("eingabe")}><JosanHoert an={hoert} laedt={laedt} mb={ladeMb} text={text} frage={viel || !letzte ? null : letzte.id} />
-        <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe" onFocus={() => zwillingWaermen(kontext)}
+        <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe" onFocus={() => { ladenNachWily(() => zwillingWaermen(kontext)); }}
           value={text} placeholder={laedt != null ? ladeWort(laedt) : hoert ? tt("Ich höre zu …") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}
           aria-label={tt("Frage an Wily")}
           onChange={(ev) => { nichtGleich(); setText(ev.target.value); }}

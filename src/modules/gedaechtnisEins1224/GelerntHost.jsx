@@ -5,12 +5,14 @@
 // ============================================================
 import { faul } from "../../components/FaulerBildschirm.jsx";
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { useNachWily } from "../../lib/nachDerLage.js";
 
 const Tuer = faul(() => import("./GelerntTuer.jsx"), { still: true });
 const gelerntHostAn = () => schalterAn("zwilling:ein_gedaechtnis_1224") === true;
 
 export function GelerntHost({ profil, drole, wo = "" }) {
-  if (!gelerntHostAn() || !profil) return null;
+  const da = useNachWily();   // la porte lit la ville et tire geteilt-spaet : sur « Start », après la première réponse possible (A5, 26.12.)
+  if (!da || !gelerntHostAn() || !profil) return null;
   return <Tuer profil={profil} drole={drole || profil} wo={wo} />;
 }
 export default GelerntHost;
