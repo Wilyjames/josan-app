@@ -21,3 +21,12 @@ export function langKrank(roh, { namen = [] } = {}) {
   const da = namen.filter((n) => s.toLowerCase().split(/[^\p{L}-]+/u).includes(String(n).toLowerCase().split(" ")[0])); if (da.length !== 1) return null;
   const n = Number(m[1]) || ZAHL[m[1].toLowerCase()] || 0, je = /^t/iu.test(m[2]) ? 1 : /^w/iu.test(m[2]) ? 7 : 30; return n ? { wer: da[0], tage: n * je } : null;
 }
+
+/** S1 26.12 : « Kannst du dem Büro sagen dass der Bauleiter nicht da ist? » : dieselbe Bitte, höflich gefragt, in jedem Büroprofil. → { an, text } · null */
+const STELLE = [[/büro|einsatzleitung|leitstelle|zentrale|disposition/iu, "der Einsatzleitung"], [/verwaltung|personal/iu, "der Verwaltung"], [/lohn/iu, "der Lohnbuchhaltung"], [/fuhrpark|werkstatt/iu, "dem Fuhrpark"], [/lager|material/iu, "der Materialwirtschaft"], [/chef|geschäftsführung/iu, "der Geschäftsführung"]];
+export function hoeflichSagen(roh) {
+  const m = /^\s*(?:bitte\s+)?(?:kannst|könntest|würdest|kannste)\s+(?:du\s+)?(?:bitte\s+|mal\s+)*(?:de[mr]|die|den|im|in\s+der)\s+(\p{L}+)\s+(?:bitte\s+|mal\s+|kurz\s+)*(?:sagen|bescheid\s+(?:geben|sagen)|mitteilen|melden|schreiben|ausrichten)\s*,?\s+dass\s+(.{4,200}?)[?.!\s]*$/iu.exec(String(roh || "").replace(/\s+/gu, " "));
+  const z = m && STELLE.find(([re]) => re.test(m[1])); if (!z) return null; const w = m[2].split(" "), v = w.at(-1);   // der Nebensatz wird ein Hauptsatz : « der Bauleiter nicht da ist » → « Der Bauleiter ist nicht da »
+  const k = /^(?:ich|wir|er|sie|es|ihr|man|keiner|niemand|alle)$/iu.test(w[0]) ? 1 : /^(?:der|die|das|ein|eine|unser|unsere|mein|meine)$/iu.test(w[0]) ? 2 : /^\p{Lu}/u.test(w[0]) ? 1 : 0;
+  const t = k && w.length > k + 1 && /^(?:ist|sind|war|waren|hat|haben|kann|können|muss|müssen|will|wollen|darf|soll|sollen|\p{Ll}+t|\p{Ll}+en)$/u.test(v) ? [...w.slice(0, k), v, ...w.slice(k, -1)].join(" ") : m[2]; return { an: z[1], text: `${t[0].toLocaleUpperCase("de")}${t.slice(1)}` };
+}
