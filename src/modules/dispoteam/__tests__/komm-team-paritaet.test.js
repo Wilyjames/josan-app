@@ -23,7 +23,7 @@ describe("KOMM-11 · parité KommTeam", () => {
     expect((t.match(/zitat: zitat \|\| null/g) || []).length).toBe(2);   // Ganzes Team et fil 1:1 (le texte) ; l'audio part sans citation
     expect(t).not.toMatch(/zitat: null, bezug/);
     expect(t).toContain("dispoNachrichtenRepository.zuruecknehmen(m.id, { email: ich.email, kontoId: ich.kontoId }, { grund })");
-    expect(t).toContain("koordinationRepository.todoSpeichern(empfehlungAlsAufgabe(m,");
+    expect(t).toContain("koordinationRepository.todoSpeichern(await mitFrist(empfehlungAlsAufgabe(m,");
     expect(t).toContain("dispoNachrichtenRepository.aufgabeVermerken(m.id, t && t.id)");
     expect(t).toMatch(/m\.roh\.art === "empfehlung" && !\(m\.roh\.aufgabe && m\.roh\.aufgabe\.id\)/);
   });

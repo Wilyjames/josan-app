@@ -68,7 +68,7 @@ describe("③ le câblage de KommTeam", () => {
   const t = fs.readFileSync(path.join(process.cwd(), "src/modules/dispoteam/komm/KommTeam.jsx"), "utf8");
   it("AUS : la condition et l'appel d'hier sont gardés tels quels dans la branche éteinte", () => {
     expect(t).toContain('(q2An() ? alsAufgabeMoeglich(m.roh, { mein }) : m.roh.art === "empfehlung" && !(m.roh.aufgabe && m.roh.aufgabe.id))');
-    expect(t).toContain("q2An() ? await koordinationRepository.todoSpeichern(nachrichtZurAufgabe(m, { drole: ich.drole, name: ich.name, vonDrole: kollege.drole || null })) : await koordinationRepository.todoSpeichern(empfehlungAlsAufgabe(m, { drole: ich.drole, name: ich.name, vonDrole: kollege.drole || null }))");
+    expect(t).toContain("q2An() ? await koordinationRepository.todoSpeichern(await mitFrist(nachrichtZurAufgabe(m, { drole: ich.drole, name: ich.name, vonDrole: kollege.drole || null }), m)) : await koordinationRepository.todoSpeichern(await mitFrist(empfehlungAlsAufgabe(m, { drole: ich.drole, name: ich.name, vonDrole: kollege.drole || null }), m))");
   });
   it("la clé est lue par q2/schalter.js (zwilling:q2_konzept_1213)", async () => {
     const { Q2_SCHALTER } = await import("../../zwillingRegler/q2/schalter.js");
