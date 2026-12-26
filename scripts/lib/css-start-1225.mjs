@@ -17,6 +17,9 @@ import { cssDateiAn } from "./css-datei-1223.mjs";
 export const META = "app-stil-start";
 /** Les modules dont le morceau (et tout ce qu'il importe) peut dessiner avant la feuille entière. */
 export const WURZELN = Object.freeze(["/src/main.jsx", "/src/AuthGate.jsx", "/src/ma/MaSchlank.jsx", "/src/legacy/App.jsx", "/src/legacy/bueroTeile.gebaut.js", "/src/legacy/appDispo.gebaut.jsx", "/src/legacy/appMa.gebaut.jsx"]);
+/** 26.12.2026 (A5) : deux bandeaux de la coque du bureau, chargés par faul() dès la première image ; ils demandaient la feuille entière (372 Ko gz) devant la Lage. Leurs règles entrent dans la feuille de départ,
+ *  et la marque START_STIL, écrite ici au build, les montre sans attendre l'entière (lib/appStilLaden1223.js, mitVollemStil). */
+export const BANDEAUX = Object.freeze(["/src/modules/gemeinsam/ZentraleBand.jsx", "/src/modules/dispoteam/components/DispoTeamLeiste.jsx"]);
 export const cssStartAn = (env = process.env) => !!env && env.VITE_PERF_CSS_START_1225 === "an" && env.VITE_PERF_MA_LEICHT_1223 === "an" && cssDateiAn(env);
 const norm = (id) => String(id).split("?")[0].split("\\").join("/");
 
@@ -68,7 +71,7 @@ export function cssStartPlugin({ env = process.env, wurzel = process.cwd() } = {
   const rechnen = (bundle) => {
     if (fertig) return fertig;
     const ganz = Object.values(bundle).find((a) => a.type === "asset" && /^assets\/app-stil-[^/]+\.css$/.test(a.fileName)); if (!ganz) throw new Error("css-start-1225 : la feuille de l'app est introuvable");
-    const r = startFeuille(String(ganz.source), startCode(bundle)); return (fertig = { ...r, datei: `assets/app-stil-start-${crypto.createHash("sha256").update(r.css).digest("base64url").slice(0, 8)}.css` });
+    const r = startFeuille(String(ganz.source), startCode(bundle, [...WURZELN, ...BANDEAUX])); return (fertig = { ...r, datei: `assets/app-stil-start-${crypto.createHash("sha256").update(r.css).digest("base64url").slice(0, 8)}.css` });
   };
   return [{
     name: "k7-css-start-1225", apply: "build", enforce: "pre",
@@ -76,5 +79,8 @@ export function cssStartPlugin({ env = process.env, wurzel = process.cwd() } = {
     transform(code, id) { const p = norm(id), f = p.startsWith(W + "/") && UMSCHREIBEN[p.slice(W.length)]; return f ? { code: f(code), map: null } : null; },
     transformIndexHtml: { order: "post", handler(html, ctx) { return ctx && ctx.bundle ? [{ tag: "meta", attrs: { name: META, content: "/" + rechnen(ctx.bundle).datei }, injectTo: "head" }] : undefined; } },
     generateBundle(_o, bundle) { const r = rechnen(bundle); if (!bundle[r.datei]) this.emitFile({ type: "asset", fileName: r.datei, source: r.css }); },
+  }, {
+    name: "a5-css-start-bandeaux", apply: "build", enforce: "post",   // après start-kern, qui veut la source telle quelle
+    transform(code, id) { const p = norm(id); return p.startsWith(W + "/") && BANDEAUX.includes(p.slice(W.length)) ? { code: code + "\nexport const START_STIL = true;\n", map: null } : null; },
   }];
 }

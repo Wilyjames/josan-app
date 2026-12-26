@@ -22,7 +22,7 @@
 //  et scripts/lenteur/sonde-coupure.mjs).
 // ============================================================
 import { leerlaufNach } from "./leerlauf.js";
-import { letzteRolleLesen } from "./letzteRolle.js";
+import { letzteRolleLesen } from "./letzteRolle.js"; import { ladenNachDerLage, lageKommt } from "./nachDerLage.js";
 import { startSchlankAn, SCHLANK_WARTE_MS } from "./startSchlank.jsx";   // VITESSE 3 (perf:start_schlank_1218)
 
 export const VERZOEGERUNG_MS = 8000;
@@ -75,8 +75,8 @@ const fensterJetzt = () => (typeof window !== "undefined" ? window : null);
  *  D'où LANGSAM_MS : un fichier qui ne tient pas dans ce temps est lâché et la suite ne part plus (iPhone ne dit rien de son réseau, on ne peut que le mesurer). Le réseau
  *  dit « 2g » : pas de départ du tout. L'écran se charge alors à son ouverture, comme tout autre. */
 export const LANGSAM_MS = 4000;
-let reihe = Promise.resolve(), langsam = false;
-const zweiG = () => { try { return /2g$/.test((navigator.connection || {}).effectiveType || ""); } catch { return false; } };
+let reihe = null, langsam = false;
+const zweiG = () => { try { return /2g$/.test(navigator.connection?.effectiveType || ""); } catch { return false; } };
 const eineHolen = async (u) => {
   if (langsam || zweiG()) return null;
   try { if (globalThis.caches && (await globalThis.caches.match(u))) return null; } catch { /* la demande */ }
@@ -84,7 +84,9 @@ const eineHolen = async (u) => {
   try { const r = await fetch(u, { credentials: "same-origin", priority: "low", signal: ab.signal }); await r.arrayBuffer(); } finally { clearTimeout(uhr); }
   return null;
 };
-const holenStandard = (u) => (reihe = reihe.then(() => eineHolen(u)).catch(() => null));
+/** 26.12.2026 (A5) : au bureau, pas avant les chiffres de la Lage : le premier fichier d'avance prenait la moitié de la ligne pendant ses lectures (400 kbit/s : 13 s de plus). */
+const anfang = () => (letzteRolleLesen() !== "mitarbeiter" && lageKommt() ? ladenNachDerLage(() => null) : Promise.resolve());
+const holenStandard = (u) => (reihe = (reihe || anfang()).then(() => eineHolen(u)).catch(() => null));
 
 let gestartet = false;
 
@@ -114,4 +116,4 @@ export function faulVorladen({ nach = leerlaufNach, rolle = letzteRolleLesen(), 
   return () => { abbrechen(); if (beiNetz && fenster) fenster.removeEventListener("online", beiNetz); };
 }
 
-export function _faulVorladenVergessen() { gestartet = false; langsam = false; reihe = Promise.resolve(); }
+export function _faulVorladenVergessen() { gestartet = false; langsam = false; reihe = null; }

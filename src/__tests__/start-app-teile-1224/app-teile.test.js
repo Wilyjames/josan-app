@@ -151,7 +151,14 @@ describe("⑤ la porte", () => {
     vi.unstubAllGlobals();
   });
   it("bureau : l'app attend les composants du bureau et la coque, pas les grands écrans", async () => {
-    vi.stubGlobal("location", { pathname: "/" }); const { ruf, mitBuero } = await laden(); expect(await mitBuero(Promise.resolve("app"), () => "app")).toBe("app"); expect(ruf.sort()).toEqual(["buero", "dispo"]); vi.unstubAllGlobals();
+    vi.stubGlobal("location", { pathname: "/" }); vi.stubGlobal("window", globalThis); const { ruf, mitBuero } = await laden(); expect(await mitBuero(Promise.resolve("app"), () => "app")).toBe("app"); expect(ruf.sort()).toEqual(["buero", "dispo"]); vi.unstubAllGlobals();
+  });
+  it("26.12.2026 : les écrans suivants, et les pièces discrètes que la coque monte d'elle-même, attendent les chiffres de la Lage ; un grand écran ouvert, jamais", async () => {
+    vi.stubGlobal("location", { pathname: "/" }); vi.stubGlobal("window", globalThis); const { ruf, mitBuero, teil } = await laden(), L = await import("../../lib/nachDerLage.js"), { renderToStaticMarkup } = await import("react-dom/server"), { createElement } = await import("react");
+    await mitBuero(Promise.resolve("app"), () => "app"); const Still = teil("x", false, "spaet"), Gross = teil("y", true, "spaet"), ruhe = () => new Promise((r) => { setTimeout(r, 30); });
+    renderToStaticMarkup(createElement(Still)); await ruhe(); expect(ruf.sort()).toEqual(["buero", "dispo"]);
+    renderToStaticMarkup(createElement(Gross)); await ruhe(); expect(ruf.sort()).toEqual(["buero", "dispo", "spaet"]);
+    L.lageZeigt(); await ruhe(); expect(ruf.sort()).toEqual(["beide", "buero", "dispo", "spaet"]); L._lageVergessen(); vi.unstubAllGlobals();
   });
   it("une autre adresse : les grands écrans partent avec l'app", async () => {
     vi.stubGlobal("location", { pathname: "/plan" }); const { ruf, mitBuero } = await laden(); await mitBuero(Promise.resolve("app"), () => "app"); expect(ruf.sort()).toEqual(["beide", "buero", "dispo", "spaet"]); vi.unstubAllGlobals();

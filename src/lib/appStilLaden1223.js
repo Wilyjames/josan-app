@@ -2,7 +2,7 @@
 // La feuille de l'app est un fichier. Elle part EN MÊME TEMPS que l'app et se lit sans rien colorer (media « not all ») : l'écran de connexion garde sa mise en page.
 // useAppStilDatei1223.js l'allume au premier dessin. Un échec porte le texte d'un morceau manquant (lib/chunkFehler.js) : `faul()` et la barrière font alors comme pour lui, un rechargement puis le bouton.
 import URL_STIL from "virtual:app-stil-url";
-import { appStilStellen, kommtNachher } from "./feuillenPlatz1223.js";
+import { appStilStellen, kommtNachher } from "./feuillenPlatz1223.js"; import { nachDerLage, lageKommt } from "./nachDerLage.js"; import { vorladenZiel } from "./maSchlank.js";
 
 export const APP_STIL_ID = "josan-app-stil";
 let lauf = null, frei = null;
@@ -32,7 +32,7 @@ function vollLaden(doc = document) {
 /** Ce qui se charge après le démarrage : pas montré avant la feuille entière. L'app elle-même passe par `faul()` : tant que rien n'est dessiné, personne n'attend (elle s'attendrait elle-même).
  *  `immer` (les groupes tardifs de l'app, demandés parfois avant son premier dessin, montrés seulement après) : attend d'abord ce dessin. */
 export function mitVollemStil(lade, immer = false) {
-  const modul = lade(), dann = (m) => (teil ? vollLaden().then(() => m) : m);
+  const modul = lade(), dann = (m) => (teil && !(m && m.START_STIL) ? vollLaden().then(() => m) : m);   // 26.12.2026 (A5) : START_STIL, ses règles sont dans la feuille de départ (css-start-1225.mjs, BANDEAUX)
   if (!immer) return modul.then((m) => (gezeichnet ? dann(m) : m));
   modul.catch(() => {}); return erstes.da.then(() => modul).then(dann);
 }
@@ -48,7 +48,7 @@ function platzHalten(kopf, el) {
   frei = () => { frei = null; if (kopf.appendChild === neu) { if (eigen) kopf.appendChild = vorher; else delete kopf.appendChild; } };
 }
 /** Le premier dessin : la feuille colore, sa place est prise. */
-export function appStilAn(el) { if (frei) frei(); el.removeAttribute("media"); if (!gezeichnet) { gezeichnet = true; erstes.los(); if (teil) setTimeout(() => { vollLaden().catch(() => {}); }, VOLL_NACH_MS); } }
+export function appStilAn(el) { if (frei) frei(); el.removeAttribute("media"); if (!gezeichnet) { gezeichnet = true; erstes.los(); if (teil) { const los = () => vollLaden().catch(() => {}); if (vorladenZiel() === "ma" || !lageKommt()) setTimeout(los, VOLL_NACH_MS); else nachDerLage(los, { zuerst: true }); } } }   // 26.12.2026 (A5) : au bureau, 372 Ko après les chiffres de la Lage, avant tout le reste : chaque écran suivant l'attend
 
 /** Le <link>, créé une seule fois. */
 export function appStilLink(doc = document, url = URL_STIL) {

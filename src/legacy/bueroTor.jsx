@@ -12,7 +12,7 @@
 import { createElement, useState } from "react";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { vorladenZiel, letzteRolleLesen } from "../lib/maSchlank.js";
-import { appDa, nachApp, schirmDa, stehtBuero } from "./nachApp.js";
+import { ladenNachDerLage, lageKommt } from "../lib/nachDerLage.js"; import { appDa, nachApp, schirmDa, stehtBuero } from "./nachApp.js";
 
 /** Les quatre fichiers n'existent que pendant le build. Exporté pour les bancs. */
 export const LADER = {
@@ -28,7 +28,9 @@ export const gruppeLaden = (g) => unterwegs[g] || (unterwegs[g] = LADER[g]().the
 export const bueroLaden = () => Promise.all([gruppeLaden("buero"), gruppeLaden("dispo")]);
 
 export function teil(key, gross = false, gruppe = "buero") {
-  const Spaet = faul(() => gruppeLaden(gruppe).then((t) => ({ default: t[key] })), { still: !gross });
+  // 26.12.2026 (A5) : les pièces sans attente visible d'un groupe tardif (le guide, deux veilles, la barre des Abteilungen) sont montées avec la coque ; elles demandaient 3,1 Mo pendant que la Lage charge
+  const holen = () => (!gross && (gruppe === "spaet" || gruppe === "beide") && aufStart() && vorladenZiel() !== "ma" ? ladenNachDerLage(() => gruppeLaden(gruppe)) : gruppeLaden(gruppe));
+  const Spaet = faul(() => holen().then((t) => ({ default: t[key] })), { still: !gross });
   return function BueroTeil(props) {
     const [Echt] = useState(() => (da[gruppe] && da[gruppe][key]) || Spaet);
     return createElement(Echt, props);
@@ -38,12 +40,11 @@ export function teil(key, gross = false, gruppe = "buero") {
 /** La coque du Mitarbeiter : l'app et sa partie Mitarbeiter, demandées au même instant ; jamais le bureau. */
 export const mitMa = (app) => Promise.all([app, gruppeLaden("ma").catch(() => null)]).then(([m]) => m);
 
-export const RUHE_MS = 2500;   // les premières lectures de la Lage passent avant les écrans pas encore ouverts
 export const KURZ_MS = 300;    // appareil qui a déjà tout : l'écran ouvert à son adresse arrive en même temps que la coque, sans attente visible
 const warte = (ms) => new Promise((r) => { setTimeout(r, ms); });
 /** L'appareil a déjà ouvert l'app (son Service Worker répond) : les écrans suivants viennent de sa réserve, rien à ménager. */
 const geraetHatAlles = () => { try { return !!navigator.serviceWorker.controller; } catch { return false; } };
-const aufStart = () => typeof location === "undefined" || /^\/(lage\/?)?$/.test(location.pathname);
+const aufStart = lageKommt;
 
 /** `app` = la promesse du module App. Même règle que le préchargement : dernier profil « Mitarbeiter » (ou téléphone sans profil connu) → App seule. */
 export function mitBuero(app, ziel = vorladenZiel) {
@@ -57,7 +58,8 @@ export function mitBuero(app, ziel = vorladenZiel) {
   }
   // un échec du bureau ne retient pas l'app : la porte réessaie, écran par écran, sous son filet
   const buero = bueroLaden().catch(() => null), spaet = () => Promise.all([gruppeLaden("spaet").catch(() => null), gruppeLaden("beide").catch(() => null)]);
-  if (aufStart()) { Promise.all([app, buero]).then(() => warte(geraetHatAlles() ? 0 : RUHE_MS)).then(spaet, () => {}); return Promise.all([app, buero]).then(([m]) => m); }
+  // 26.12.2026 (A5) : après les chiffres de la Lage, pas 2,5 s après l'app : à 400 kbit/s, ces 3,1 Mo passaient devant elle (135 s jusqu'à l'écran utile)
+  if (aufStart()) { Promise.all([app, buero]).then(() => (geraetHatAlles() ? spaet() : ladenNachDerLage(spaet))).catch(() => {}); return Promise.all([app, buero]).then(([m]) => m); }
   const gleich = spaet();
   return Promise.all([app, buero]).then(([m]) => Promise.race([gleich, warte(KURZ_MS)]).then(() => m));
 }
