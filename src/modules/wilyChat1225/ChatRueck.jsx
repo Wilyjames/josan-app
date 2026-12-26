@@ -7,6 +7,10 @@ import { ergebnisText } from "./post.js";
 export function ChatHerkunft({ q, dazu = [] }) {
   return <p className="wch-her" data-anker="wily-chat.herkunft"><b>{tt("Aus dem Chat")} „{q.chat}“</b><span>{q.von ? `${q.von}: ` : ""}„{q.text}“</span>{dazu.length ? <small>{tt("Aus dem Verlauf ergänzt")}: {dazu.join(", ")}</small> : null}</p>;
 }
+/** 26.12 : das entscheidet die Person, nicht Wily. Eine Taste ist noch kein Auftrag : die Karte fragt danach noch einmal. */
+export function ChatWahl({ wahl, onWahl }) {
+  return <section className="wch-wahl" data-anker="wily-chat.wahl" aria-label={tt("Was möchtest du sagen?")}><b>{tt("Was möchtest du sagen?")}</b><div className="wch-akt">{wahl.map((w) => <button key={w.satz} type="button" className="btn-ghost" onClick={() => onWahl(w)}>{w.text}</button>)}</div></section>;
+}
 export default function ChatRueck({ q, letzte }) {
   const zurueck = useSyncExternalStore(planWirkungAbonnieren, planZurueckUm, () => 0), e = ergebnisText(q, letzte, zurueck), marke = e && e.text ? `${letzte.id}|${e.text}` : "", [zustand, setZustand] = useState({ marke: "", text: "", stand: "" }), z = zustand.marke === marke ? zustand : { marke, text: (e && e.text) || "", stand: "" };
   if (!e) return null;

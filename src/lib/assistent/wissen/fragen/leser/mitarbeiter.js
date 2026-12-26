@@ -216,6 +216,11 @@ export const MITARBEITER = {
       if (nacht) return satz(`Deine Nachtschicht läuft noch bis ${nacht.bis} Uhr: ${txt(nacht.baustelle)}.`, [...l.map((e) => ({ text: `Heute: ${schicht(e)}`, ziel: zielTag(e) })), ...danach], { ziel: PLAN });
       if (!l.length) return satz(`${wort} hast du keine Schicht im Plan${n ? `. Die nächste ist am ${tagWort(n.iso)}` : ""}.`.replace(": hast", ": Du hast").replace("Du hast du", "Du hast"), n ? [{ text: schicht(n), ziel: zielTag(n) }] : [], { ziel: PLAN });
       if (z.art === "tag" && l.length === 1) return satz(`${wort} ${z.von < x.heute ? "standest du im Plan:" : "arbeitest du"} ${schicht(l[0])}.`, [...(treffpunktTeile(l[0].tp).text ? [{ text: `Treffpunkt: ${treffpunktTeile(l[0].tp).text}`, ziel: zielTag(l[0]) }] : []), ...danach], { ziel: zielTag(l[0]) });
+      if (z.art !== "tag" && !offen && /\bfrei\b/.test(frage)) {   // 26.12 (ZWILLING-SMART-4) : « Wann habe ich nächste Woche frei? » : die freien Tage, nicht die Schichten ; der Morgen nach einer Nacht ist nicht frei
+        const belegt = new Set(amTag(x, { von: plusTage(z.von, -1), bis: z.bis }).flatMap((e) => (e.von && e.bis && e.bis <= e.von ? [e.iso, plusTage(e.iso, 1)] : [e.iso]))), frei = [];
+        for (let t = z.von < x.heute ? x.heute : z.von; t <= z.bis && frei.length < 31; t = plusTage(t, 1)) { if (!wochenIn(x, { von: t, bis: t }).length) break; if (!belegt.has(t)) frei.push(t); }
+        return satz(frei.length ? `${wort} Frei hast du an ${zahlWort(frei.length, "Tag", "Tagen")}.` : `${wort} Du hast an jedem Tag eine Schicht.`, frei.map((t) => ({ text: `Frei: ${tagWort(t)}`, ziel: PLAN })), { ziel: PLAN, max: 31, grenze: "Frei heißt hier: keine Schicht im Plan." });
+      }
       return satz(z.art === "tag" ? `${wort} hast du ${l.length} Schichten.` : `${wort} Du hast ${offen ? "noch " : ""}${zahlWort(l.length, "Schicht", "Schichten")}.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${schicht(e)}`, ziel: zielTag(e) })), { ziel: PLAN });
     },
   },

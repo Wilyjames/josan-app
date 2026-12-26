@@ -792,12 +792,12 @@
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.lnEinreichen",
-  "text": "doutes=L'écriture du rec vit dans ln/repository.js (lot ln3) : ce geste est décrit ici côté appelant ; ln3 devrait y renvoyer. lohnMonatZu voyage jusqu'à l'écran (hooks.js:120). | id=ln.lnEinreichen | titre_de=Leistungsnachweis hochladen (Mitarbeiter) | fichier_ligne=src/modules/ln/hooks.js:108 | ecran=SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:40 (useSakraLn) | bouton=« Hochladen"
+  "text": "doutes=L'écriture du rec vit dans ln/repository.js (lot ln3) : ce geste est décrit ici côté appelant ; ln3 devrait y renvoyer. lohnMonatZu voyage jusqu'à l'écran (hooks.js:120). | id=ln.lnEinreichen | titre_de=Leistungsnachweis hochladen (Mitarbeiter) | fichier_ligne=src/modules/ln/hooks.js:109 | ecran=SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:40 (useSakraLn) | bouton=« Hochladen"
  },
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.lnAkzeptieren",
-  "text": "type=toast | ou=src/modules/ln/hooks.js:352 | quoi=« LN akzeptiert — Haken auf der Baustelle gesetzt ✓ » (+ vermerk Lohnmonat clos)"
+  "text": "type=toast | ou=src/modules/ln/hooks.js:353 | quoi=« LN akzeptiert — Haken auf der Baustelle gesetzt ✓ » (+ vermerk Lohnmonat clos)"
  },
  {
   "quelle": "D2/ln2.json",
@@ -807,17 +807,17 @@
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.dateiLoeschen",
-  "text": "doutes=Domaine « dateien », plus large que ln. Appelé aussi par le Baustellen-Postfach (BaustellenPostfach.jsx:1100). | profil=lnb | declencheur=clic | id=ln.dateiLoeschen | titre_de=LN-Datei in den Papierkorb legen (mit Grund) | fichier_ligne=src/modules/ln/hooks.js:929 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:227 | bouton=🗑 + Grund (frage) | droit=src/modules/ln/ma"
+  "text": "doutes=Domaine « dateien », plus large que ln. Appelé aussi par le Baustellen-Postfach (BaustellenPostfach.jsx:1100). | profil=lnb | declencheur=clic | id=ln.dateiLoeschen | titre_de=LN-Datei in den Papierkorb legen (mit Grund) | fichier_ligne=src/modules/ln/hooks.js:930 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:227 | bouton=🗑 + Grund (frage) | droit=src/modules/ln/ma"
  },
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.lnAusDatencenterZuordnen",
-  "text": "profil=lnb | declencheur=clic | id=ln.lnAusDatencenterZuordnen | titre_de=LN aus dem Datencenter einer Box zuordnen | fichier_ligne=src/modules/ln/hooks.js:774 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:1009 | bouton=Datencenter-Auswahl « Zuordnen » | droit=src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, ch"
+  "text": "profil=lnb | declencheur=clic | id=ln.lnAusDatencenterZuordnen | titre_de=LN aus dem Datencenter einer Box zuordnen | fichier_ligne=src/modules/ln/hooks.js:775 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:1009 | bouton=Datencenter-Auswahl « Zuordnen » | droit=src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, ch"
  },
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.lnSelbstHochladen",
-  "text": "profil=lnb | declencheur=clic | id=ln.lnSelbstHochladen | titre_de=LN selbst hochladen (LN-Management, Quelle c) | fichier_ligne=src/modules/ln/hooks.js:809 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:542 (onFilePicked) | bouton=« 🗂 LN selbst hochladen » | droit=src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master"
+  "text": "profil=lnb | declencheur=clic | id=ln.lnSelbstHochladen | titre_de=LN selbst hochladen (LN-Management, Quelle c) | fichier_ligne=src/modules/ln/hooks.js:810 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:542 (onFilePicked) | bouton=« 🗂 LN selbst hochladen » | droit=src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master"
  },
  {
   "quelle": "D2/ln2.json",

@@ -169,6 +169,11 @@ export const GEWOLLT = Object.freeze({
       ["  const aktuell = nochAktuell(stand);"]],
   ],
   "src/modules/chat/components/MaChatSchichten.jsx": [
+    // 26.12 84569de6d41 : sans heure lisible, pas d'heure (jamais « Invalid Date »)
+    [["import { useState, useCallback, useEffect, useRef, useMemo } from \"react\"; import { zeitOderLeer } from \"../../../lib/zeitOderLeer.js\";"],
+      ["import { useState, useCallback, useEffect, useRef, useMemo } from \"react\";"]],
+    [["  return zeitOderLeer(ts, (d) => d.toLocaleString(activeLocale(), { weekday: \"short\", hour: \"2-digit\", minute: \"2-digit\" }));"],
+      ["  try {", "    return new Date(ts).toLocaleString(activeLocale(), { weekday: \"short\", hour: \"2-digit\", minute: \"2-digit\" });", "  } catch { return \"\"; }"]],
     // 23.12 (h97b) f141f9e30a0 : des noms pour le lecteur d'écran
     [["                    <button aria-label={tt(\"Bearbeiten\")} className=\"linkbtn\" data-anker={\"ma-chat.nachricht-bearbeiten.\" + m.id} title={tt(\"Bearbeiten\")}"],
       ["                    <button className=\"linkbtn\" data-anker={\"ma-chat.nachricht-bearbeiten.\" + m.id} title={tt(\"Bearbeiten\")}"]],
@@ -249,6 +254,11 @@ export const GEWOLLT = Object.freeze({
   ],
   // A5 lot 9 (69db723a635) : la cloche à l'Einsatzleitung ; lot 12 (01c36446730) : une cloche se ferme quand son affaire est réglée. Clés éteintes
   "src/modules/maTeamB1/DispoFaden.jsx": [
+    // 26.12 84569de6d41 : sans heure lisible, pas d'heure (jamais « Invalid Date »)
+    [["import { Fragment, useEffect, useMemo, useRef, useState } from \"react\"; import { zeitOderLeer } from \"../../lib/zeitOderLeer.js\";"],
+      ["import { Fragment, useEffect, useMemo, useRef, useState } from \"react\";"]],
+    [["              <span className=\"mx-tm2\">{m.from === \"ma\" && <WartetAufNetz schluessel=\"state:msgs\" id={m.id} klasse=\"\" />}{[tt(TOPICS[msgTopic(m)]), zeitOderLeer(m.ts, (d) => d.toLocaleTimeString(\"de-DE\", { hour: \"2-digit\", minute: \"2-digit\" }))].filter(Boolean).join(\" · \")}</span>"],
+      ["              <span className=\"mx-tm2\">{m.from === \"ma\" && <WartetAufNetz schluessel=\"state:msgs\" id={m.id} klasse=\"\" />}{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString(\"de-DE\", { hour: \"2-digit\", minute: \"2-digit\" })}</span>"]],
     // 26.12 (MA-TELEFON) : das Schreibfeld wächst mit dem Text ; « Schicht-Chat » öffnet den Faden der Schicht — das jüngste zuerst
     [["import NachrichtFeld from \"./NachrichtFeld.jsx\"; import NachrichtText from \"./NachrichtText.jsx\";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut"],
       ["import NachrichtText from \"./NachrichtText.jsx\";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut"]],
