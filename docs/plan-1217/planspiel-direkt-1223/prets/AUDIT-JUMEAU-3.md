@@ -141,6 +141,8 @@ Comment je regarde : l'app de production (h176, 2cb1d990d49) montée dans un vra
 | 131 | Essais 09 et 11 annoncés verts à tort | moi | mon script lisait le code de retour, qui valait 0 même avec une faute | **corrigé** : `lib.mjs` rend 1 quand un essai échoue ; je lis le compte · page e1a23a62aab | à poser |
 | 132 | Essai 59 : rouge une fois, vert une autre | série du 26.12. | une réponse recalculée remplaçait celle que l'essai avait changée | **l'essai est corrigé, l'app n'avait pas de défaut** ; vert 6 fois sur 6 · page e1a23a62aab | à poser |
 | 133 | Essais de la page déjà rouges avant mes moteurs | série complète | à 390 : 06, 12-bezug, 13, 17, 21, 26, 32, 33, 47, 50, 53, 54, 54b, 55, 57 ; à 1440 : 23 | **ouvert**, pas réparés. À 1440 les quinze sont rouges aussi, pas comparés à l'ancienne page. Essai 58 : rouge une fois à 390, vert ensuite, cause pas trouvée | — |
+| 134 | Avis de CSS-BUERO sur « Heute noch » : danger caché au téléphone dans Empfehlung, carte de Machbarkeit pas la plus pressée, ligne coupée dans Fristen | CSS-BUERO | images 390 et 1440 | **corrigé** · page b40374621a4 | à poser |
+| 135 | La barre dit « Live vollständig » pendant qu'Autopilot dit « nicht gelesen » | CSS-BUERO | barre : `teile/e1-direkt.js` | **ouvert**, transmis à LOTS-VILLE et JUMEAU-1 | — |
 
 ## Les huit moteurs, avant et après
 
