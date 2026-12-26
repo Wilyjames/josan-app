@@ -4,6 +4,7 @@
 import { funktionsCode, EINGEBAUTE_CODES, eigeneFunktionen } from "../../lib/funktionen.js";
 import { maPlanbarHilfen, voraussetzungsFunktionen } from "../v2/anschluss/juges/dokumente.js";
 import { MEDIZIN_QUELLE } from "../einsatzsteuerung/besterPlan/sicht.js";
+import { qualisAusLesung, qualisGelesen } from "../../lib/qualisStand.js";
 import { plusTage } from "../v2/kern/index.js";
 import { medizinSchluessel, mittagAm } from "./nachweise1226.js";
 
@@ -25,9 +26,14 @@ export function medizinFelder(M, stand, montag) {
   return { zu, fehlt };
 }
 
+/** Le registre (state:qualis), quand la page ne l'a pas encore : relu une fois. Lecture tombée : null, et le plan écrit « Nachweise nicht gelesen ». */
+async function registerLesen() {
+  try { const S = await import("../../lib/storage.js"), v = await S.sGet("state:qualis", null); return qualisAusLesung(v, S.frischGelesen("state:qualis")); } catch { return null; }
+}
+
 /** Avant le calcul : l'état avec les pièces que ce profil reçoit. → { stand, nachweise: { ungeprueft: [Quelle], medizin: [clé fermée] } } */
-export async function nachweiseVorab(stand, montag, { lesen = null, fuerPlan = null, medizin = null } = {}) {
-  let s = stand;
+export async function nachweiseVorab(stand, montag, { lesen = null, fuerPlan = null, medizin = null, register = registerLesen } = {}) {
+  let s = qualisGelesen(stand.qualis) ? stand : { ...stand, qualis: await register() };
   if (!L(s.maDokumente) || !L(s.dokumentTypen)) {
     const vw = await (lesen || (await import("../../lib/storage.js")).sGet)("state:verwaltung", null).catch(() => null);
     s = { ...s, maDokumente: L(s.maDokumente) || L(vw && vw.maDokumente), dokumentTypen: L(s.dokumentTypen) || L(vw && vw.dokumentTypen) };
