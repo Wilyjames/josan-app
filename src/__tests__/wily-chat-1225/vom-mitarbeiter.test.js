@@ -1,6 +1,6 @@
 // WAS EIN MITARBEITER DEM BÜRO UNTER VIER AUGEN SCHREIBT (ZWILLING-SMART-4, 26.12.2026 ; team:wily_aus_chat_1225). Erfundene Welt ; die Sätze stehen in scripts/wily-chat-1225/dreissig-direkt.json.
 import { describe, it, expect } from "vitest";
-import { duStattName, satzAusNachricht } from "../../modules/wilyChat1225/satz.js"; import { orteVon } from "../../modules/wilyChat1225/vomMa1226.js";
+import { duStattName, satzAusNachricht } from "../../modules/wilyChat1225/satz.js"; import { ergebnisText } from "../../modules/wilyChat1225/post.js"; import { orteVon } from "../../modules/wilyChat1225/vomMa1226.js";
 const W = { personen: ["Enno Sandmark", "Kira Vorlage", "Falk Demowski", "Alba Testmann"], baustellen: ["Testdorf BÜ", "Musterstadt Gbf"] }, JETZT = new Date("2026-12-26T09:00:00Z");
 const orte = (n, iso) => (n === "Enno Sandmark" && iso === "2026-12-28" ? ["Musterstadt Gbf"] : n === "Enno Sandmark" && iso === "2026-12-29" ? ["Musterstadt Gbf", "Testdorf BÜ"] : iso > "2027-01-10" ? null : []);
 const f = (text, wer = "Enno Sandmark", mehr = {}) => satzAusNachricht({ text, von: wer, mitarbeiter: wer, am: "2026-12-26T08:00:00Z", jetzt: JETZT, woerter: W, orte, ...mehr });
@@ -36,5 +36,10 @@ describe("die Antwort spricht ihn an", () => {
     ["Ja, Enno Sandmark ist eingeteilt. Montag, 28.12.2026: Musterstadt Gbf.", "Ja, du bist eingeteilt. Montag, 28.12.2026: Musterstadt Gbf."], ["Dienstag, 29.12.2026: Enno Sandmark fängt um 07:00 Uhr an, Musterstadt Gbf.", "Dienstag, 29.12.2026: Du fängst um 07:00 Uhr an, Musterstadt Gbf."],
     ["Enno Sandmark: 2 Nachweise, alle gültig.", "2 Nachweise, alle gültig."], ["11.01.2027 bis 15.01.2027: Für Enno Sandmark ist kein Urlaub eingetragen.", "11.01.2027 bis 15.01.2027: Für dich ist kein Urlaub eingetragen."], ["Dezember 2026: Enno Sandmark 172,5 Stunden.", "Dezember 2026: 172,5 Stunden."], ["Nein. Montag, 28.12.2026: Enno Sandmark hat keine Schicht.", "Nein. Montag, 28.12.2026: Du hast keine Schicht."],
   ])("%s", (von, nach) => expect(duStattName(von, "Enno Sandmark")).toBe(nach));
+});
+it("der Wegweiser zu den Abwesenheiten ist keine Gesundheit ; eine Krankheit bleibt draußen", () => {
+  const q = { text: "Habe ich nächste Woche frei?", mitarbeiter: "Kira Vorlage", personen: ["Kira Vorlage", "Enno Sandmark"] };
+  expect(ergebnisText(q, { art: "antwort", text: "Kira Vorlage hat an 7 Tagen keine Schicht.", weitere: ["Gerechnet aus dem Wochenplan. Urlaub und Krankmeldung stehen unter Abwesenheiten."] })).toEqual({ text: "Du hast an 7 Tagen keine Schicht.\nGerechnet aus dem Wochenplan." });
+  expect(ergebnisText(q, { art: "antwort", text: "Kira Vorlage ist krank bis 30.12.2026.", weitere: [] })).toEqual({ geheim: true });
 });
 it("wo jemand eingeplant ist : aus der gelesenen Woche, sonst null", () => { expect(orteVon(null, "Enno Sandmark", "2026-12-28")).toBe(null); expect(orteVon({ data: { weeks: [] } }, "Enno Sandmark", "2026-12-28")).toBe(null); });

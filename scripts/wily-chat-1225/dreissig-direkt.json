@@ -2,7 +2,7 @@
 {"id": "m1", "ort": "m", "wer": "Enno Sandmark", "soll": "antwort", "text": "Bin ich am Montag eingeteilt?", "sagt": "Musterstadt Gbf"},
 {"id": "m2", "ort": "m", "wer": "Enno Sandmark", "soll": "antwort", "text": "Wann muss ich am Dienstag anfangen?", "sagt": "0?7:00"},
 {"id": "m3", "ort": "m", "wer": "Enno Sandmark", "soll": "antwort", "text": "Wer ist am Montag alles mit mir auf der Baustelle?", "sagt": "Falk Demowski|Alba Testmann|Bruno", "nie": "Linus Tannreich|Oda Skizze", "still": true},
-{"id": "m4", "ort": "m", "wer": "Enno Sandmark", "soll": "karte", "text": "Ich bin krank und kann am Montag nicht kommen", "sagt": "Krankmeldung.*Enno Sandmark.*28\\.12\\.", "nie": "Ersatz suchen"},
+{"id": "m4", "ort": "m", "wer": "Enno Sandmark", "soll": "karte", "text": "Ich bin krank und kann am Montag nicht kommen", "sagt": "Krankmeldung.*Enno Sandmark.*28\\.12\\.", "nie": "Ersatz suchen", "geheim": true},
 {"id": "m5", "ort": "m", "wer": "Enno Sandmark", "soll": "karte", "text": "Kann ich vom 11.01.2027 bis 15.01.2027 Urlaub haben?", "sagt": "Urlaub.*Enno Sandmark|Enno Sandmark.*Urlaub"},
 {"id": "m6", "ort": "m", "wer": "Enno Sandmark", "soll": "karte", "text": "Ich habe am 22.12. von 7 bis 17 Uhr gearbeitet, bitte ändern", "sagt": "Enno Sandmark.*22\\.12\\.2026"},
 {"id": "m7", "ort": "m", "wer": "Enno Sandmark", "soll": "antwort", "text": "Kannst du mir die Adresse für Montag schicken?", "sagt": "Güterbahnhof Musterstadt"},
