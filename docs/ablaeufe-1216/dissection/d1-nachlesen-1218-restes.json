@@ -748,12 +748,17 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/nachweise1226.js": {
-   "lignes": 29,
+   "lignes": 37,
    "tranches": [
     [
      1,
      29,
      "Neuf, lu en entier le 2026-12-26 : Rend au calcul les documents que le serveur donne au profil et demande le oui ou non médical s'il en a le droit ; sinon les types médicaux restent dehors et « Medizinische Nachweise » est rendu comme non vérifié"
+    ],
+    [
+     30,
+     37,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : nachweiseFuerPlan rend le stand lui-même avec nachweise { urteile, ungeprueft } ; tageVon demande chaque semaine du stand avec un jour de marge ; un jour au-delà de la fenêtre du serveur : tout le médical reste dehors et la source est nommée ; ne jette jamais, n'écrit rien."
     ]
    ]
   },
@@ -899,6 +904,16 @@
      790,
      790,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useNichtGelesen : si une lecture est tombée, le champ vide porte ef-warn et, sous le filtre « stumm », dit « Gerade ist nicht alles geladen. Hier kann etwas fehlen. » au lieu de « Alle Quellen haben geantwortet. ». Aucun geste ni droit changé."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/nachweiseWorker1226.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Neuf, lu en entier le 2026-12-26 : Dans un worker : les réponses de stand.nachweise.urteile sont retenues et maPlanbarVerdeckt devient le juge médical ; sans réponses, le juge est remis à null. Aucun appel au serveur, aucune écriture."
     ]
    ]
   }
