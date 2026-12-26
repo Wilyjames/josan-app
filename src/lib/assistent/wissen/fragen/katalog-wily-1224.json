@@ -664,6 +664,10 @@
 {"schluessel":"kmkosten","satz":null,"kopf":"Was ein gefahrener Kilometer insgesamt kostet, rechnet die App nicht.","statt":"Den Sprit je Kilometer, das genehmigte Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."},
 {"schluessel":"alter","satz":null,"kopf":"Alter und Geburtsjahr zeige ich nicht, auch nicht als Zahl.","statt":"Geburtstage mit Tag und Monat sage ich dir, und wer wie lange dabei ist."},
 {"schluessel":"auftragswert","satz":null,"kopf":"Wie viel Geld für ein kommendes Jahr fest beauftragt ist, zählt die App nicht zusammen.","statt":"Die Auftragssumme steht je Projekt bei den Projektdaten. Laufende Projekte und ihr Ende sage ich dir."},
+{"schluessel":"zweitschluessel","satz":null,"kopf":"Wo der Zweitschlüssel eines Fahrzeugs liegt, führt die App nicht.","statt":"Wer das Fahrzeug gerade hat, sage ich dir."},
+{"schluessel":"weitesterweg","satz":null,"kopf":"Wer den weitesten Weg zur Baustelle hat, rechnet die App nicht aus.","statt":"Wer wo eingeteilt ist und wer in welcher Unterkunft wohnt, sage ich dir."},
+{"schluessel":"kundenwunsch","satz":null,"kopf":"Wie viele Leute ein Kunde später haben will, führt die App nicht als eigenes Feld.","statt":"Welche Posten im Plan stehen und ob sie besetzt sind, sage ich dir."},
+{"schluessel":"kundenbesuch","satz":null,"kopf":"Ob jemand vom Kunden auf der Baustelle war, führt die App nicht als eigenes Feld.","statt":"Notizen, Abweichungen und den Ansprechpartner einer Baustelle sage ich dir."},
 {"schluessel":"zufriedenheit","satz":null,"kopf":"Zufriedenheit und Stimmung misst die App nicht.","statt":"Reklamationen und offene Anträge sage ich dir."}
 ]
 }
