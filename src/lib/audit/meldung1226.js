@@ -9,7 +9,10 @@ export const auditMeldungAn = () => { try { return schalterAn(AUDIT_MELDUNG_SCHA
 const txt = (v) => (v == null ? "" : String(v).trim()), L = (v) => (Array.isArray(v) ? v : []);
 const tag = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(txt(iso)); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 const stand = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : `${new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric" }).format(d)}, ${new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d)} Uhr`; };
-const zeile = (z) => { const t = L(z.teile).map((x) => `${x.zahl == null ? "" : `${x.zahl} `}${txt(x.text)}`.trim().replace(/\.$/u, "")).filter(Boolean).join(", "); return `- ${txt(z.bezeichnung)}${t ? `: ${t}` : ""}`; };
+/** « 1 Schicht », « 260 Schichten » : die Probe schreibt « Schicht(en) », in einem Brief steht das Wort ausgeschrieben. */
+const teil = (x) => `${x.zahl == null ? "" : `${x.zahl} `}${txt(x.text).replace(/(\p{L})\((\p{L}{1,3})\)/gu, (_, a, b) => (Number(x.zahl) === 1 ? a : a + b))}`.trim().replace(/\.$/u, "");
+/** Eine Zahl reiht sich mit Komma an ; ein ganzer Satz beginnt neu. */
+const zeile = (z) => { const t = L(z.teile).map((x) => ({ t: teil(x), satz: x.zahl == null })).filter((x) => x.t).reduce((r, x) => (r ? `${r}${x.satz && /^\p{Lu}/u.test(x.t) ? ". " : ", "}${x.t}` : x.t), ""); return `- ${txt(z.bezeichnung)}${t ? `: ${t}` : ""}`; };
 /** Gehört dieses Paket zu dieser Probe ? Eine jüngere Probe macht ein altes Paket unbrauchbar für den Text. */
 const passt = (paket, probe) => !!paket && Number.isFinite(Number(paket.anzahl)) && Date.parse(paket.erstelltAm) >= Date.parse(probe.erstelltAm);
 

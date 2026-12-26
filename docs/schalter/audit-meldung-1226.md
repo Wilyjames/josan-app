@@ -10,4 +10,4 @@
 
 **AUS (Rückweg)** : clé absente ou autre valeur : l'Akte et la chaîne d'hier. Aucune migration.
 
-**Bancs** : `src/lib/audit/__tests__/meldung-1226.test.js`, `src/modules/projekte/__tests__/audit-meldung-1226.test.jsx`.
+**Bancs** : `src/lib/audit/__tests__/meldung-1226.test.js`, `src/modules/projekte/__tests__/audit-meldung-1226-chromium.test.js`.

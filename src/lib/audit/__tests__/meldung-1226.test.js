@@ -18,6 +18,10 @@ describe("Meldung zur Audit-Probe", () => {
     const p = probe(), paket = { anzahl: 3, luecken: [{}], erstelltAm: "2026-12-26T13:30:01.000Z" };
     expect(auditMeldung({ probe: p, paket }).text).toContain("Das Nachweis-Paket enthält 3 Dokumente, 1 Lücke ist darin genannt."); expect(auditMeldung({ probe: p, paket: { ...paket, erstelltAm: "2026-12-26T13:29:00.000Z" } }).text).not.toContain("Nachweis-Paket");
   });
+  it("im Brief stehen die Wörter ausgeschrieben, ein Satz beginnt neu", () => {
+    const p = probe(), [a] = p.zeilen; Object.assign(a, { gedeckt: false, teile: [{ zahl: 1, text: "Schicht(en) festgestellt" }, { zahl: 25, text: "Nachweis(e) offen" }, { zahl: 0, text: "Schicht(en) gedeckt" }, { text: "Der Zeitbefund ist gelesen." }] });
+    expect(auditMeldung({ probe: p }).text).toContain("1 Schicht festgestellt, 25 Nachweise offen, 0 Schichten gedeckt. Der Zeitbefund ist gelesen\n"); expect(auditMeldung({ probe: probe() }).text).not.toMatch(/\p{L}\(\p{L}/u);
+  });
   it("E-Mail : Text ganz, kein Empfänger", () => { const u = meldungMail({ betreff: "A & B", text: "x\ny?z" }); expect(u).toBe("mailto:?subject=A%20%26%20B&body=x%0D%0Ay%3Fz"); });
   it("die Tür der vierten Stufe, nur mit dem Schlüssel", () => { const s = AUDIT_PROBE_KETTE.schritte; S.an = true; expect(s.filter(meldungTuer).map((x) => x.nr)).toEqual([4]); S.an = false; expect(s.filter(meldungTuer)).toEqual([]); S.an = true; });
 });
