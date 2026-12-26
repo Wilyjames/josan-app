@@ -15,7 +15,7 @@
   "src/modules/abwesenheit/components/AbwesenheitenView.jsx:100": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/abwesenheit/components/AbwesenheitenView.jsx:370": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
   "src/modules/abwesenheit/components/AbwesenheitenView.jsx:441": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
-  "src/modules/antraege/repository.js:845": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
+  "src/modules/antraege/repository.js:847": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/dateien/lohnexport.js:425": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
   "src/modules/dokumentation/buecher/lohn.js:179": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
   "src/modules/dokumentation/buecher/lohn.js:30": "B2 relu : ligne de droit du domaine (roles.js, darfLohn/lohnRolleFehler, authorize, revoke/grant ou torWache) — juste",
@@ -112,7 +112,7 @@
  },
  "zweifel": [],
  "katalog_hinweis": {
-  "vorschuss": "B2 TRANCHÉ : NICHT veraltet. Le lot 01 jugeait « veraltet » avec la preuve src/modules/antraege/lohnAuditFix1208.js:21 — or cette ligne est vorschussZielMonat, une fonction VIVANTE qui calcule le mois de la retenue : la preuve réfute le verdict. Le code porte les trois pas du modèle : décider (supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85 ; cloche src/modules/antraege/repository.js:657), couper (src/modules/lohn/components/LohnabzuegeTab.jsx:367), retenir dans le mois (src/modules/lohn/logic.js:838) ; le modèle vit aussi tel quel dans le Netz (supabase/migrations/20261207070500_netz_profil_teile.sql:104 → DL.netz.vorschuss). Verdict : ersetzt (DL.lohn.vorschussEntscheiden → DL.lohn.vorschussAbziehen → DL.lohn.lohnmonatAbrechnen).",
+  "vorschuss": "B2 TRANCHÉ : NICHT veraltet. Le lot 01 jugeait « veraltet » avec la preuve src/modules/antraege/lohnAuditFix1208.js:21 — or cette ligne est vorschussZielMonat, une fonction VIVANTE qui calcule le mois de la retenue : la preuve réfute le verdict. Le code porte les trois pas du modèle : décider (supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85 ; cloche src/modules/antraege/repository.js:659), couper (src/modules/lohn/components/LohnabzuegeTab.jsx:367), retenir dans le mois (src/modules/lohn/logic.js:838) ; le modèle vit aussi tel quel dans le Netz (supabase/migrations/20261207070500_netz_profil_teile.sql:104 → DL.netz.vorschuss). Verdict : ersetzt (DL.lohn.vorschussEntscheiden → DL.lohn.vorschussAbziehen → DL.lohn.lohnmonatAbrechnen).",
   "monatsabschluss_lohn": "B2 : NICHT veraltet — ersetzt par DL.lohn.monatAbschluss (abschluss.monatSchliessen LohnBereich.jsx:1319, garde serveur 20261111429942_monatsabschluss_oeffnen_garde.sql:144) ; modèle Netz identique DL.netz.monatsabschlussLohn (20261207070500_netz_profil_teile.sql:97-100).",
   "austritt": "B2 : la paie ne porte que le pas Lohn du modèle (répartition DL.netz.lohnSchrittZuteilen) ; le modèle se tranche en D4 (ersetzt).",
   "neueinstellung": "B2 : la paie ne porte que le pas Lohn du modèle (DL.netz.lohnSchrittZuteilen) ; le modèle se tranche en D4 (ersetzt).",

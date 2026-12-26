@@ -6500,8 +6500,8 @@
     "src/modules/notation/repository.js:501"
    ],
    "autres_lieux": [
-    "src/modules/antraege/repository.js:1626 (checkinBuchen, cascade)",
-    "src/modules/antraege/repository.js:1723 (checkinKorrigieren, nouvelle proposition)"
+    "src/modules/antraege/repository.js:1628 (checkinBuchen, cascade)",
+    "src/modules/antraege/repository.js:1725 (checkinKorrigieren, nouvelle proposition)"
    ],
    "ecrit": [
     {
@@ -6544,13 +6544,13 @@
    "ereignis": {
     "art": "db",
     "was": "state:sonstige_antraege.checkins insert (pointage avec retard ou à l'heure)",
-    "erkannt": "src/modules/antraege/repository.js:1626 (checkinBuchen appelle puenktlichkeitBuchen)",
+    "erkannt": "src/modules/antraege/repository.js:1628 (checkinBuchen appelle puenktlichkeitBuchen)",
     "brancher": ""
    },
    "signal_aus": "cloche notenvorschlag_offen à dispo:einsatzleiter (src/modules/notation/repository.js:501) + Verlauf notenvorschlag_erstellt (src/modules/notation/repository.js:492) + constat 4ce18e1d5b vers le jumeau (src/modules/zwillingZustand/assistenten.js:306 via src/modules/notation/components/StellungnahmeBereich.jsx:658)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/antraege/repository.js:1626 (cascade du check-in, sans geste humain) ; src/modules/notation/repository.js:463"
+    "beleg": "src/modules/antraege/repository.js:1628 (cascade du check-in, sans geste humain) ; src/modules/notation/repository.js:463"
    },
    "stufen": {
     "1": {
@@ -6642,7 +6642,7 @@
      "liest": [
       "src/modules/notation/repository.js:466-470 (proposition, minutes, refId)",
       "src/modules/notation/logic.js:266-275 (puenktlichkeitDelta, toleranz/leicht/stark)",
-      "src/modules/antraege/repository.js:1662 (checkinKorrigieren : pas de correction en cours)"
+      "src/modules/antraege/repository.js:1664 (checkinKorrigieren : pas de correction en cours)"
      ],
      "schwelle": "proposition ouverte depuis ≥ 3 jours ouvrés sans correction du check-in : abgelehnt si |delta| = bonus (+1) ou retard ≤ toleranzMinuten ; angenommen avec Begründung « Zwilling: Check-in +N′, keine Korrektur binnen 3 Tagen » si retard > leichtMinuten",
      "sichtbar": "ligne VorschlagZeile marquée « Zwilling », Verlauf notenvorschlag_entschieden akteur Zwilling",
@@ -6777,7 +6777,7 @@
     "src/modules/notation/repository.js:427"
    ],
    "autres_lieux": [
-    "src/modules/antraege/repository.js:1721 (checkinKorrigieren)"
+    "src/modules/antraege/repository.js:1723 (checkinKorrigieren)"
    ],
    "ecrit": [
     {
@@ -6796,7 +6796,7 @@
     "notation.puenktlichkeitVorschlagen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1663 darfSchreiben(\"durchfuehrung\") → src/lib/roles.js:1106 (master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1178 ohneWache",
+   "droit": "src/modules/antraege/repository.js:1665 darfSchreiben(\"durchfuehrung\") → src/lib/roles.js:1106 (master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1178 ohneWache",
    "peutAussi": [
     "master",
     "chefin",
@@ -6812,7 +6812,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/antraege/repository.js:1737",
+     "ou": "src/modules/antraege/repository.js:1739",
      "quoi": "checkin_korrigiert au Mitarbeiter (posée par antraege)",
      "devrait": false
     }
@@ -6821,13 +6821,13 @@
    "ereignis": {
     "art": "db",
     "was": "state:sonstige_antraege.checkins update (correction)",
-    "erkannt": "src/modules/antraege/repository.js:1721",
+    "erkannt": "src/modules/antraege/repository.js:1723",
     "brancher": ""
    },
    "signal_aus": "Verlauf puenktlichkeit_storniert (src/modules/notation/repository.js:418) + retrait de la cloche notenvorschlag (src/modules/notation/repository.js:427)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/antraege/repository.js:1721 (cascade de la correction du check-in)"
+    "beleg": "src/modules/antraege/repository.js:1723 (cascade de la correction du check-in)"
    },
    "stufen": {
     "1": {
@@ -21530,7 +21530,7 @@
    "ereignis": {
     "art": "db",
     "was": "state:sonstige_antraege.checkins insert",
-    "erkannt": "src/modules/antraege/repository.js:1626",
+    "erkannt": "src/modules/antraege/repository.js:1628",
     "brancher": ""
    },
    "endSignal": {
@@ -21840,7 +21840,7 @@
    "ereignis": {
     "art": "db",
     "was": "statut Durchführung nicht_durchgefuehrt / correction de check-in",
-    "erkannt": "src/modules/durchfuehrung/repository.js:428 ; src/modules/antraege/repository.js:1721",
+    "erkannt": "src/modules/durchfuehrung/repository.js:428 ; src/modules/antraege/repository.js:1723",
     "brancher": ""
    },
    "endSignal": {
@@ -21851,7 +21851,7 @@
    "weiter_ausloesung": [
     {
      "ablauf": "D2.notation.puenktlichkeitVorschlag",
-     "wie": "automatisch src/modules/antraege/repository.js:1723 (nouvelle proposition après correction)",
+     "wie": "automatisch src/modules/antraege/repository.js:1725 (nouvelle proposition après correction)",
      "brancher": ""
     }
    ],

@@ -223,7 +223,7 @@
      "nr": 2,
      "geste": "zeitbefund.istSetzen",
      "titel_de": "Ist-Zeit eines Kollegen durch den Sakra eintragen",
-     "beleg": "src/modules/zeitbefund/repository.js:484",
+     "beleg": "src/modules/zeitbefund/repository.js:486",
      "schreibt": "app_state state:zeitbefunde (quellen.ist)",
      "profil": "mitarbeiter",
      "auch": [],
@@ -1049,7 +1049,7 @@
   },
   {
    "id": "zeitbefund.istSetzen",
-   "beleg": "src/modules/zeitbefund/repository.js:484",
+   "beleg": "src/modules/zeitbefund/repository.js:486",
    "schreibt": "app_state state:zeitbefunde (quellen.ist)",
    "profil": "mitarbeiter",
    "rechtZeile": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:60"

@@ -2269,7 +2269,7 @@
    "notiz": "D5bis, Lot 7",
    "aktiv": true,
    "wo": [
-    "src/modules/zeitbefund/repository.js:484"
+    "src/modules/zeitbefund/repository.js:486"
    ]
   },
   {
@@ -2999,7 +2999,7 @@
    "id": "lohn.mindestGrundPruefen",
    "titel": "Grundpflicht prüfen, sonst Refus 'Unter dem 8-h-Minimum — Grund angeben'",
    "schreibt": "nichts (Wächter vor zeitbefund-Schreibung)",
-   "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1668",
+   "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1667",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/lib/roles.js:1137",
@@ -8615,7 +8615,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Lohnmanager setzt oder trägt eine Abrechnung (Decompte) unter 8 h für einen Baustellentag nach.",
-    "beleg": "src/modules/zeitbefund/repository.js:840"
+    "beleg": "src/modules/zeitbefund/repository.js:842"
    },
    "erkennung": {
     "heute": "src/modules/lohn/mindestGrund.js:37 mindestGrundPflicht",
@@ -8633,7 +8633,7 @@
     {
      "geste": "lohn.mindestGrundPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1668",
+     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1667",
      "nr": 1,
      "titel_de": "Grundpflicht prüfen, sonst Refus 'Unter dem 8-h-Minimum — Grund angeben'",
      "beleg": "src/modules/lohn/mindestGrund.js:55",
@@ -10188,7 +10188,7 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Vorschuss wurde genehmigt (Glocke vorschuss_genehmigt an Lohn); Fälligkeit am 15. (abzugStand: offen/überfällig).",
-    "beleg": "src/modules/antraege/repository.js:659"
+    "beleg": "src/modules/antraege/repository.js:661"
    },
    "erkennung": {
     "heute": "abzugStand src/modules/lohn/components/LohnabzuegeTab.jsx:246 (nur Anzeige, Chip überfällig)",
@@ -10196,7 +10196,7 @@
    },
    "signal": {
     "name": "vorschuss_genehmigt (Glocke, außerhalb des Lots)",
-    "beleg": "src/modules/antraege/repository.js:659"
+    "beleg": "src/modules/antraege/repository.js:661"
    },
    "endSignal": {
     "name": "Toast „Vom Lohn abgezogen“",
@@ -10426,7 +10426,7 @@
    },
    "signal": {
     "name": "vorschuss_genehmigt (Client-Glocke)",
-    "beleg": "src/modules/antraege/repository.js:659"
+    "beleg": "src/modules/antraege/repository.js:661"
    },
    "endSignal": {
     "name": "keins (Server)",
@@ -10538,7 +10538,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/antraege/repository.js:657",
+     "schreibt": "src/modules/antraege/repository.js:659",
      "liest": "src/modules/lohn/components/LohnabzuegeTab.jsx:252",
      "signal": "glocke vorschuss_genehmigt an dispo:lohn (antraege/repository.js:657)"
     }
@@ -12055,7 +12055,7 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Ist-Zeit eines Kollegen durch den Sakra eintragen",
-     "beleg": "src/modules/zeitbefund/repository.js:484",
+     "beleg": "src/modules/zeitbefund/repository.js:486",
      "schreibt": "app_state state:zeitbefunde (quellen.ist)",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql:60",
@@ -12687,7 +12687,7 @@
    "ablauf": "DL.lohn.mindestGrundPflicht",
    "art": "app_eingabe",
    "text_de": "Der Lohnmanager setzt oder trägt eine Abrechnung (Decompte) unter 8 h für einen Baustellentag nach.",
-   "beleg": "src/modules/zeitbefund/repository.js:840",
+   "beleg": "src/modules/zeitbefund/repository.js:842",
    "erkennung": {
     "heute": "src/modules/lohn/mindestGrund.js:37 mindestGrundPflicht",
     "fehlt_de": null
@@ -12897,14 +12897,14 @@
    "ablauf": "DL.lohn.vorschussAbziehen",
    "art": "signal",
    "text_de": "Vorschuss wurde genehmigt (Glocke vorschuss_genehmigt an Lohn); Fälligkeit am 15. (abzugStand: offen/überfällig).",
-   "beleg": "src/modules/antraege/repository.js:659",
+   "beleg": "src/modules/antraege/repository.js:661",
    "erkennung": {
     "heute": "abzugStand src/modules/lohn/components/LohnabzuegeTab.jsx:246 (nur Anzeige, Chip überfällig)",
     "fehlt_de": "Keine Frist-Erinnerung am 15.; anschließen: Cron am 15. (system) für genehmigte, nicht abgezogene Vorschüsse."
    },
    "signal": {
     "name": "vorschuss_genehmigt (Glocke, außerhalb des Lots)",
-    "beleg": "src/modules/antraege/repository.js:659"
+    "beleg": "src/modules/antraege/repository.js:661"
    }
   },
   {
@@ -12918,7 +12918,7 @@
    },
    "signal": {
     "name": "vorschuss_genehmigt (Client-Glocke)",
-    "beleg": "src/modules/antraege/repository.js:659"
+    "beleg": "src/modules/antraege/repository.js:661"
    }
   },
   {
@@ -14819,7 +14819,7 @@
     "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85",
     "supabase/migrations/20261207070500_netz_profil_teile.sql:104"
    ],
-   "hinweis_de": "B2 TRANCHÉ : NICHT veraltet. Le lot 01 jugeait « veraltet » avec la preuve src/modules/antraege/lohnAuditFix1208.js:21 — or cette ligne est vorschussZielMonat, une fonction VIVANTE qui calcule le mois de la retenue : la preuve réfute le verdict. Le code porte les trois pas du modèle : décider (supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85 ; cloche src/modules/antraege/repository.js:657), couper (src/modules/lohn/components/LohnabzuegeTab.jsx:367), retenir dans le mois (src/modules/lohn/logic.js:838) ; le modèle vit aussi tel quel dans le Netz (supabase/migrations/20261207070500_netz_profil_teile.sql:104 → DL.netz.vorschuss). Verdict : ersetzt (DL.lohn.vorschussEntscheiden → DL.lohn.vorschussAbziehen → DL.lohn.lohnmonatAbrechnen).",
+   "hinweis_de": "B2 TRANCHÉ : NICHT veraltet. Le lot 01 jugeait « veraltet » avec la preuve src/modules/antraege/lohnAuditFix1208.js:21 — or cette ligne est vorschussZielMonat, une fonction VIVANTE qui calcule le mois de la retenue : la preuve réfute le verdict. Le code porte les trois pas du modèle : décider (supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85 ; cloche src/modules/antraege/repository.js:659), couper (src/modules/lohn/components/LohnabzuegeTab.jsx:367), retenir dans le mois (src/modules/lohn/logic.js:838) ; le modèle vit aussi tel quel dans le Netz (supabase/migrations/20261207070500_netz_profil_teile.sql:104 → DL.netz.vorschuss). Verdict : ersetzt (DL.lohn.vorschussEntscheiden → DL.lohn.vorschussAbziehen → DL.lohn.lohnmonatAbrechnen).",
    "urteile_der_lots": [
     "Lot 1: veraltet",
     "Lot 3: ersetzt → DL.lohn.vorschussAbziehen",
@@ -15066,7 +15066,7 @@
   },
   {
    "lot": 6,
-   "text": "Ausfuehrung Stufe 1 ist nur dort belegt, wo dieser Lot selbst eine Spur schreibt; Client-Glocken (z. B. src/modules/antraege/repository.js:659) gehoeren zu anderen Lots."
+   "text": "Ausfuehrung Stufe 1 ist nur dort belegt, wo dieser Lot selbst eine Spur schreibt; Client-Glocken (z. B. src/modules/antraege/repository.js:661) gehoeren zu anderen Lots."
   },
   {
    "lot": 7,

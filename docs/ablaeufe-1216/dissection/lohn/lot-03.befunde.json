@@ -631,7 +631,7 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Vorschuss wurde genehmigt (Glocke vorschuss_genehmigt an Lohn); Fälligkeit am 15. (abzugStand: offen/überfällig).",
-    "beleg": "src/modules/antraege/repository.js:659"
+    "beleg": "src/modules/antraege/repository.js:661"
    },
    "erkennung": {
     "heute": "abzugStand src/modules/lohn/components/LohnabzuegeTab.jsx:246 (nur Anzeige, Chip überfällig)",
@@ -639,7 +639,7 @@
    },
    "signal": {
     "name": "vorschuss_genehmigt (Glocke, außerhalb des Lots)",
-    "beleg": "src/modules/antraege/repository.js:659"
+    "beleg": "src/modules/antraege/repository.js:661"
    },
    "schritte": [
     {

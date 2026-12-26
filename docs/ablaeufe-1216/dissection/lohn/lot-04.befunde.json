@@ -669,7 +669,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Lohnmanager setzt oder trägt eine Abrechnung (Decompte) unter 8 h für einen Baustellentag nach.",
-    "beleg": "src/modules/zeitbefund/repository.js:840"
+    "beleg": "src/modules/zeitbefund/repository.js:842"
    },
    "erkennung": {
     "heute": "src/modules/lohn/mindestGrund.js:37 mindestGrundPflicht",
@@ -689,7 +689,7 @@
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1137",
-     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1668",
+     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1667",
      "stufen": {
       "1": "Hinweistext MINDEST_GRUND_HINWEIS am Schirm.",
       "2": "Regler ohne Wirkung: kein Grundvorschlag.",

@@ -77,7 +77,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.istSetzen",
-  "text": "typ=glocke | wo=src/modules/zeitbefund/repository.js:549 | was=ist_nach_abrechnung → dispo:lohn (schon abgerechnet)"
+  "text": "typ=glocke | wo=src/modules/zeitbefund/repository.js:551 | was=ist_nach_abrechnung → dispo:lohn (schon abgerechnet)"
  },
  {
   "quelle": "D4",
@@ -92,7 +92,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.ruecknahmeNachPlan",
-  "text": "id=zeitbefund.ruecknahmeNachPlan | titre_de=Planzeiten-Übernahme zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067) | bouton=Letzten Schritt zurücknehmen | decl"
+  "text": "id=zeitbefund.ruecknahmeNachPlan | titre_de=Planzeiten-Übernahme zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066) | bouton=Letzten Schritt zurücknehmen | decl"
  },
  {
   "quelle": "D4",
@@ -102,7 +102,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.kastenDurchgefuehrt",
-  "text": "id=zeitbefund.kastenDurchgefuehrt | titre_de=Kasten durchgeführt | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:999) | bouton=Kasten durchgeführt | declencheur=clic |"
+  "text": "id=zeitbefund.kastenDurchgefuehrt | titre_de=Kasten durchgeführt | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:998) | bouton=Kasten durchgeführt | declencheur=clic |"
  },
  {
   "quelle": "D4",
@@ -112,12 +112,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.ruecknahmeAbwesenheit",
-  "text": "id=zeitbefund.ruecknahmeAbwesenheit | titre_de=Abwesenheit zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067) | bouton=Letzten Schritt zurücknehmen | declencheu"
+  "text": "id=zeitbefund.ruecknahmeAbwesenheit | titre_de=Abwesenheit zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066) | bouton=Letzten Schritt zurücknehmen | declencheu"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.korrigieren",
-  "text": "id=zeitbefund.korrigieren | titre_de=Korrektur eintragen (Kategorie + Text) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302) | bouton=Korrektur | declencheur=clic | profil"
+  "text": "id=zeitbefund.korrigieren | titre_de=Korrektur eintragen (Kategorie + Text) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:770) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301) | bouton=Korrektur | declencheur=clic | profil"
  },
  {
   "quelle": "D4",
@@ -137,22 +137,22 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungSetzen",
-  "text": "doutes=Paie : mindestGrundPruefen (lohn/mindestGrund.js) non lu. | id=zeitbefund.abrechnungSetzen | titre_de=Stunden abrechnen (Lohn-Manager) | ecran=Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1668) | bouton=Stunden abrechnen / Neu abrechnen → Abrechnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit"
+  "text": "doutes=Paie : mindestGrundPruefen (lohn/mindestGrund.js) non lu. | id=zeitbefund.abrechnungSetzen | titre_de=Stunden abrechnen (Lohn-Manager) | ecran=Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1667) | bouton=Stunden abrechnen / Neu abrechnen → Abrechnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungZuruecknehmen",
-  "text": "id=zeitbefund.abrechnungZuruecknehmen | titre_de=Abrechnung zurücknehmen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1681) | bouton=Zurücknehmen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen) | lot=zeitbefund"
+  "text": "id=zeitbefund.abrechnungZuruecknehmen | titre_de=Abrechnung zurücknehmen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1680) | bouton=Zurücknehmen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen) | lot=zeitbefund"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungNachtragen",
-  "text": "id=zeitbefund.abrechnungNachtragen | titre_de=Nachtrag nach Monatsabschluss eintragen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1672) | bouton=Nachtrag → Nachtrag eintragen | declencheur=clic | profil=chefin | droit=src/modules/zeitbefund/abrechnung.js:146 (nachtragRolleFehler, sonder.zeit_nachtrag, NACHTRAG_ROLLEN chefin abrechnung.js:136) | lot=zeitb"
+  "text": "id=zeitbefund.abrechnungNachtragen | titre_de=Nachtrag nach Monatsabschluss eintragen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1671) | bouton=Nachtrag → Nachtrag eintragen | declencheur=clic | profil=chefin | droit=src/modules/zeitbefund/abrechnung.js:146 (nachtragRolleFehler, sonder.zeit_nachtrag, NACHTRAG_ROLLEN chefin abrechnung.js:136) | lot=zeitb"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.stundenZuordnen",
-  "text": "doutes=Clé zeit:ist_person_zuordnen (AN dans la carte de prod 05.12). Journal côté serveur seulement. | id=zeitbefund.stundenZuordnen | titre_de=Stunden ohne Person zuordnen | ecran=Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:834) | bouton=Zuordnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/istOhnePerson.js:42 (sonder.ist_person"
+  "text": "doutes=Clé zeit:ist_person_zuordnen (AN dans la carte de prod 05.12). Journal côté serveur seulement. | id=zeitbefund.stundenZuordnen | titre_de=Stunden ohne Person zuordnen | ecran=Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:833) | bouton=Zuordnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/istOhnePerson.js:42 (sonder.ist_person"
  },
  {
   "quelle": "D4",
@@ -232,32 +232,32 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.antragStellen",
-  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:468) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1845 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
+  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:468) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1847 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.vorschussEntscheiden",
-  "text": "type=glocke | ou=src/modules/antraege/repository.js:659 | quoi=vorschuss_genehmigt « vom Lohn abziehen » aux profils lohn_abzuege"
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:661 | quoi=vorschuss_genehmigt « vom Lohn abziehen » aux profils lohn_abzuege"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.vorschussAbziehen",
-  "text": "id=antraege.vorschussAbziehen | titre_de=Vorschuss vom Lohn abziehen | ecran=Lohn › Abzüge (LohnabzuegeTab — paie, non lu) | declencheur=geste:antraege.vorschussEntscheiden | profil=lohn | droit=src/modules/antraege/repository.js:840 (darfLohn('lohn_abzuege', rolle, schreibRechte) quand l'écran nomme le rôle) | doutes=Paie — appelant non lu ; garde de rôle facultative à la porte (rolle absent = pa"
+  "text": "id=antraege.vorschussAbziehen | titre_de=Vorschuss vom Lohn abziehen | ecran=Lohn › Abzüge (LohnabzuegeTab — paie, non lu) | declencheur=geste:antraege.vorschussEntscheiden | profil=lohn | droit=src/modules/antraege/repository.js:842 (darfLohn('lohn_abzuege', rolle, schreibRechte) quand l'écran nomme le rôle) | doutes=Paie — appelant non lu ; garde de rôle facultative à la porte (rolle absent = pa"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.abzugStornieren",
-  "text": "type=glocke | ou=src/modules/antraege/repository.js:1216 | quoi=vorschuss_abgezogen « Lohnabzug zurückgenommen » au MA"
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:1218 | quoi=vorschuss_abgezogen « Lohnabzug zurückgenommen » au MA"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.abzugStornieren",
-  "text": "type=glocke | ou=src/modules/antraege/repository.js:1223 | quoi=vorschuss_genehmigt réarmée au Lohn"
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:1225 | quoi=vorschuss_genehmigt réarmée au Lohn"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.genehmigungZuruecknehmen",
-  "text": "type=glocke | ou=src/modules/antraege/repository.js:1000 | quoi=cloches Lohn et « im Plan eintragen » retirées"
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:1002 | quoi=cloches Lohn et « im Plan eintragen » retirées"
  },
  {
   "quelle": "D4",
@@ -427,7 +427,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.istFreigabe",
-  "text": "geste=zeitbefund.istFreigeben | profil=lohn | ecran=Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208) | auto=automatisierbar"
+  "text": "geste=zeitbefund.istFreigeben | profil=lohn | ecran=Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207) | auto=automatisierbar"
  },
  {
   "quelle": "D4",
@@ -437,17 +437,17 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.istFreigabe",
-  "text": "art=glocke | typ=aux libérateurs (dispo:lohn/lnb) quand une Ist reste offen | ou=src/modules/zeitbefund/repository.js:536"
+  "text": "art=glocke | typ=aux libérateurs (dispo:lohn/lnb) quand une Ist reste offen | ou=src/modules/zeitbefund/repository.js:538"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungSetzen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1659)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungSetzen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1658)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungZuruecknehmen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1681)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungZuruecknehmen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1680)"
  },
  {
   "quelle": "D4",
@@ -467,7 +467,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.blick",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.korrekturGesehen | profil=teamleiter | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1589)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.korrekturGesehen | profil=teamleiter | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1588)"
  },
  {
   "quelle": "D4",
@@ -477,12 +477,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.nachtrag",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungNachtragen | profil=chefin | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1672)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungNachtragen | profil=chefin | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1671)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.stundenOhnePerson",
-  "text": "geste=zeitbefund.stundenZuordnen | profil=lohn | ecran=Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:834) | auto=automatisierbar"
+  "text": "geste=zeitbefund.stundenZuordnen | profil=lohn | ecran=Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:833) | auto=automatisierbar"
  },
  {
   "quelle": "D4",
@@ -502,7 +502,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.antraege.entfallenKaskade",
-  "text": "ou=src/modules/antraege/repository.js:1556 | plafond=Vorschuss genehmigt exclu | quoi=une dette accordée reste ouverte pour la dernière paie"
+  "text": "ou=src/modules/antraege/repository.js:1558 | plafond=Vorschuss genehmigt exclu | quoi=une dette accordée reste ouverte pour la dernière paie"
  },
  {
   "quelle": "D4",

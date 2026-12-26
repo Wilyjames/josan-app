@@ -8864,7 +8864,7 @@
    },
    "ecrans_weitere": [
     {
-     "datei": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:179",
+     "datei": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:180",
      "komponente": "UnterkunftWaechter (pruefungAbgleichen)",
      "knopf_de": null
     },
@@ -8920,7 +8920,7 @@
    },
    "ecrans_weitere": [
     {
-     "datei": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:188",
+     "datei": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:189",
      "komponente": "UnterkunftWaechter (pruefungAbgleichen)",
      "knopf_de": null
     }
@@ -9589,12 +9589,12 @@
     {
      "art": "geste",
      "ziel": "unterkunft.kandidatHinzufuegen",
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:179"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:180"
     },
     {
      "art": "geste",
      "ziel": "unterkunft.kandidatEntfernen",
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:188"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:189"
     }
    ],
    "ecran": {
@@ -9616,7 +9616,7 @@
      "an": [
       "unterkunft"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:209"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:210"
     },
     {
      "art": "raeumen",
@@ -9624,12 +9624,12 @@
      "an": [
       "unterkunft"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:214"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:215"
     }
    ],
    "fundstellen": [
-    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:209",
-    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:214",
+    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:210",
+    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:215",
     "src/modules/unterkunft/repository.js:2074",
     "src/modules/unterkunft/repository.js:2149",
     "src/modules/unterkunft/repository.js:2170"
@@ -9640,7 +9640,7 @@
   {
    "id": "unterkunft.leerstandBedarfMelden",
    "titel_de": "Leerstand / Unterkunft-Bedarf melden",
-   "definition": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:232",
+   "definition": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:234",
    "schreibt": [],
    "ecran": {
     "datei": "src/legacy/App.jsx:5571",
@@ -9662,7 +9662,7 @@
       "unterkunft",
       "verwaltung"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:246"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:248"
     },
     {
      "art": "raeumen",
@@ -9671,7 +9671,7 @@
       "unterkunft",
       "verwaltung"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:247"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:249"
     },
     {
      "art": "glocke",
@@ -9680,7 +9680,7 @@
       "unterkunft",
       "einsatzleiter"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:261"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:263"
     },
     {
      "art": "raeumen",
@@ -9689,14 +9689,14 @@
       "unterkunft",
       "einsatzleiter"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:262"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:264"
     }
    ],
    "fundstellen": [
-    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:246",
-    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:247",
-    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:261",
-    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:262"
+    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:248",
+    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:249",
+    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:263",
+    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:264"
    ],
    "modul": "unterkunft",
    "quelle": null
@@ -9704,7 +9704,7 @@
   {
    "id": "unterkunft.freigabeMelden",
    "titel_de": "Unterkunft freigegeben (Hinweis an den Mitarbeiter)",
-   "definition": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:286",
+   "definition": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:288",
    "schreibt": [],
    "ecran": {
     "datei": "src/legacy/App.jsx:5571",
@@ -9723,7 +9723,7 @@
      "an": [
       "ma"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:296"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:298"
     },
     {
      "art": "raeumen",
@@ -9731,12 +9731,12 @@
      "an": [
       "ma"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:297"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:299"
     }
    ],
    "fundstellen": [
-    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:296",
-    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:297"
+    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:298",
+    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:299"
    ],
    "modul": "unterkunft",
    "quelle": null

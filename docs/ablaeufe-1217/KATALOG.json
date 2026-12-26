@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:121",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:123",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -8774,7 +8774,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "state:sonstige_antraege.checkins insert",
-    "beleg": "src/modules/antraege/repository.js:1626"
+    "beleg": "src/modules/antraege/repository.js:1628"
    },
    "schritte": [
     {
@@ -11136,8 +11136,8 @@
     }
    ],
    "endSignal": {
-    "was": "statut « pruefung » / « kollege » / « entfallen » / restauré (src/modules/antraege/repository.js:993, 1415, 1083, 1348)",
-    "beleg": "src/modules/antraege/repository.js:993"
+    "was": "statut « pruefung » / « kollege » / « entfallen » / restauré (src/modules/antraege/repository.js:995, 1415, 1083, 1348)",
+    "beleg": "src/modules/antraege/repository.js:995"
    },
    "weiter": [
     "D4.antraege.tauschEntscheiden",
@@ -11178,8 +11178,8 @@
     }
    ],
    "endSignal": {
-    "was": "check-in écrit (src/modules/antraege/repository.js:1603) et ma_checkin_status.vor_ort_am (RPC ma_status_melden)",
-    "beleg": "src/modules/antraege/repository.js:1603"
+    "was": "check-in écrit (src/modules/antraege/repository.js:1605) et ma_checkin_status.vor_ort_am (RPC ma_status_melden)",
+    "beleg": "src/modules/antraege/repository.js:1605"
    },
    "weiter": [
     "D4.antraege.checkinKorrigieren"
@@ -11216,8 +11216,8 @@
     }
    ],
    "endSignal": {
-    "was": "check-in corrigé + note reposée (src/modules/antraege/repository.js:1706, 1721)",
-    "beleg": "src/modules/antraege/repository.js:1706"
+    "was": "check-in corrigé + note reposée (src/modules/antraege/repository.js:1708, 1721)",
+    "beleg": "src/modules/antraege/repository.js:1708"
    },
    "weiter": [],
    "suite_hors": [
@@ -11336,8 +11336,8 @@
     }
    ],
    "endSignal": {
-    "was": "statut « umgesetzt » (src/modules/antraege/repository.js:748) et plan écrit (src/legacy/App.jsx:5049)",
-    "beleg": "src/modules/antraege/repository.js:748"
+    "was": "statut « umgesetzt » (src/modules/antraege/repository.js:750) et plan écrit (src/legacy/App.jsx:5049)",
+    "beleg": "src/modules/antraege/repository.js:750"
    },
    "weiter": [
     "D4.antraege.antragKorrigieren",
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:571"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:572"
    },
    "schritte": [
     {
@@ -11668,7 +11668,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse de Wily portant un geste",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:348"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:349"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1033"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1034"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:786"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:787"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:807"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:808"
    },
    "schritte": [
     {
@@ -18013,25 +18013,25 @@
    "ereignis": {
     "art": "eingabe",
     "was": "appel ou Krankmeldung d'un MA reçue au bureau",
-    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:632"
+    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:631"
    },
    "schritte": [
     {
      "geste": "zeitbefund.abwesenheitEintragen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1063)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1062)",
      "beleg": null
     },
     {
      "geste": "zeitbefund.ruecknahmeAbwesenheit",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "beleg": null
     }
    ],
    "endSignal": {
-    "was": "state:antraege porte l'Antrag (src/modules/zeitbefund/repository.js:614)",
-    "beleg": "src/modules/zeitbefund/repository.js:614"
+    "was": "state:antraege porte l'Antrag (src/modules/zeitbefund/repository.js:616)",
+    "beleg": "src/modules/zeitbefund/repository.js:616"
    },
    "weiter": [
     "D4.zeitbefund.praesenzQualifizieren"
@@ -18057,13 +18057,13 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche zeitbefund_abgerechnet / zeitbefund_nachtrag",
-    "beleg": "src/modules/zeitbefund/repository.js:940"
+    "beleg": "src/modules/zeitbefund/repository.js:942"
    },
    "schritte": [
     {
      "geste": "zeitbefund.korrekturGesehen",
      "profil": "teamleiter",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1590)",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1589)",
      "beleg": null
     }
    ],
@@ -18073,7 +18073,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:781), non bloquante"
+    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:780), non bloquante"
    ],
    "trous": [
     "Les corrections ordinaires (korrigieren) n'ont pas de « gesehen » à l'écran"
@@ -18102,13 +18102,13 @@
     {
      "geste": "zeitbefund.durchfuehrungSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1283)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1282)",
      "beleg": null
     }
    ],
    "endSignal": {
-    "was": "state:durchfuehrung écrit par durchfuehrungRepository.setzen (appelé src/modules/zeitbefund/repository.js:663)",
-    "beleg": "src/modules/zeitbefund/repository.js:663"
+    "was": "state:durchfuehrung écrit par durchfuehrungRepository.setzen (appelé src/modules/zeitbefund/repository.js:665)",
+    "beleg": "src/modules/zeitbefund/repository.js:665"
    },
    "weiter": [
     "D4.zeitbefund.istFreigabe"
@@ -18142,26 +18142,26 @@
     {
      "geste": "zeitbefund.istSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1186)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1185)",
      "beleg": null
     },
     {
      "geste": "zeitbefund.ruecknahmeNachPlan",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "beleg": null
     }
    ],
    "endSignal": {
-    "was": "state:ist écrit (src/modules/zeitbefund/repository.js:515), st offen si écart",
-    "beleg": "src/modules/zeitbefund/repository.js:515"
+    "was": "state:ist écrit (src/modules/zeitbefund/repository.js:517), st offen si écart",
+    "beleg": "src/modules/zeitbefund/repository.js:517"
    },
    "weiter": [
     "D4.zeitbefund.istFreigabe",
     "DL.zeitbefund.sakraMeldungFremd"
    ],
    "suite_hors": [
-    "Lohn: Glocke ist_nach_abrechnung an dispo:lohn, wenn das Feld schon abgerechnet ist (src/modules/zeitbefund/repository.js:549)"
+    "Lohn: Glocke ist_nach_abrechnung an dispo:lohn, wenn das Feld schon abgerechnet ist (src/modules/zeitbefund/repository.js:551)"
    ],
    "trous": [
     "La cloche ist_abweichung va à dispo:einsatzleiter (repository.js:536) qui n'a pas sonder.ist_freigabe (abrechnung.js:255) : la suite (Freigeben, lohn/lnb) n'est prévenue par rien ; brancher une cloche dispo:lohn ou donner la décision à l'Einsatzleitung",
@@ -18195,7 +18195,7 @@
     {
      "geste": "zeitbefund.istFreigeben",
      "profil": "lohn",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1209)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208)",
      "beleg": null
     },
     {
@@ -18206,8 +18206,8 @@
     }
    ],
    "endSignal": {
-    "was": "state:ist st ok (src/modules/zeitbefund/repository.js:515) — fait tomber « geplant » au LNW",
-    "beleg": "src/modules/zeitbefund/repository.js:515"
+    "was": "state:ist st ok (src/modules/zeitbefund/repository.js:517) — fait tomber « geplant » au LNW",
+    "beleg": "src/modules/zeitbefund/repository.js:517"
    },
    "weiter": [
     "D4.zeitbefund.lohnAbrechnung"
@@ -18253,19 +18253,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "écart à expliquer sur une case",
-    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:424"
+    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:425"
    },
    "schritte": [
     {
      "geste": "zeitbefund.korrigieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1303)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302)",
      "beleg": null
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : zeitbefund.korrigieren (aucun signal de fin relevé par D4)",
-    "beleg": "src/modules/zeitbefund/repository.js:737",
+    "beleg": "src/modules/zeitbefund/repository.js:739",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -18295,19 +18295,19 @@
     {
      "geste": "zeitbefund.abrechnungSetzen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1660)",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1659)",
      "beleg": null
     },
     {
      "geste": "zeitbefund.abrechnungZuruecknehmen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1682)",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1681)",
      "beleg": null
     }
    ],
    "endSignal": {
-    "was": "entrée art abrechnung dans state:zeitbefunde (src/modules/zeitbefund/repository.js:918)",
-    "beleg": "src/modules/zeitbefund/repository.js:918"
+    "was": "entrée art abrechnung dans state:zeitbefunde (src/modules/zeitbefund/repository.js:920)",
+    "beleg": "src/modules/zeitbefund/repository.js:920"
    },
    "weiter": [
     "D4.zeitbefund.blick",
@@ -18336,19 +18336,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "erreur découverte après la clôture du mois",
-    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:454"
+    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:455"
    },
    "schritte": [
     {
      "geste": "zeitbefund.abrechnungNachtragen",
      "profil": "chefin",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1673)",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1672)",
      "beleg": null
     }
    ],
    "endSignal": {
-    "was": "entrée nachtrag dans state:zeitbefunde (src/modules/zeitbefund/repository.js:1125)",
-    "beleg": "src/modules/zeitbefund/repository.js:1125"
+    "was": "entrée nachtrag dans state:zeitbefunde (src/modules/zeitbefund/repository.js:1127)",
+    "beleg": "src/modules/zeitbefund/repository.js:1127"
    },
    "weiter": [
     "D4.zeitbefund.blick"
@@ -18408,25 +18408,25 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche zeitbefund_gemeldet (Meldung abwesend du Sakra)",
-    "beleg": "src/modules/zeitbefund/repository.js:405"
+    "beleg": "src/modules/zeitbefund/repository.js:406"
    },
    "schritte": [
     {
      "geste": "zeitbefund.praesenzQualifizieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1236)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1235)",
      "beleg": null
     },
     {
      "geste": "zeitbefund.ruecknahmeQualifizierung",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "beleg": null
     }
    ],
    "endSignal": {
-    "was": "state:anwesen qualifié (src/modules/zeitbefund/repository.js:453), lu par la clôture et la paie via leser.js:164",
-    "beleg": "src/modules/zeitbefund/repository.js:453"
+    "was": "state:anwesen qualifié (src/modules/zeitbefund/repository.js:455), lu par la clôture et la paie via leser.js:164",
+    "beleg": "src/modules/zeitbefund/repository.js:455"
    },
    "weiter": [
     "D4.zeitbefund.durchfuehrungBefund"
@@ -18472,8 +18472,8 @@
     }
    ],
    "endSignal": {
-    "was": "state:anwesen écrit (src/modules/zeitbefund/repository.js:384) ; Ist du Sakra rangé sous meldung (repository.js:503)",
-    "beleg": "src/modules/zeitbefund/repository.js:384"
+    "was": "state:anwesen écrit (src/modules/zeitbefund/repository.js:385) ; Ist du Sakra rangé sous meldung (repository.js:503)",
+    "beleg": "src/modules/zeitbefund/repository.js:385"
    },
    "weiter": [
     "D4.zeitbefund.praesenzQualifizieren",
@@ -18512,7 +18512,7 @@
     {
      "geste": "zeitbefund.stundenZuordnen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:835)",
+     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:834)",
      "beleg": null
     }
    ],
@@ -25354,13 +25354,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Lohnmanager setzt oder trägt eine Abrechnung (Decompte) unter 8 h für einen Baustellentag nach.",
-    "beleg": "src/modules/zeitbefund/repository.js:840"
+    "beleg": "src/modules/zeitbefund/repository.js:842"
    },
    "schritte": [
     {
      "geste": "lohn.mindestGrundPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1668",
+     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1667",
      "beleg": "src/modules/lohn/mindestGrund.js:55"
     }
    ],
@@ -26000,7 +26000,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Vorschuss wurde genehmigt (Glocke vorschuss_genehmigt an Lohn); Fälligkeit am 15. (abzugStand: offen/überfällig).",
-    "beleg": "src/modules/antraege/repository.js:659"
+    "beleg": "src/modules/antraege/repository.js:661"
    },
    "schritte": [
     {
@@ -26649,12 +26649,12 @@
      "geste": "zeitbefund.istSetzen",
      "profil": "mitarbeiter",
      "ecran": null,
-     "beleg": "src/modules/zeitbefund/repository.js:484"
+     "beleg": "src/modules/zeitbefund/repository.js:486"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : app_state state:zeitbefunde (quellen.ist) (aucun signal de fin)",
-    "beleg": "src/modules/zeitbefund/repository.js:484",
+    "beleg": "src/modules/zeitbefund/repository.js:486",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -30848,13 +30848,13 @@
      "geste": "unterkunft.leerstandBedarfMelden",
      "profil": "system",
      "ecran": "UnterkunftWaechter",
-     "beleg": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:232"
+     "beleg": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:234"
     },
     {
      "geste": "unterkunft.freigabeMelden",
      "profil": "system",
      "ecran": "UnterkunftWaechter",
-     "beleg": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:286"
+     "beleg": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:288"
     },
     {
      "geste": "unterkunft.uebersichtMelden",
@@ -31778,6 +31778,7 @@
     "src/modules/assistent/ausNebensatz1225.js",
     "src/modules/assistent/kurzBuero1225.js",
     "src/modules/assistent/voll1224/amtZu1225.js",
+    "src/modules/assistent/voll1224/fehltRest1226.js",
     "src/modules/assistent/voll1224/freiMaterial1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/materialWort1225.js",
@@ -33399,6 +33400,7 @@
     "src/modules/assistent/ausNebensatz1225.js",
     "src/modules/assistent/kurzBuero1225.js",
     "src/modules/assistent/voll1224/amtZu1225.js",
+    "src/modules/assistent/voll1224/fehltRest1226.js",
     "src/modules/assistent/voll1224/freiMaterial1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/materialWort1225.js",

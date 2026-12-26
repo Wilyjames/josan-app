@@ -356,7 +356,7 @@
       "von": "D5.autopilotPlanung.tauschImPlanEintragen",
       "nach": "D5.zwilling.netzVorschlagRechnen",
       "art": "code",
-      "schreibt": "src/modules/antraege/repository.js:754",
+      "schreibt": "src/modules/antraege/repository.js:756",
       "liest": "supabase/migrations/20261204200400_netz_schritt_ende.sql:234",
       "signal": "tauschUmsetzen (src/modules/autopilotPlanung/tauschAuto.js:54) → glocke:tausch_umgesetzt → B02 beendet schicht_tausch → F16 startet wochenplan_bestaetigung (src/lib/zwilling/drahtVorschlaege.js:208, :155)"
     },

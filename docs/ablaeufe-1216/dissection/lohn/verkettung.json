@@ -125,7 +125,7 @@
    "von": "DL.lohn.vorschussEntscheiden",
    "nach": "DL.lohn.vorschussAbziehen",
    "art": "code",
-   "schreibt": "src/modules/antraege/repository.js:657",
+   "schreibt": "src/modules/antraege/repository.js:659",
    "liest": "src/modules/lohn/components/LohnabzuegeTab.jsx:252",
    "signal": "glocke vorschuss_genehmigt an dispo:lohn (antraege/repository.js:657)"
   },
