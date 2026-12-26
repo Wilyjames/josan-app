@@ -7,7 +7,7 @@
 //  AN : ce qui est SOUS les chiffres se monte dès qu'ils sont là, une pièce par tâche (jamais tout d'un bloc) ; un premier
 //  geste de la personne (défiler, toucher, clavier) ou HOECHSTENS_MS les fait monter sans attendre. Rien n'est retiré.
 // ============================================================
-import { perfSchalterAn } from "./imLeerlauf.js";
+import { perfSchalterAn } from "./imLeerlauf.js"; import { lageZeigt } from "./nachDerLage.js";
 
 export const APP_TEMPO_SCHALTER = "perf:app_tempo_1223";
 export const HOECHSTENS_MS = 9000;
@@ -25,7 +25,7 @@ function weiter() {
 function los() { offen = true; if (uhr) { clearTimeout(uhr); uhr = 0; } const w = fenster(); if (lauscht && w) for (const e of EREIGNISSE) w.removeEventListener(e, los, true); lauscht = false; if (!laeuft) { laeuft = true; setTimeout(weiter, 0); } }
 
 /** Les chiffres sont là (Leitstand, à sa première lecture) : l'image d'abord, la suite après. */
-export function zahlenDa() { if (offen) return; const w = fenster(); if (w && typeof w.requestAnimationFrame === "function") w.requestAnimationFrame(() => setTimeout(los, 0)); else los(); }
+export function zahlenDa() { lageZeigt(); if (offen) return; const w = fenster(); if (w && typeof w.requestAnimationFrame === "function") w.requestAnimationFrame(() => setTimeout(los, 0)); else los(); }
 /** Déjà ouvert (chiffres montrés une fois dans cette session) ? */
 export const istOffen = () => offen;
 /** `f` après les chiffres, à son tour ; rend l'arrêt. */

@@ -17,6 +17,7 @@ import { zwillingBuero } from "../zwillingRegler/freigabe1216.js";
 import { BUERO_PROFILE } from "../zwillingRegler/stand.js";
 import { gemerktesProfil } from "../../lib/profil-laden.js";
 import { PROFIL_OFFLINE_KEY } from "../../lib/geraete-schluessel.js";
+import { letzteRolleLesen } from "../../lib/letzteRolle.js";
 import { aufAkteur } from "../../lib/verlauf.js";
 import { zustandAn, zustandSetzen, zustandStand } from "../zwillingZustand/zustand.js";
 
@@ -73,4 +74,5 @@ const los = () => { if (!keys()) return; if (vorabUnterwegs()) buendel(); else f
 aufAkteur(los);
 if (typeof window !== "undefined") los();
 // 25.12 (FONCTIONS-1) : das Vorab-Lesen der Kette hing an der Startliste, die der Chef im Zug 45 weggenommen hat ; seitdem rief es niemand mehr. Es prüft selbst, ob diese Öffnung auf die Lage führt.
-if (typeof window !== "undefined" && keys()) import("../zwillingRegler/leitstand/vorab1224.js").catch(() => null);
+// 25.12 (K7) : nicht auf dem Telefon eines Mitarbeiters ; dieses Lesen lebt im Paket des Büros und holte dort 0,4 Mo, bevor « Heute » stand.
+if (typeof window !== "undefined" && keys() && letzteRolleLesen() !== "mitarbeiter") import("../zwillingRegler/leitstand/vorab1224.js").catch(() => null);

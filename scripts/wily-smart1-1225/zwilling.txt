@@ -1,0 +1,513 @@
+# ZWILLING-SMART-1, 25.12.2026 : zwanzig Arten je Auftrag, Bereich Zwilling. Alle Namen erfunden.
+## zwilling-nacht-stoppen chefin
+Stopp den Zwilling heute Nacht
+Stoppe den Zwilling heute Nacht
+Halt den Zwilling heute Nacht an
+Der Zwilling soll heute Nacht nichts machen
+Der Zwilling soll heute Nacht nicht arbeiten
+Lass den Zwilling heute Nacht aus
+Zwilling heute Nacht aus
+Zwilling heute Nacht stoppen
+Heute Nacht bitte keinen Zwilling
+Heute Nacht soll der Zwilling Pause machen
+Schalt den Zwilling für heute Nacht ab
+Schalte den Zwilling heute Nacht aus
+Mach den Zwilling heute Nacht aus
+Keine Nachtarbeit für den Zwilling heute
+Der Nachtlauf soll heute ausfallen
+Stopp den Nachtlauf
+Kannst du den Zwilling heute Nacht stoppen?
+zwilling heut nacht stoppa
+stopp de zwilling heit nacht
+stop den zwiling heute nacht
+Halte den Nachtlauf vom Zwilling heute an
+## lage-spaeter einsatzleiter
+Leg die Sache Nummer 1 auf morgen
+Leg die erste Sache auf morgen
+Verschieb die Sache Nummer 1 auf morgen
+Verschieb die erste Sache auf morgen
+Schieb Nummer 1 auf morgen
+Zeig mir die Sache Nummer 1 morgen wieder
+Erinner mich morgen wieder an die Sache Nummer 1
+Die Sache Nummer 1 mach ich morgen
+Die erste Sache später
+Nummer 1 später
+Sache 1 auf morgen
+Sache Nummer 1 später zeigen
+Stell die Sache Nummer 1 zurück bis morgen
+Vertag die Sache Nummer 1 auf morgen
+Kannst du die Sache Nummer 1 auf morgen legen?
+leg die sach nummer 1 auf morga
+schieb die sach nummer eins uff morje
+leg sache 1 auf morgn
+? Die zweite Sache auf Montag
+Heute nicht mehr, die Sache Nummer 1 bitte morgen
+? Leg die Sache auf morgen
+## zp_ziel einsatzleiter
+Mach mir einen Plan für 3 Leute in Musterstadt Gbf, KW 53, von 8 bis 16 Uhr
+Ich brauche drei Leute in Musterstadt in KW 53 von 8 bis 16 Uhr, mach mir Vorschläge
+Mach mir drei Pläne für Musterstadt, KW 53, 3 Leute, 8 bis 16 Uhr
+Schlag mir drei Pläne für Musterstadt in KW 53 vor, 3 Leute, 8 bis 16 Uhr
+Zeig mir drei Wege, Musterstadt in KW 53 mit 3 Leuten zu besetzen, 8 bis 16 Uhr
+Rechne mir Pläne für Testdorf, KW 53, 2 Leute, 7 bis 15 Uhr
+Stell mir einen Plan für 2 Leute in Testdorf zusammen, KW 53, 7 bis 15 Uhr
+Entwirf einen Plan für Testdorf in KW 53 mit 2 Leuten von 7 bis 15 Uhr
+Erstell mir Planvorschläge für Testdorf, KW 53, 2 Leute, 7 bis 15 Uhr
+Wie besetze ich Testdorf in KW 53 mit 2 Leuten am besten, 7 bis 15 Uhr?
+plan für testdorf kw 53 2 leute 7 bis 15 uhr
+mach plan testdorf kw 53 zwei leute 7-15 uhr
+Mach mr en Plan für drei Leit in Musterstadt, KW 53, von 8 bis 16 Uhr
+mach mir en plan für 3 leut in musterstadt kw 53 8 bis 16
+Ich will Vorschläge für 3 Leute in Musterstadt, KW 53, von 8 bis 16 Uhr
+Kannst du mir einen Plan für 3 Leute in Musterstadt machen, KW 53, 8 bis 16 Uhr?
+Gib mir drei Pläne für 3 Leute in Musterstadt, KW 53, 8 bis 16 Uhr
+Mach mir einen Vorschlag für die Besetzung von Musterstadt in KW 53: 3 Leute, 8 bis 16 Uhr
+Berechne drei Varianten für Musterstadt, KW 53, 3 Leute, 8 bis 16 Uhr
+Such mir die beste Besetzung für Musterstadt in KW 53, 3 Leute von 8 bis 16 Uhr
+? Mach mir einen Plan für Musterstadt
+? Mach mir einen Plan
+## zp_nimm einsatzleiter
+Nimm Plan A
+Nimm den Plan A
+Ich nehme Plan A
+Plan A nehmen
+Plan A bitte
+Plan A
+Wir nehmen Plan B
+Übernimm Plan A
+Übernimm den Plan B
+Setz Plan A um
+Den ersten Plan nehmen
+Nimm den ersten Plan
+Nimm den zweiten Plan
+Der erste Plan passt, nimm den
+Mach Plan A
+Trag Plan A ein
+Kannst du Plan A übernehmen?
+i nimm da plan a
+nemm Plan A
+nim plan a
+Entscheide dich für Plan A
+? Nimm den Plan
+## kt-start|aufnahme einsatzleiter
+fang mal mit dem abschluss von testdorf an
+Bereite den Abschluss der Baustelle Musterstadt Gbf vor
+Bereite den Abschluss von Musterstadt vor
+Bereite den Abschluss in Musterstadt vor
+Starte den Abschluss der Baustelle Musterstadt Gbf
+Starte die Kette Abschluss für Musterstadt
+Leg eine Kette für den Abschluss von Musterstadt an
+Wir schließen die Baustelle Musterstadt ab, bereite alles vor
+Mach die Baustelle Musterstadt fertig zum Abschließen
+Bereite alles für den Abschluss von Musterstadt vor
+Ich will Musterstadt abschließen, bereite das vor
+Abschluss Musterstadt vorbereiten
+abschluss baustelle musterstadt vorbereiten
+Fang mit dem Abschluss der Baustelle Musterstadt an
+Kannst du den Abschluss von Musterstadt vorbereiten?
+Bereite die Aufnahme von Dario Beispiel vor
+Starte die Aufnahme von Dario Beispiel
+Aufnahme von Dario Beispiel vorbereiten
+bereit de abschluss von musterstadt vor
+bereite den apschluss der baustelle Musterstadt vor
+richt den Abschluss von Musterstadt her
+? Bereite den Abschluss vor
+? Starte eine Kette
+## kt-schritt einsatzleiter
+Mach den nächsten Schritt der Kette Probeheim
+Mach den nächsten Schritt in der Kette Probeheim
+Nächster Schritt der Kette Probeheim
+nächster schritt kette probeheim
+Weiter mit der Kette Probeheim
+Mach mit der Kette Probeheim weiter
+Geh in der Kette Probeheim einen Schritt weiter
+Führ den nächsten Schritt der Kette Probeheim aus
+Gib den nächsten Schritt der Kette Probeheim frei
+Starte den nächsten Schritt der Kette Probeheim
+Setz die Kette Probeheim fort
+Die Kette Probeheim soll weitergehen
+Der Schritt in der Kette Probeheim ist erledigt, weiter
+Kette Probeheim weiter
+Kannst du den nächsten Schritt der Kette Probeheim machen?
+Bring die Kette Probeheim einen Schritt voran
+mach de nächschte Schritt vo dr Kette Probeheim
+mach den nägsten Schritt der Kette Probeheim
+Und jetzt der nächste Schritt beim Abschluss Probeheim
+Mach beim Abschluss von Probeheim den nächsten Schritt
+? Mach den nächsten Schritt
+## kt-zurueck einsatzleiter
+Zieh den letzten Schritt der Kette Probeheim zurück: war zu früh
+Nimm den letzten Schritt der Kette Probeheim zurück: war zu früh
+Mach den letzten Schritt der Kette Probeheim rückgängig: war zu früh
+Letzten Schritt der Kette Probeheim zurückziehen: war zu früh
+Letzter Schritt der Kette Probeheim zurück, war zu früh
+Geh in der Kette Probeheim einen Schritt zurück: war zu früh
+Setz die Kette Probeheim einen Schritt zurück: war zu früh
+Kette Probeheim einen Schritt zurück: war zu früh
+Der letzte Schritt der Kette Probeheim war falsch, nimm ihn zurück
+Der letzte Schritt der Kette Probeheim war zu früh, zurück damit
+Hol den letzten Schritt der Kette Probeheim zurück: war zu früh
+Zieh in der Kette Probeheim den letzten Schritt zurück: war zu früh
+Widerruf den letzten Schritt der Kette Probeheim: war zu früh
+Storniere den letzten Schritt der Kette Probeheim: war zu früh
+Kannst du den letzten Schritt der Kette Probeheim zurückziehen? War zu früh
+zieh de letschte Schritt vo dr Kette Probeheim zurück: war z früh
+nemm de letzte Schritt vun de Kette Probeheim zurick: war zu frieh
+zieh den lezten Schritt der Kette Probeheim zurück: war zu früh
+Zieh den Schritt der Kette Probeheim zurück, weil er zu früh war
+Nimm beim Abschluss Probeheim den letzten Schritt zurück: war zu früh
+? Zieh den letzten Schritt der Kette Probeheim zurück
+? Zieh den letzten Schritt zurück
+## kt-abbrechen einsatzleiter
+Brich die Kette Probeheim ab: Auftrag läuft weiter
+Beende die Kette Probeheim: Auftrag läuft weiter
+Stopp die Kette Probeheim: Auftrag läuft weiter
+Stoppe die Kette Probeheim, weil der Auftrag weiterläuft
+Kette Probeheim abbrechen: Auftrag läuft weiter
+kette probeheim abbrechen, auftrag läuft weiter
+Die Kette Probeheim abbrechen, der Auftrag läuft weiter
+Die Kette Probeheim brauchen wir nicht mehr: Auftrag läuft weiter
+Lösch die Kette Probeheim: Auftrag läuft weiter
+Storniere die Kette Probeheim: Auftrag läuft weiter
+Mach die Kette Probeheim zu: Auftrag läuft weiter
+Schluss mit der Kette Probeheim: Auftrag läuft weiter
+Hör mit der Kette Probeheim auf: Auftrag läuft weiter
+Wir brechen die Kette Probeheim ab: Auftrag läuft weiter
+Ich will die Kette Probeheim abbrechen: Auftrag läuft weiter
+Kannst du die Kette Probeheim abbrechen? Der Auftrag läuft weiter
+brech die Kett Probeheim ab: Uftrag laaft weiter
+brich d Kette Probeheim ab: Auftrag lauft weiter
+brich die Kete Probeheim ab: Auftrag läuft weiter
+Brich den Abschluss von Probeheim ab: Auftrag läuft weiter
+? Brich die Kette Probeheim ab
+? Brich die Kette ab
+## vorschlag_neu chefin
+Berichtige den Vorschlag: zwei Personen statt drei
+Korrigier den Vorschlag: zwei Personen statt drei
+Ändere den Vorschlag: zwei Personen statt drei
+Änder den Vorschlag, zwei Personen statt drei
+Der Vorschlag ist falsch: zwei Personen statt drei
+Der Vorschlag stimmt nicht: zwei Personen statt drei
+Beim Vorschlag müssen es zwei Personen statt drei sein
+Schreib den Vorschlag um: zwei Personen statt drei
+Pass den Vorschlag an: zwei Personen statt drei
+Vorschlag ändern: zwei Personen statt drei
+Vorschlag berichtigen: zwei Personen statt drei
+vorschlag korrigieren zwei personen statt drei
+Verbesser den Vorschlag: zwei Personen statt drei
+Kannst du den Vorschlag ändern? Zwei Personen statt drei
+Der Vorschlag soll heißen: zwei Personen statt drei
+Mach den Vorschlag neu: zwei Personen statt drei
+änder de Vorschlag: zwoi Persone statt drei
+änner de Vorschlag: zwee Leit statt drei
+berichtge den Vorschlag: zwei Personen statt drei
+Im Vorschlag bitte zwei Personen statt drei
+? Berichtige den Vorschlag
+## qa-dossier-loesung chefin
+Bestätig die Lösung im Dossier
+Bestätige die Lösung im Dossier
+Bestätige das Dossier
+Die Lösung im Dossier passt
+Die Lösung im Dossier ist gut, nimm sie
+Nimm die Lösung im Dossier
+Nimm die Lösung aus dem Dossier
+Ich nehme die Lösung im Dossier
+Lösung im Dossier bestätigen
+Lösung im Dossier annehmen
+dossier lösung bestätigen
+dossier bestätigen
+Übernimm die Lösung aus dem Dossier
+Gib die Lösung im Dossier frei
+Das Dossier ist in Ordnung, bestätige es
+Kannst du die Lösung im Dossier bestätigen?
+Mach das so, wie es im Dossier steht
+bestätig d Lösung im Dossier
+bstätig die Lesung im Dossier
+bestätig die Lösung im Dosier
+Ja zur Lösung im Dossier
+## qa-dossier-weiter chefin
+Gib das Dossier an die Einsatzleitung weiter
+Schick das Dossier an die Einsatzleitung
+Leite das Dossier an die Verwaltung weiter
+Reich das Dossier an die Verwaltung weiter
+Gib das Dossier der Einsatzleitung
+Schick der Einsatzleitung das Dossier
+Das Dossier soll die Einsatzleitung machen
+Das Dossier geht an die Einsatzleitung
+Das Dossier ist für die Einsatzleitung
+Das Dossier bitte an den Fuhrpark
+Dossier an die Einsatzleitung weitergeben
+dossier an einsatzleitung
+Übergib das Dossier an die Verwaltung
+Übergib der Verwaltung das Dossier
+Kannst du das Dossier an die Einsatzleitung weitergeben?
+Um das Dossier soll sich der Fuhrpark kümmern
+gib des Dossier an d Einsatzleitung weiter
+geb des Dossier an die Verwaltung weida
+gib das Dosier an die Einsatzleitung weiter
+Das Dossier gehört zur Verwaltung, gib es weiter
+? Gib das Dossier weiter
+## qa-dossier-spaeter chefin
+Verschieb das Dossier auf morgen
+Schieb das Dossier auf morgen
+Vertag das Dossier auf Montag
+Leg das Dossier auf morgen
+Das Dossier morgen
+Das Dossier mach ich morgen
+Das Dossier später
+Zeig mir das Dossier morgen wieder
+Erinner mich morgen an das Dossier
+Dossier auf morgen verschieben
+dossier auf morgen
+dossier später
+Stell das Dossier bis Montag zurück
+Das Dossier hat Zeit bis Montag
+Kannst du das Dossier auf morgen verschieben?
+Heute nicht, das Dossier morgen
+schieb des Dossier auf morga
+verschieb des Dossier uff morje
+verschib das Dossier auf morgen
+Leg das Dossier zur Seite bis Montag
+? Verschieb das Dossier
+## lehre-auf einsatzleiter
+Öffne die Lektion Funkgeräte laden wieder: noch nicht gelernt
+Mach die Lektion Funkgeräte laden wieder auf: noch nicht gelernt
+Die Lektion Funkgeräte laden wieder öffnen: noch nicht gelernt
+Lektion Funkgeräte laden wieder öffnen: noch nicht gelernt
+lektion funkgeräte laden wieder auf, noch nicht gelernt
+Hol die Lektion Funkgeräte laden zurück: noch nicht gelernt
+Öffne die Lehre Funkgeräte laden wieder: noch nicht gelernt
+Mach die Lehre Funkgeräte laden wieder auf: noch nicht gelernt
+Die Lektion Funkgeräte laden ist noch nicht gelernt, mach sie wieder auf
+Die Lektion Funkgeräte laden muss wieder auf: noch nicht gelernt
+Setz die Lektion Funkgeräte laden wieder auf offen: noch nicht gelernt
+Nimm die Lektion Funkgeräte laden wieder auf: noch nicht gelernt
+Wir haben die Lektion Funkgeräte laden doch nicht gelernt, öffne sie wieder
+Kannst du die Lektion Funkgeräte laden wieder öffnen? Noch nicht gelernt
+Ich will die Lektion Funkgeräte laden wieder öffnen: noch nicht gelernt
+mach d Lektion Funkgeräte laden wieder uf: no net gelernt
+mach die Lektion Funkgeräte lade widder uff: noch net gelernt
+öfne die Lektion Funkgeräte laden wieder: noch nicht gelernt
+Oeffne die Lektion Funkgeräte laden wieder: noch nicht gelernt
+Öffne die Lektion Funkgeräte laden wieder, weil sie noch nicht gelernt ist
+? Öffne die Lektion wieder
+## lehre-zu einsatzleiter
+lektion absperrung kannst zumachen, gelernt
+Schließ die Lektion Funkgeräte laden: gelernt
+Schließe die Lektion Funkgeräte laden: gelernt
+Beende die Lektion Funkgeräte laden: gelernt
+Mach die Lektion Funkgeräte laden zu: gelernt
+Die Lektion Funkgeräte laden ist gelernt
+Die Lektion Funkgeräte laden haben wir gelernt
+Die Lektion Funkgeräte laden ist erledigt: gelernt
+Lektion Funkgeräte laden schließen: gelernt
+lektion funkgeräte laden gelernt
+lektion funkgeräte laden zu
+Hak die Lektion Funkgeräte laden ab: gelernt
+Setz die Lektion Funkgeräte laden auf gelernt
+Schließ die Lehre Funkgeräte laden: gelernt
+Die Lehre Funkgeräte laden ist gelernt, mach sie zu
+Kannst du die Lektion Funkgeräte laden schließen? Haben alle gelernt
+Die Lektion Funkgeräte laden kann zu: gelernt
+mach d Lektion Funkgeräte laden zu: isch gelernt
+mach die Lektion Funkgeräte lade zu: is gelernt
+schlies die Lektion Funkgeräte laden: gelernt
+Schliess die Lektion Funkgeräte laden ab: gelernt
+? Schließ die Lektion
+## lektion chefin
+Halte die Lektion für Modellingen Hbf fest: Funkgeräte laden, weil sie leer waren
+Schreib eine Lektion: Funkgeräte abends laden, weil sie leer waren
+Schreib eine Lektion für Musterstadt: Funkgeräte abends laden, weil sie leer waren
+Notier eine Lektion: Funkgeräte abends laden, weil sie leer waren
+Erfass eine Lektion für Musterstadt: Funkgeräte abends laden, weil sie leer waren
+Leg eine Lektion an: Funkgeräte abends laden, weil sie leer waren
+Neue Lektion: Funkgeräte abends laden, weil sie leer waren
+neue lektion für musterstadt: funkgeräte abends laden
+Lektion für Musterstadt: Funkgeräte abends laden, weil sie leer waren
+Merken wir uns als Lektion: Funkgeräte abends laden, weil sie leer waren
+Das lernen wir daraus: Funkgeräte abends laden, weil sie leer waren
+Wir haben in Musterstadt gelernt: Funkgeräte abends laden, weil sie leer waren
+Halt fest, was wir in Musterstadt gelernt haben: Funkgeräte abends laden
+Trag eine Lektion ein: Funkgeräte abends laden, weil sie leer waren
+Schreib als Lehre auf: Funkgeräte abends laden, weil sie leer waren
+Kannst du eine Lektion schreiben: Funkgeräte abends laden, weil sie leer waren?
+schreib a Lektion: Funkgeräte abends lada, weil se leer waret
+schreib e Lektion: Funkgeräte owends lade, weil se leer ware
+schreib eine Lekzion: Funkgeräte abends laden, weil sie leer waren
+Erstell eine Lehre aus Musterstadt: Funkgeräte abends laden, weil sie leer waren
+? Schreib eine Lektion
+## frage-merken chefin
+Merk dir die Frage: Wer fehlt heute?
+Merk dir diese Frage: Wer fehlt heute?
+Merke dir die Frage: Wer fehlt heute?
+Speicher die Frage: Wer fehlt heute?
+Speichere diese Frage: Wer fehlt heute?
+Behalt die Frage: Wer fehlt heute?
+Leg die Frage in meine Favoriten: Wer fehlt heute?
+Setz die Frage auf meine Favoriten: Wer fehlt heute?
+Nimm die Frage in die Favoriten: Wer fehlt heute?
+Favorit: Wer fehlt heute?
+neue favoriten frage: Wer fehlt heute?
+frage merken: wer fehlt heute
+Die Frage will ich öfter stellen: Wer fehlt heute?
+Diese Frage merken: Wer fehlt heute?
+Häng die Frage an: Wer fehlt heute?
+Kannst du dir die Frage merken: Wer fehlt heute?
+merk dr die Frag: Wer fehlt heit?
+merk der des als Frog: Wer fehlt heut?
+merk dir die frage wer fehlt heute
+mark dir die Frage: Wer fehlt heute?
+? Merk dir eine Frage
+## dauer-beenden chefin
+Beende den Dauerauftrag
+Beende den Dauerauftrag Wochenbericht
+Stopp den Dauerauftrag Wochenbericht
+Lösch den Dauerauftrag Wochenbericht
+Lösche den Dauerauftrag
+Storniere den Dauerauftrag Wochenbericht
+Dauerauftrag beenden
+Dauerauftrag Wochenbericht löschen
+dauerauftrag wochenbericht aus
+Schalt den Dauerauftrag Wochenbericht aus
+Mach den Dauerauftrag Wochenbericht weg
+Den Dauerauftrag Wochenbericht brauche ich nicht mehr
+Ich brauche den Dauerauftrag nicht mehr
+Hör mit dem Dauerauftrag Wochenbericht auf
+Schick mir den Wochenbericht nicht mehr jeden Montag
+Kannst du den Dauerauftrag Wochenbericht beenden?
+Kein Dauerauftrag mehr für den Wochenbericht
+stell den Dauerauftrag Wochenbericht ab
+beend de Dauerauftrag
+bende den Dauerauftrag Wochenbericht
+Halt den Dauerauftrag Wochenbericht an
+## ki-schalten chefin
+Schalt die KI aus
+Schalt die KI ein
+Schalte die KI aus
+Mach die KI aus
+Mach die KI an
+KI aus
+KI an
+ki ausschalten
+ki bitte abschalten
+KI einschalten
+Stell die KI ab
+Stell die KI aus
+Ich will ohne KI arbeiten
+Arbeite ohne KI
+Benutz keine KI
+Nutz die KI wieder
+Schalt die künstliche Intelligenz aus
+Kannst du die KI ausschalten?
+schalt d KI aus
+mach die KI aus bittschön
+schallt die KI aus
+## wort-merken chefin
+Merk dir das Wort: Musti heißt Musterstadt Gbf
+Merk dir: Musti heißt Musterstadt Gbf
+Musti heißt Musterstadt Gbf
+Musti bedeutet Musterstadt Gbf
+Mit Musti meine ich Musterstadt Gbf
+Wenn ich Musti sage, meine ich Musterstadt Gbf
+Musti ist Musterstadt Gbf, merk dir das
+Unter Musti verstehe ich Musterstadt Gbf
+Neues Wort: Musti heißt Musterstadt Gbf
+Lern das Wort Musti: Musterstadt Gbf
+Lern: Musti heißt Musterstadt Gbf
+Schreib ins Wörterbuch: Musti heißt Musterstadt Gbf
+Trag ins Wörterbuch ein: Musti heißt Musterstadt Gbf
+Setz Musti ins Wörterbuch: Musterstadt Gbf
+wort merken: musti heißt musterstadt gbf
+Wir sagen Musti zum Musterstadt Gbf
+Kannst du dir merken, dass Musti Musterstadt Gbf heißt?
+merk dr s Wort: Musti hoißt Musterstadt Gbf
+merk der des Wort: Musti heeßt Musterstadt Gbf
+merk dir das wort musti heisst musterstadt gbf
+? Merk dir ein Wort
+## abschlusssim lohn
+Simuliere den Abschluss ohne offene Punkte
+Simulier den Abschluss
+Simulier den Monatsabschluss
+Simuliere den Abschluss für Dezember
+Rechne den Abschluss durch
+Berechne den Abschluss ohne offene Punkte
+Den Abschluss simulieren
+abschluss simulieren
+abschluss dezember simulieren
+Spiel den Abschluss für Dezember durch
+Was wäre, wenn wir den Dezember jetzt abschließen?
+Tu so, als würden wir den Dezember abschließen
+Mach eine Probe vom Abschluss Dezember
+Mach einen Probeabschluss für Dezember
+Teste den Abschluss für Dezember
+Kannst du den Abschluss für Dezember simulieren?
+Zeig mir den Abschluss als Simulation
+simulier de Abschluss für Dezember
+simmulier den Abschluss
+Rechne mal probeweise den Abschluss Dezember
+## machbar projektmanager
+Prüf die Machbarkeit für Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+Prüfe die Machbarkeit von Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+Ist das Projekt Übung Eins machbar mit 2 SI von 7 bis 15 Uhr?
+Ist Projekt Übung Eins mit 2 SI von 7 bis 15 Uhr machbar?
+Schaffen wir das Projekt Übung Eins mit 2 SI von 7 bis 15 Uhr?
+Geht das Projekt Übung Eins mit 2 SI von 7 bis 15 Uhr?
+Berechne die Machbarkeit für Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+Check die Machbarkeit für Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+Machbarkeit Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+Machbarkeit prüfen für Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+Mach eine Machbarkeitsprüfung für Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+machbarkeit projekt übung eins 2 si 7 bis 15 uhr
+Können wir das Projekt Übung Eins mit 2 SI machen, 7 bis 15 Uhr?
+Kannst du die Machbarkeit für Projekt Übung Eins prüfen: 2 SI von 7 bis 15 Uhr?
+Reichen 2 SI von 7 bis 15 Uhr für Projekt Übung Eins?
+Schau, ob Projekt Übung Eins mit 2 SI von 7 bis 15 Uhr machbar ist
+prüf d Machbarkeit für Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+prief die Machbarkeit für Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+prüf die Machbarkeid für Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+Mach einen Machbarkeitscheck für Projekt Übung Eins: 2 SI von 7 bis 15 Uhr
+? Prüf die Machbarkeit
+## variante projektmanager
+Speicher diese Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Speichere die Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Sicher die Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Leg eine Variante für Projekt Übung Eins an: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Halt die Variante für Projekt Übung Eins fest: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Neue Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Erstell eine Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Mach eine Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Notier eine Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Schreib eine Variante zu Projekt Übung Eins auf: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Trag eine Variante für Projekt Übung Eins ein: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Merk dir die Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+variante speichern projekt übung eins: 2 si und 1 sa, 7 bis 15 uhr, weil günstiger
+Kannst du eine Variante für Projekt Übung Eins speichern: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist?
+Ich will eine Variante für Projekt Übung Eins speichern: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+speicher d Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weils günstiger isch
+speicher die Variant für Projekt Übung Eins: 2 SI un 1 SA, 7 bis 15 Uhr, weils billischer is
+speicher diese Varriante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+Behalt diese Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist
+? Speicher eine Variante
+## var_annehmen chefin
+Nimm die Variante für Projekt Übung Zwei an: nur mit zwei Fahrzeugen, weil der Kunde den Termin hält
+Nimm die Variante für Projekt Übung Zwei an: weil der Kunde den Termin hält
+Akzeptier die Variante für Projekt Übung Zwei, weil der Kunde den Termin hält
+Genehmige die Variante für Projekt Übung Zwei, weil der Kunde den Termin hält
+Die Variante für Projekt Übung Zwei nehmen wir, weil der Kunde den Termin hält
+Wir nehmen die Variante für Projekt Übung Zwei, weil der Kunde den Termin hält
+Ich nehme die Variante für Projekt Übung Zwei an, weil der Kunde den Termin hält
+Die Variante für Projekt Übung Zwei ist genehmigt: der Kunde hält den Termin
+Die Variante für Projekt Übung Zwei passt: der Kunde hält den Termin
+Gib die Variante für Projekt Übung Zwei frei: der Kunde hält den Termin
+Variante für Projekt Übung Zwei annehmen: der Kunde hält den Termin
+variante projekt übung zwei annehmen, kunde hält termin
+Ja zur Variante für Projekt Übung Zwei: der Kunde hält den Termin
+Entscheide für die Variante von Projekt Übung Zwei: der Kunde hält den Termin
+Bestätige die Variante für Projekt Übung Zwei: der Kunde hält den Termin
+Kannst du die Variante für Projekt Übung Zwei annehmen? Der Kunde hält den Termin
+nemm d Variante für Projekt Übung Zwei an: dr Kunde hält de Termin
+nemm die Variant für Projekt Übung Zwei an: de Kunde hält de Termin
+nim die Variante für Projekt Übung Zwei an: der Kunde hält den Termin
+Übernimm die Variante für Projekt Übung Zwei: der Kunde hält den Termin
+? Nimm die Variante an

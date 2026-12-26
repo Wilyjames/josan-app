@@ -1,0 +1,128 @@
+== kosten_weg | chefin | Bohrer
+Lösch die einmaligen Kosten Bohrer
+lösch die kosten bohrer
+Die Kosten für den Bohrer bitte löschen
+Nimm die Kosten für den Bohrer raus
+Die Kosten Bohrer waren doppelt, lösch sie || Bohrer: Doppelt eingetragen
+Entfern die Ausgabe Bohrer 90 Euro || Bohrer 90 Euro
+Streich die Kosten Bohrer vom 12.12.2026 || Bohrer;12.12.2026
+kosten bohrer weg
+die kosten vom bohrer müssen raus
+Lösch die eingetragenen Kosten Bohrer: doppelt eingetragen || Bohrer: Doppelt eingetragen
+Lösch die Kosten Bohrer, weil sie falsch sind || Bohrer: Falsch
+Kannst du die Kosten Bohrer löschen?
+Ähm, die Kosten Bohrer, die sollen weg
+schmeiß die kosten bohrer raus
+Barausgabe Bohrer löschen
+de kosten bohrer lösche
+Die Ausgabe „Bohrer“ entfernen
+lösch mal die kosten für bohrer 90 € || Bohrer 90 Euro
+Lösch eine Ausgabe || -
+Lösch die Kosten || -
+Bitte entferne die Kosten Bohrer aus der Statistik
+== kosten_wieder | chefin | Bohrer
+Hol die gelöschten Kosten Bohrer zurück
+gelöschte kosten bohrer zurück
+Die gelöschten Kosten Bohrer wiederherstellen
+Hol die Kosten Bohrer aus dem Papierkorb zurück
+Kosten Bohrer aus dem Papierkorb holen und wieder rein
+Die Kosten Bohrer hab ich aus Versehen gelöscht, hol sie zurück
+gelöschte ausgabe bohrer wieder her
+die gelöschten kosten bohrer wieder reinholen
+Mach die gelöschten Kosten Bohrer rückgängig
+Kannst du die gelöschten Kosten Bohrer zurückholen?
+Hol die gelöschten Kosten Bohrer zurück: doch nötig || Bohrer;Doch nötig
+Die gelöschte Ausgabe Bohrer 90 Euro wiederherstellen || Bohrer 90 Euro
+hol de gelöschte kosten bohrer zrück
+gelöschte kosten zurückholen || -
+Gelöschte Barausgabe Bohrer wiederherstellen
+Ähm, die gelöschten Kosten Bohrer, hol die bitte zurück
+Stell die gelöschten Kosten Bohrer wieder her
+die gelöschten kosten vom 12.12.2026 zurückholen || 12.12.2026
+Die gelöschten Kosten Bohrer brauch ich zurück, weil sie nötig waren || Bohrer;Nötig
+bitte die gelöschten kosten für bohrer wiederherstellen
+== ln_rueck_ok | chefin | Rücklauf
+Nimm den Rücklauf an
+Nimm den Rücklauf LN-1001 an || LN-1001
+Der Rücklauf vom LN LN-1001 ist unterschrieben || LN-1001
+rücklauf ln-1001 unterschrieben || LN-1001
+Leg den Rücklauf LN-1001 zum Leistungsnachweis || LN-1001
+Unterschrift Bauüberwacher vorhanden
+Unterschrift vom Bauüberwacher ist da
+Der Rücklauf passt
+rücklauf is da und unterschrieben
+Rücklauf LN-1001 annehmen || LN-1001
+Rücklauf übernehmen
+Den Rücklauf ablegen
+Kannst du den Rücklauf annehmen?
+Ähm, der Rücklauf LN-1001, der ist unterschrieben, nimm den an || LN-1001
+Rücklauf bestätigen
+bestätig den rücklauf ln-1001 || LN-1001
+Beim Rücklauf LN-1001 ist die Unterschrift vorhanden || LN-1001
+Häng den Rücklauf LN-1001 an den Leistungsnachweis || LN-1001
+rückläufer ln-1001 passt || LN-1001
+Unterschrift BÜW vorhanden
+Der Rücklauf aus der Mail ist okay
+== ln_rueck_weg | chefin | den Rücklauf
+Verwirf den Rücklauf
+Verwirf den Rücklauf LN-1001 || Rücklauf LN-1001
+rücklauf verwerfen
+Rücklauf LN-1001 weg || Rücklauf LN-1001
+Der Rücklauf kann weg
+den rücklauf brauchen wir nicht
+Lösch den Rücklauf LN-1001 || Rücklauf LN-1001
+Der Rücklauf ist nicht unterschrieben
+Rücklauf ohne Unterschrift, verwerfen
+Der Rücklauf gehört nicht hierher
+Das ist der falsche Rücklauf
+schmeiß den rücklauf raus
+Kannst du den Rücklauf verwerfen?
+Rücklauf bitte raus
+Ähm, den Rücklauf, den kannst du verwerfen
+rückläufer verwerfen
+Der Rücklauf LN-1001 hat eine falsche Datei || Rücklauf LN-1001
+nimm den rücklauf nicht an
+Den Rücklauf nicht annehmen
+Rücklauf wegwerfen
+== tank_frei | lnb | Cleo Musterfeld
+Gib die Zuordnung vom Tankbeleg von Cleo Musterfeld frei
+Gib die Zuordnung des Tankbelegs von Cleo Musterfeld frei
+tankbeleg cleo musterfeld zuordnung freigeben
+Der Tankbeleg von Cleo Musterfeld gehört wirklich zu Musterstadt Gbf, gib frei
+Der Vorschlag für den Tankbeleg von Cleo Musterfeld stimmt
+vorschlag tankbeleg cleo musterfeld passt
+Bestätig die Baustelle beim Tankbeleg von Cleo Musterfeld
+Tankbeleg Cleo Musterfeld: Zuordnung passt
+Die Baustelle vom Tankbeleg Cleo Musterfeld stimmt so
+Nimm den Vorschlag für den Tankbeleg von Cleo Musterfeld an
+Kannst du die Zuordnung vom Tankbeleg Cleo Musterfeld freigeben?
+Ähm, der Tankbeleg von Cleo Musterfeld, die Baustelle stimmt, gib frei
+gib de zuordnung vom tankbeleg cleo musterfeld frei
+Tankbeleg-Zuordnung Cleo Musterfeld bestätigen
+Tankquittung Cleo Musterfeld, Vorschlag annehmen
+spritbeleg cleo musterfeld zuordnung bestätigen
+Gib die vorgeschlagene Baustelle vom Tankbeleg Cleo Musterfeld frei
+Zuordnung Tankbeleg vom 12.12.2026 von Cleo Musterfeld freigeben || Cleo Musterfeld;12.12.2026
+Gib die Zuordnung vom Tankbeleg frei || Tankbeleg
+der tankzettel von cleo musterfeld is richtig zugeordnet, passt
+== tank_los | lnb | Cleo Musterfeld
+Nimm den Tankbeleg von Cleo Musterfeld von der Baustelle
+Nimm den Tankbeleg von Cleo Musterfeld aus Musterstadt Gbf raus
+Tankbeleg-Zuordnung von Cleo Musterfeld aufheben
+Verwirf den Vorschlag für den Tankbeleg von Cleo Musterfeld
+Der Tankbeleg von Cleo Musterfeld gehört nicht zu Musterstadt Gbf || Cleo Musterfeld;Falsche Baustelle
+Der Tankbeleg von Cleo Musterfeld ist falsch zugeordnet || Cleo Musterfeld;Falsche Baustelle
+tankbeleg cleo musterfeld falsche baustelle || Cleo Musterfeld;Falsche Baustelle
+Heb die Zuordnung vom Tankbeleg Cleo Musterfeld auf
+Lös den Tankbeleg von Cleo Musterfeld von der Baustelle
+Lösch die Zuordnung vom Tankbeleg Cleo Musterfeld
+Zuordnung vom Tankbeleg Cleo Musterfeld zurücknehmen
+Lehn den Vorschlag für den Tankbeleg von Cleo Musterfeld ab
+Vorschlag Tankbeleg Cleo Musterfeld ablehnen, weil privat getankt || Cleo Musterfeld;Privat getankt
+de tankbeleg vom cleo musterfeld ghört net zur baustelle, nimm en raus
+Kannst du den Tankbeleg von Cleo Musterfeld von der Baustelle nehmen? || Cleo Musterfeld
+Ähm, der Tankbeleg von Cleo Musterfeld, falsche Baustelle, nimm den weg || Cleo Musterfeld;Falsche Baustelle
+tankquittung cleo musterfeld zuordnung weg
+Nimm den Tankbeleg vom 12.12.2026 von Cleo Musterfeld von der Baustelle || Cleo Musterfeld;12.12.2026
+Tankbeleg Cleo Musterfeld von der Baustelle trennen
+Nimm einen Tankbeleg von der Baustelle || Tankbeleg

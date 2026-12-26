@@ -46,7 +46,8 @@ export const BAUSTELLEN = [
   { id: "D", name: "Testdorf BÜ", adr: "Bahnübergang Testdorf", kunde: "Kunde Zwei", anr: "A-9004", pnr: "P-9002", u: "06:00-14:00", tage: [1, 2, 3, 4], team: [["325 BÜP", 4, 1], ["100 SI", 11]] },
   { id: "E", name: "Modellingen Hbf", adr: "Hauptbahnhof Modellingen", kunde: "Kunde Drei", anr: "A-9005", pnr: "P-9003", u: "08:00-16:00", tage: [0, 1, 2], team: [["150 SA", 3, 1], ["200 ARB", 12]] },
   { id: "F", name: "Übungstal Tunnel", adr: "Tunnel Übungstal", kunde: "Kunde Drei", anr: "A-9006", pnr: "P-9003", u: "06:00-14:00", tage: [5, 6], team: [["150 SA", 13, 1], ["100 SI", 14]] },
-]; if (LANG) for (const b of BAUSTELLEN) b.name += " – Hinterwalden, Streckenabschnitt km 104,350 bis 112,800 links";
+]; if (process.env.BANK_WELT === "klammer") BAUSTELLEN[2].name = "Probeheim Strecke (km 104,3 links)";   // ein Name mit Klammern macht keinen Leser stumm (S5)
+if (LANG) for (const b of BAUSTELLEN) b.name += " – Hinterwalden, Streckenabschnitt km 104,350 bis 112,800 links";
 // Libres (remplaçants possibles) : 15, 16, 17, 20, 21, 22, 23 ; en Urlaub : 18, 19.
 const URLAUB = [18, 19];
 

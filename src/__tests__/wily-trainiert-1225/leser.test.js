@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeAll, beforeEach } from "vitest"; import fs from "fs";
 const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
 import * as leser from "../../lib/assistent/trainiert/leser1225.js"; import { marken, auftragSatz, tafel } from "../../lib/assistent/trainiert/marken1225.js"; import { worte } from "../../lib/assistent/trainiert/merkmale1225.js";
-const { NUR_LEER, bleibtGanz, gegenprobe, trainiertLesen, leserSetzen, sagbar, liestNeu } = await import("../../modules/assistent/trainiert1225.js");
+const { NUR_LEER, trainiertAn, bleibtGanz, gegenprobe, trainiertLesen, leserSetzen, sagbar, liestNeu } = await import("../../modules/assistent/trainiert1225.js");
 const W = { personen: ["Dario Beispiel", "Piet Entwurf", "Max Muster"], baustellen: ["Modellingen Hbf", "Testdorf BÜ"], kunden: [] }, jetzt = new Date("2026-12-25T09:00:00");
 beforeAll(async () => { await leser.laden(); }); beforeEach(() => { K["josan:wily_trainiert_1225"] = "an"; leserSetzen(leser); });
 describe("Marken : nur, was gesagt wurde", () => {
@@ -66,6 +66,14 @@ describe("die Gegenprobe", () => {
     const lies = () => "ja", mit = (l) => leserSetzen({ ...leser, trainiert: () => l }); mit([{ id: "plan-a4", art: "auftrag", sicher: 0.95, satz: "Fülle die offenen Posten" }]); expect(trainiertLesen("mach nei", { drole: "chefin", jetzt, woerter: W, lies })).toBeNull(); expect(trainiertLesen("posten auffüllen", { drole: "chefin", jetzt, woerter: W, lies })).toEqual({ satz: "Fülle die offenen Posten" });
     mit([{ id: "ma-f19", art: "frage", sicher: 0.95, satz: "Wann ist mein nächster freier Tag?", verliert: true }]); expect(trainiertLesen("silvester frei?", { drole: null, jetzt, woerter: W, lies })).toEqual({ auswahl: ["Wann ist mein nächster freier Tag?"] });
   });
+});
+describe("App der Mitarbeiter und Büro (COORD, 25.12, 19:47)", () => {
+  const ma = (h, id, sicher = 0.97, satz = "gitter in beispielhausen umgefallen muss einer kommen") => { leserSetzen({ ...leser, klassen: () => [{ id, sicher }], trainiert: () => [{ id, sicher, satz: "Problem auf der Baustelle", titel: "Problem melden", ruf: `⇢g:${id} ${satz}`, art: "auftrag" }] }); return gegenprobe(satz, { drole: null, zeichen: (s) => (s.startsWith("⇢") ? `g:${id}` : h), jetzt, woerter: W, heute: () => h, lies: () => "ja" }); };
+  it("eine Karte, auch der Brief ans Büro, wird nie ersetzt ; eine Antwort nur, wenn der Leser sicher ist ; Krank, Unfall und Kündigung nie von selbst", () => {
+    for (const h of ["g:Nachricht an das Büro", "g:Krankenschein senden"]) expect(Object.keys(ma(h, "ma_problem")), h).toEqual(["oder"]);
+    expect(ma("ma-f1", "ma_problem")).toHaveProperty("satz"); expect(ma("ma-f1", "ma_problem", 0.7)).not.toHaveProperty("satz"); expect(ma("offen", "ma_problem")).toHaveProperty("satz"); for (const h of ["offen", "ma-f1"]) expect(ma(h, "ma_krank"), h).not.toHaveProperty("satz");
+  });
+  it("der Schlüssel : « buero » nur das Büro, « an » beide, sonst niemand", () => { K["josan:wily_trainiert_1225"] = "buero"; expect([trainiertAn(), trainiertAn(true)]).toEqual([true, false]); expect(ma("offen", "ma_problem")).toBeNull(); K["josan:wily_trainiert_1225"] = "an"; expect([trainiertAn(), trainiertAn(true)]).toEqual([true, true]); K["josan:wily_trainiert_1225"] = "aus"; expect([trainiertAn(), trainiertAn(true)]).toEqual([false, false]); });
 });
 describe("eine neue Bitte unter einer offenen Karte", () => {
   it("füllt sie nicht und verneint sie nicht ; ein nackter Wert schon", () => {
