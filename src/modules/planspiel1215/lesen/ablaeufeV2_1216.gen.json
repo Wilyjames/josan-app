@@ -52580,7 +52580,7 @@
      ],
      "gesteId": "scan.src/lib/ketten/repository.js:1088",
      "geste": "src/lib/ketten/repository.js:1088",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:267",
+     "schirm": "src/modules/smart/components/KettenKlar1226.jsx:38",
      "bereich": "kette",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1721",
