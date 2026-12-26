@@ -57,7 +57,7 @@ describe("ohne Sperre kein Blockieren (ordre du Chef, 23.12.) : échu sans Sperr
     const s = stand({ maDokumente: alt("T1"), dokumentTypen: typ("schein") }); expect(marken(dreiPlaene(s, { ...O, ...AN }))).toEqual([]); expect(tageVon(dreiPlaene(s, { ...O, ...AN }), WER)).toEqual([]);
     schalterLeserSetzen(() => ({ "plansperre.haupt_1223": "aus" })); const r = dreiPlaene(s, { ...O, ...AN }); expect(tageVon(r, WER).length).toBeGreaterThan(0); expect(new Set(marken(r))).toEqual(new Set([WER]));
   }, 60000);
-  it("titre échu au registre : écarté sans la clé, possible et écrit avec", () => {
+  it("titre échu au registre : écarté sans aucune des deux clés (fix:krise_reserve_echt_1222, celle-ci), possible et écrit avec celle-ci", () => {
     const rolle = vorher.plaene[0].zuteilungen.find((z) => z.ressourceId === WER).rolle, s = stand({ maDokumente: [], dokumentTypen: [], qualis: [{ id: "q1", maId: WER, name: "Titel (Probe)", fuerFunktionen: [String(rolle).slice(0, 3)], ablauf: "2026-11-01" }] });
     const mit = (r) => r.plaene.flatMap((p) => p.zuteilungen).some((z) => z.ressourceId === WER && z.rolle === rolle);
     expect(mit(dreiPlaene(s, O))).toBe(false); const r = dreiPlaene(s, { ...O, ...AN }); expect(mit(r)).toBe(true); expect(new Set(marken(r))).toEqual(new Set([WER]));

@@ -5,7 +5,7 @@
 //  venait du plan (« offen ») et son dossier n'était jamais consulté. « Der beste Plan », lui, la laissait dehors.
 //  OHNE SPERRE KEIN BLOCKIEREN (ordre du Chef, 23.12.) : seule une Sperre activée ferme (la case « sperrt » de la fonction, ou « Pflicht » ; l'interrupteur
 //  général de la Plansperre est lu par le même juge). Un papier échu SANS Sperre, au dossier ou au registre (state:qualis n'a jamais de Sperre), laisse la
-//  personne possible, et le plan l'écrit : « Nachweis abgelaufen ». Sans cette clé, un titre échu au registre écartait encore la personne.
+//  personne possible, et le plan l'écrit : « Nachweis abgelaufen ». Avec fix:krise_reserve_echt_1222 (production), un titre échu au registre n'écartait déjà plus ; ici aussi sans elle.
 //  AUCUNE règle neuve : le verdict est celui de la maison (`maPlanbar`, avec ses réglages), la liste du serveur (plan.sperre_serveur) aussi.
 //  Qui ne lit pas la part médicale : le oui / non du serveur s'il a le droit de le demander, sinon elle reste dehors et l'écran le dit
 //  (einsatzsteuerung/besterPlan/nachweise1226.js, la même porte que le meilleur plan). Un nombre seulement : ni nom, ni pièce, ni motif.
