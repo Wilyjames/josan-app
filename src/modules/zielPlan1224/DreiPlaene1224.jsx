@@ -49,7 +49,7 @@ function Plan({ p, anders, namen, gewaehlt, onWahl }) {
             <span className="zp-leute">{t.besetzt ? t.personen.map((x, i) => (
               <span key={`${x.id || "x"}${i}`} data-extern={x.extern ? "" : undefined}>
                 <span>{x.extern ? tt("Externe Verstärkung") : namen.get(x.id) || tt("eine Person")} <small>{x.rolle}</small></span>
-                <small>{x.ruheDavor != null ? `${tt("Ruhe")} ${x.ruheText.split(": ")[1]}` : ""}{!x.extern && (x.abgelaufen || (!alleOffen && x.nachweis !== "gueltig")) ? <>{x.ruheDavor != null ? " · " : ""}<span data-offen="" title={x.abgelaufen ? tt("Erinnerung, kein Sperrgrund: bitte erneuern") : undefined}>{tt(x.abgelaufen ? "Nachweis abgelaufen" : "Nachweis offen")}</span></> : null}</small>
+                <small>{x.ruheDavor != null ? `${tt("Ruhe")} ${x.ruheText.split(": ")[1]}` : ""}{!x.extern && (x.abgelaufen || (!alleOffen && x.nachweis !== "gueltig")) ? <>{" "}<span data-offen="" title={x.abgelaufen ? tt("Erinnerung, kein Sperrgrund: bitte erneuern") : undefined}>{tt(x.abgelaufen ? "Nachweis abgelaufen" : "Nachweis offen")}</span></> : null}</small>
               </span>
             )) : <span data-offen="">{tt("kein ganzes Team")}</span>}</span>
           </div>
