@@ -4,7 +4,7 @@
 //  (ersatzNachWirkung.js). Rien n'est écrit : le choix reste un geste du Wochenplan.
 // ============================================================
 import { useEffect, useState } from "react";
-import { tt } from "../../../i18n.js";
+import VorschlagMarke from "../../gemeinsam/VorschlagMarke1226.jsx"; import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { ersatzNachWirkung, ersatzZeilen } from "./ersatzNachWirkung.js";
 import { ZVH_CSS } from "./stil.js";
@@ -23,7 +23,8 @@ export default function ErsatzNachWirkung({ zelle, an = undefined, start = undef
   if (!ein || !zelle) return null;
   const z = ersatzZeilen(r);
   return (
-    <section className="zvh no-print" data-anker="zwilling.ersatz-nach-wirkung" aria-label={tt("Ersatz nach Wirkung")}>
+    <section className="zvh no-print" data-anker="zwilling.ersatz-nach-wirkung" data-vorschlag={z && z.zeilen.length ? "" : undefined} aria-label={tt("Ersatz nach Wirkung")}>
+      {z && z.zeilen.length ? <VorschlagMarke /> : null}
       <style>{ZVH_CSS}</style>
       <div className="zvh-kopf"><div className="zvh-kopf-t">
         <span className="zvh-ueber">{tt("Zwilling · Ersatz nach Wirkung")}</span>

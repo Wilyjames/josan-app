@@ -46,7 +46,7 @@ import HeuteReiter from "./HeuteReiter.jsx"; import { useAuftragPost } from "../
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
 import { mitZustaendig, zustaendigZeile } from "../zustaendig.js";   // JA6 (12.11) : la personne responsable selon la matrice, interrupteur josan.zustaendig (AUS = comme avant)
-import { auftragAusfuehren, rueckgaengigAusfuehren, gefallenerSchritt, laufOffen } from "../../../lib/assistent/auftragLauf.js"; import { vorJaNeuLesen } from "../handelnFrisch.js"; import { pannenUrteil } from "../../../lib/assistent/antwortFehlt.js"; import { ausstehendeSchreibungen } from "../../../lib/storage.js";
+import { auftragAusfuehren, rueckgaengigAusfuehren, gefallenerSchritt, laufOffen } from "../../../lib/assistent/auftragLauf.js"; import { vorJaNeuLesen } from "../handelnFrisch.js"; import { eilig } from "../../../data/leseSammler.js"; import { pannenUrteil } from "../../../lib/assistent/antwortFehlt.js"; import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 // Wortlaut 455, lot F (concept Planungsassistent §9) : « Plane Hanau am Montag … »
 // ouvre le brouillon du Planungsassistent, une seule vérité, deux entrées.
 import { planSatz } from "../../../lib/planung/planSatz.js";
@@ -127,14 +127,15 @@ function personenZeilen(text) {
   const l = String(text).split("\n"); if (!l.some((t) => /^\d+\. /.test(t))) return text;
   return l.map((t, i) => { const m = /^(\d+\. [^:]+)(?:: (.*))?$/u.exec(t); return m ? <span key={i} className="ja-ers"><b>{m[1]}</b>{m[2] ? <span className="ja-ers-k">{m[2]}</span> : null}</span> : <span key={i} className="ja-ers-k">{t}</span>; });
 }
-function Block({ b, onTun = null }) {
+const BLATT = Object.freeze({ whiteSpace: "pre-line" });   // ein Schreiben ist ein Blatt, keine Liste
+function Block({ b, onTun = null, allein = false }) {
   const [offen, setOffen] = useState(false);
   const karten = offen ? b.karten : b.karten.slice(0, BLOCK_SICHTBAR);
   const liste = offen ? b.liste : b.liste.slice(0, BLOCK_SICHTBAR * 2);
   const rest = (b.karten.length - karten.length) + (b.liste.length - liste.length);
   return (
     <section className="ja-block" data-anker="assistent.block" data-block={b.id}>
-      {b.titel ? <h4 className="ja-block-t">
+      {b.titel && !(allein && b.id === "fakten") ? <h4 className="ja-block-t">
         <span>{tt(b.titel)}</span>
         {b.zahl ? <span className="ja-zahl">{b.zahl}</span> : null}
       </h4> : null}
@@ -156,7 +157,7 @@ function Block({ b, onTun = null }) {
           {liste.map((n, i) => <li key={i} className="ja-nam">{n}</li>)}
         </ul>
       ) : null}
-      {b.saetze.map((s, i) => (s.tun && onTun ? <p key={i} className="ja-satz ja-satz-tun"><span data-anker="assistent.satz">{satzTeile(s.text)}</span><button type="button" className="ja-tun" data-anker="assistent.zeile-tun" onClick={() => onTun(s.tun)}>{tt(s.tun.text)}</button></p> : <p key={i} className="ja-satz" data-anker="assistent.satz">{satzTeile(s.text)}</p>))}
+      {b.saetze.map((s, i) => (s.tun && onTun ? <p key={i} className="ja-satz ja-satz-tun"><span data-anker="assistent.satz">{satzTeile(s.text)}</span><button type="button" className="ja-tun" data-anker="assistent.zeile-tun" onClick={() => onTun(s.tun)}>{tt(s.tun.text)}</button></p> : b.id === "schreiben" ? <p key={i} className="ja-satz" data-anker="assistent.schreiben" style={BLATT}>{s.text}</p> : <p key={i} className="ja-satz" data-anker="assistent.satz">{satzTeile(s.text)}</p>))}
       {rest > 0 || offen ? (
         <button type="button" className="ja-mehr" data-anker="assistent.mehr" onClick={() => setOffen(!offen)}>
           {offen ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (+${rest})`}
@@ -275,7 +276,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
       {g.kopf && !g.bloecke.length && g.kopf.quelleText && f.art === "antwort" && !f.nachfrage ? (
         <p className="ja-quelle" data-anker="assistent.quelle">{tt("Quelle")}: {g.kopf.quelleText}</p>
       ) : null}
-      {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} onTun={(t) => (t.ziel ? typeof gehZu === "function" && gehZu(zielWuenschen(t.ziel)) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} />)}</div> : null}
+      {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} allein={g.bloecke.length === 1} onTun={(t) => (t.ziel ? typeof gehZu === "function" && gehZu(zielWuenschen(t.ziel)) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }))} />)}</div> : null}
       {f.herkunft ? (
         <div className="ja-quelle ja-woher" data-anker="assistent.woher">
           <Herkunft herkunft={f.herkunft} titel="Woher kommt diese Antwort?" />
@@ -648,24 +649,24 @@ export default function AssistentFrage({
     if (laeuft || jaRef.current || !x || !x.befehl || !x.befehl.auftrag) return;
     if (x.laeuft) return;   // `fadenHalter` : dieses « Ja » läuft schon auf dem anderen Schirm
     if (x.befehl.blockiert) return;   // SMART JA5 : un contrôle refuse — rien ne part
-    setLaeuft(true); jaRef.current = kontoHandelnAn(); if (fadenHalter) fadenSetzen(x.id, { laeuft: true });
+    setLaeuft(true); jaRef.current = kontoHandelnAn(); const frei = eilig(); if (fadenHalter) fadenSetzen(x.id, { laeuft: true });
     try { const frisch = kontoHandelnAn() ? await vorJaNeuLesen(x.befehl, { welt: weltJetzt(), kontext, tueren, jetzt: jetzt || new Date() }) : null; if (frisch) { fadenSetzen(x.id, frisch.befehl ? { befehl: frisch.befehl, lauf: null, stand: "offen" } : { lauf: { ok: false, refus: frisch.refus, bericht: [], rueckgaengig: [] }, stand: "offen" }); return; } const nein = await nehmen(x, true); const spaeter = nein && nein.code === "server_stumm" && !x.vorbereitung ? await jaBehalten({ id: x.entwurfId || x.laufId, auftrag: x.befehl.auftrag, frage: x.text }) : null; if (spaeter) { fadenSetzen(x.id, { lauf: spaeter, stand: "lauf" }); return; } if (nein) { fadenSetzen(x.id, { lauf: { ok: false, refus: nein, bericht: [], rueckgaengig: [] }, stand: nein.code === "server_stumm" ? "offen" : "lauf" }); return; }
       const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitBueroTueren(mitEmpfaengerTueren(mitKontoTueren(mitVollTueren(tueren)))), speicher: sp, frage: x.text, wahl: kontoHandelnAn(), ausstand }); gemeldet(x, lauf); if (fragen.nachAuftrag) fragen.nachAuftrag();   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
       fadenSetzen(x.id, { lauf, stand: "lauf" }); if (lauf && lauf.ok && !x.weiterAlle && kontext && kontext.drole && denktAn()) { const frisch = () => { try { return weltStets.current() || weltJetzt(); } catch { return weltJetzt(); } }; new Promise((r) => setTimeout(r, 1200)).then(() => { const w0 = frisch(), { o, lies } = karteLesen(w0); return folgenLesen(x.befehl, { welt: w0, kontext, jetzt: jetzt || new Date(), lies, waehlen: (b, satz) => fehltKnoepfe(b, satz, { ...o, lies }) }); }).then((weiter) => { if (weiter.length) fadenSetzen(x.id, { weiter }); }, () => {}); }   // S1 25.12 (josan:wily_denkt_weiter_1225) : was als Nächstes kommt
       if (x.entwurfId) entwurfNachLauf(sp, x.entwurfId, lauf);   // AUDIT2-1113 A2-outils-04 : la ligne prend l'état réel du lauf (SMART JA5 : le oui solde la ligne « wartet auf Ja »)
       if (voll) setAuftraege(auftraegeLesen(sp));
       if (x.dauerId) dauerGetan(x.dauerId);
-    } finally { setLaeuft(false); jaRef.current = false; if (fadenHalter) fadenSetzen(x.id, { laeuft: false }); }
+    } finally { frei(); setLaeuft(false); jaRef.current = false; if (fadenHalter) fadenSetzen(x.id, { laeuft: false }); }
   };
   const weiterMachen = async (x, liste) => { const neu = liste.map((w) => { zaehler.current += 1; return { id: `a${zaehler.current}`, text: w.text, befehl: w.befehl, stand: "offen", laufId: laufIdNeu(), zeit: (jetzt || new Date()).toISOString(), ...(liste.length > 1 ? { weiterAlle: true } : {}) }; }); setFaden((l) => [...l.map((y) => (y.id === x.id ? { ...y, weiter: (y.weiter || []).filter((w) => !liste.includes(w)) } : y)), ...neu]); mitwachsen(ende.current); for (const [i, z] of neu.entries()) if (liste[i].alle) await befehlJa(z); };   // Geld und Endgültiges : nur die Karte, ihr eigenes « Ja »
   const befehlNein = (x) => { nehmen(x, false); fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); if (x.entwurfId) { entwurfSchliessen(sp, x.entwurfId, false); if (voll) setAuftraege(auftraegeLesen(sp)); } };   // SMART JA5 : le non écarte la ligne « wartet auf Ja »
   const befehlZurueck = async (x) => {
     if (laeuft || !x || !x.lauf) return;
-    setLaeuft(true);
+    setLaeuft(true); const frei = eilig();
     try {
       const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren: mitBueroTueren(mitKontoTueren(mitVollTueren(tueren))), akteur: akteurJetzt(), wahl: kontoHandelnAn(), ausstand });   // Z1 josan:voll_handeln_1213
       if (fragen.nachAuftrag) fragen.nachAuftrag(); fadenSetzen(x.id, { zurueck, stand: "zurueck" });
-    } finally { setLaeuft(false); }
+    } finally { frei(); setLaeuft(false); }
   };
   // JOSAN HANDELN (S2, 23.12.2026) — le serveur dit d abord si l ordre est encore à prendre (handelnKonto.js) ; AUS : `null`, sans appel.
   const nehmen = (x, ja) => (!kontoHandelnAn() || !x ? Promise.resolve(null) : x.vorbereitung ? dauerKonto().nehmen(x.vorbereitung, ja)
@@ -679,13 +680,13 @@ export default function AssistentFrage({
   const befehlGegen = async (x) => {
     const a = gegenAuftrag(x);
     if (laeuft || jaRef.current || !a || x.gegen) return;
-    setLaeuft(true); jaRef.current = true;
+    setLaeuft(true); jaRef.current = true; const frei = eilig();
     try {
       const nein = await laufNehmen(`${x.entwurfId || x.laufId}:gegen`, a.titel);
       const r = nein ? { ok: false, refus: nein, bericht: [] } : await auftragAusfuehren(a, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text, wahl: kontoHandelnAn(), ausstand });
       if (fragen.nachAuftrag) fragen.nachAuftrag(); fadenSetzen(x.id, nein && nein.code === "server_stumm" ? { gegenRefus: nein } : { gegen: r });
       if (voll) setAuftraege(auftraegeLesen(sp));
-    } finally { setLaeuft(false); jaRef.current = false; }
+    } finally { frei(); setLaeuft(false); jaRef.current = false; }
   };
   // « Mach das rückgängig » : la carte du dernier ordre revient en bas du fil, avec son propre oui.
   const zuletztZurueck = (q) => {

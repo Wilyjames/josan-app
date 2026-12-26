@@ -34,7 +34,7 @@ describe("nie die falsche Karte", () => {
     for (const s of ["Kunde Drei soll ein paar förmliche Zeilen zur Entschuldigung von uns bekommen, ich unterschreib dann.", "Wenn du gerade Luft hast, entwirf mir ein Schreiben an Kunde Zwei, in dem wir die neuen Zeiten ab Januar ankündigen"]) expect(lies(s, "chefin").ziel, s).toBe("g:schreiben");
     const karte = async (s) => { const W = { welt: weltJetzt(), jetzt, kontext: { drole: "chefin", person: { name: "Muster Büro" } } }; return bueroLesen(bueroBefehl(s, W), W); }, j = JSON.stringify(await karte("Bereite ein Schreiben für Kunde Drei vor: Entschuldigung"));
     for (const t of ["Schreiben an Kunde Drei, zum Kopieren", "Betreff: Entschuldigung", "Sehr geehrte Damen und Herren", "Wily hat nichts verschickt"]) expect(j).toContain(t); expect(j).not.toContain("Hiermit teilen wir mit, dass Entschuldigung");
-    expect(JSON.stringify(await karte("Bereite ein Schreiben für Kunde Drei vor: Mahnung"))).toContain("Lexoffice"); expect(JSON.stringify(await karte("Bereite ein Schreiben für Kunde Nirgendwo vor: Gruß"))).toContain("Welcher Kunde?");
+    expect(JSON.stringify(await karte("Bereite ein Schreiben für Kunde Drei vor: Mahnung"))).toContain("Lexoffice"); expect(JSON.stringify(await karte("Bereite ein Schreiben für Kunde Nirgendwo vor: Gruß"))).toContain("An welchen Kunden?");
   });
 });
 it("« was hab ich denn montag alles noch zu erledigen » fragt nach den Aufgaben, nicht nach den Schichten", () => {
