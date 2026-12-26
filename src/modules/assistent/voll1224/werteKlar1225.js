@@ -84,6 +84,7 @@ const KORR_ART = new RegExp(`((?:kunden?|kombi|bus|kastenwagen|kleinwagen|kasten
 export function werteKlar(roh, { jetzt = new Date(), welt = null, datum = true } = {}) {   // datum: false in der App des Mitarbeiters : seine Leser kennen « am 30. », nicht « am 30.12.2026 » (Z0 25.12)
   const q = txt(roh); { const f = /^(⇢\S+\s+)(.+)$/u.exec(q); if (f) return f[1] + werteKlar(f[2], { jetzt, welt, datum }); }   // die Frage hinter ihrer Marke wird genauso geklärt
   if (!q || q.length > 400 || q.startsWith("⇢") || /^(?:https?:|\+?\d[\d\s/]+$)/iu.test(q)) return q; const heute = berlinTag(jetzt); let [s, rest] = kopfRest(q); s = ganzeWoerter(s, welt);
+  s = s.replace(/(^|\s)(nächste[rn]?|kommende[rn]?|letzte[rn]?|vorige[rn]?|diese[rn]?) wo(?=\s+(?:urlaub|frei|krank|da|weg|nicht|noch|in|auf|alles?|so|geplant|eingeteilt)(?!\p{L})|\s*[?.!]*$)/giu, "$1$2 Woche");   // Z0 26.12 : « wer hat nächste wo urlaub »
   s = s.replace(KORR_ART, (_, a, _n, b) => `${a} ${b}`).replace(KORR_ORD, (_, a, b) => `${a || ""}${b}`).replace(KORR_ORD2, (_, a, b) => `${a}${b}`);   // Z0 25.12 : « Kunde zwei äh nein Kunde drei », « am dritten nein am vierten Januar » : das Zweite gilt
   for (const [z, re] of TAGE) s = s.replace(re, (m, v) => (klein(m.slice(v.length)) === klein(z) ? m : wie(z, m, v)));
   for (const [z, re] of HEUTE) s = s.replace(re, (m, v) => (klein(m.slice(v.length)) === z ? m : v + z)); s = s.replace(MORGE, (m, v, i) => (AM_MORGE.test(s.slice(0, i) + v) ? m : `${v}morgen`));
