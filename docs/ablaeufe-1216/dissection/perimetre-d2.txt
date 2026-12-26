@@ -329,6 +329,7 @@ src/modules/projekte/nachtragNummer.js
 src/modules/projekte/nachtragPremium1213.js
 src/modules/projekte/nachtragTerrain.js
 src/modules/projekte/nachtragTerrainRepository.js
+src/modules/projekte/nachtragWartet1226.js
 src/modules/projekte/ntAntrag.js
 src/modules/projekte/nurBekannt1224.js
 src/modules/projekte/ohneLvPosition1213.js

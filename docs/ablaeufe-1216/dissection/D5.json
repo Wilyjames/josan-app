@@ -22642,27 +22642,6 @@
    "wo": [
     "src/lib/zwilling/loesen/u-stamm-tueren.js:18"
    ]
-  },
-  {
-   "titel": "Glocken der Ketten (ketteGlocken1226.js)",
-   "grund": "l'étape donnée prévient son service (aufgabe_zugewiesen), « Erinnern » remonte la même cloche sans la doubler, une étape faite retire « Freigabe nötig » ; clé smart:kette_klar_1226, AUS ; encore sans Ablauf au catalogue",
-   "wo": [
-    "src/lib/ketten/ketteGlocken1226.js:25",
-    "src/lib/ketten/ketteGlocken1226.js:64",
-    "src/lib/ketten/ketteGlocken1226.js:73"
-   ]
-  },
-  {
-   "titel": "Handgriffe an einer wartenden Kette (ketteGesten1226.js)",
-   "grund": "tâche disparue redonnée sous le même numéro (retour : l'ancienne tâche ou sa suppression), « Kunde wird nicht informiert » (freigeben puis schrittAusfuehren, retour schrittZurueckziehen), chaîne fermée quand la Schicht est passée (abbrechen, sans retour, dit avant le oui) ; les mêmes portes que l'écran des Ketten ; clé smart:kette_klar_1226, AUS ; encore sans Ablauf au catalogue",
-   "wo": [
-    "src/modules/ketten/ketteGesten1226.js:31",
-    "src/modules/ketten/ketteGesten1226.js:35",
-    "src/modules/ketten/ketteGesten1226.js:42",
-    "src/modules/ketten/ketteGesten1226.js:44",
-    "src/modules/ketten/ketteGesten1226.js:46",
-    "src/modules/ketten/ketteGesten1226.js:57"
-   ]
   }
  ],
  "synthese": {
