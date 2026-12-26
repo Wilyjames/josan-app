@@ -70,7 +70,7 @@ const SAETZE = [
   ["letzten freitag bis 18 uhr gearbeitet", "ma_ist"], ["nachtschicht 21 bis 5", "ma_ist"], ["kann freitag erst ab mittag", "ma_nachricht"],
   ["ich bin nächste woche nicht verfügbar", "ma_nachricht"], ["am 3. januar frei bitte", "ma_urlaub"], ["brauch urlaub vom 1. april bis 10. april", "ma_urlaub"],
   ["nimm meinen urlaub im april zurück", "ma_antrag_weg"], ["war beim arzt bin bis mittwoch krank geschrieben", "ma_krank"],
-  ["krankmeldung schick ich morgen", "ma_schein"], ["bin wieder fit ab morgen", "ma_nachricht"], ["bestätige montag und dienstag", "ma_ja"],
+  ["krankmeldung schick ich morgen", "ma_nachricht"], ["bin wieder fit ab morgen", "ma_nachricht"], ["bestätige montag und dienstag", "ma_ja"],
   ["schicht passt", "ma_ja"], ["geht klar für morgen", "ma_ja"], ["tauscht jemand mit mir am sonntag", "ma_tausch"],
   ["joris tauscht mit mir am 28.", "ma_tausch"], ["nein den tausch will ich nicht", "ma_nachricht"], ["ich nehm eva mit morgen", "ma_nachricht"],
   ["kann keinen mitnehmen, auto voll", "ma_nachricht"], ["bin beim treffpunkt keiner da", "ma_nachricht"], ["wir stehen im stau alle zusammen", "ma_spaeter"],

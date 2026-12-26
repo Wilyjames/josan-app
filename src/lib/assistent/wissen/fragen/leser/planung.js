@@ -53,6 +53,8 @@ function beideWeg(x, ziel) {
 }
 
 export { istNachtEinsatz };
+/** « Urlaub », « frei genommen » : nur der Urlaub ist gemeint ; mit einem dieser anderen Worte jede Abwesenheit. */
+const NUR_URLAUB = /\burlaub|\bfrei\s?(?:genommen|gemacht|nehmen)\b/i, ANDERE_ART = /\b(?:fehl|abwesend|weg|nicht da|krank)/i;
 export const nachtPosten = (p) => { const u = /(\d{1,2}[:.]\d{2})\D+(\d{1,2}[:.]\d{2})/.exec(txt(p.uhrzeit)); return !!u && istNachtEinsatz({ von: u[1].replace(".", ":"), bis: u[2].replace(".", ":"), monday: montagDer(p.iso), tag: (new Date(`${p.iso}T12:00:00Z`).getUTCDay() + 6) % 7 }); };
 const montagDer = (iso) => plusTage(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
 export const PLANUNG = {
@@ -163,14 +165,20 @@ export const PLANUNG = {
       const zeile = (a, dazu) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}${dazu}`, ziel });
       const dauer = /\bdauer (\S+) (tag|woche|monat)/i.exec(x.f.text); if (dauer) return langeWeg(x, dauer, ziel);
       if (/\bbeide\b/i.test(x.f.text)) return beideWeg(x, ziel);
-      if (weiter && /zurück/i.test(x.f.text)) {   // « Wann kommt Max wieder? » : la fin de l'absence en cours, les suivantes collées comprises
+      if (weiter && (/zurück|\bbis wann\b.*\babwesend/i.test(x.f.text) || /\b(?:komm(?:t|en)|ist)\b.*\bwieder(?: da| hier| im dienst| gesund)?\s*\??$/i.test(txt(x.f.roh || x.f.text)))) {   // « Wann kommt Max wieder? » : la fin de l'absence en cours, les suivantes collées comprises
         let ende = ""; for (const a of fest) { const v = a.von.slice(0, 10), b = txt(a.bis || a.von).slice(0, 10); if (v <= (ende ? plusTage(ende, 1) : x.heute) && b > ende) ende = b; }
         const naechste = [...fest, ...beantragt.map((a) => ({ ...a, offen: true }))].filter((a) => txt(a.von).slice(0, 10) > (ende || x.heute)).sort((a, b) => a.von.localeCompare(b.von))[0];
+        const laeuft = !ende && beantragt.filter((a) => txt(a.von).slice(0, 10) <= x.heute && txt(a.bis || a.von).slice(0, 10) >= x.heute)[0];   // Z0 25.12 : eine Meldung ohne Entscheidung ist nicht « nicht abwesend gemeldet »
+        if (laeuft) return satz(`${x.f.person}: ${sieht ? { krank: "Krankmeldung", urlaub: "Urlaub" }[artVon(laeuft)] || "Abwesenheit" : "Abwesenheit"} ${datum(laeuft.von)}${laeuft.bis && laeuft.bis !== laeuft.von ? ` bis ${datum(laeuft.bis)}` : ""}, noch nicht entschieden.`, [], { ziel, grenze });
         return satz(ende ? `${x.f.person} ist ab ${tagWort(plusTage(ende, 1))} wieder da.` : `${x.f.person} ist heute nicht abwesend gemeldet.`, naechste ? [zeile(naechste, `, die nächste Abwesenheit${naechste.offen ? " (beantragt)" : ""}`)] : [], { ziel, grenze });
       }
       if (/zurück/i.test(x.f.text)) {   // « Wer kommt nächste Woche zurück? » : le dernier jour d'absence tombe la veille ou dans la période
         const l = fest.filter((a) => { const b = plusTage(txt(a.bis || a.von).slice(0, 10), 1); return b >= z.von && b <= z.bis; });
         return satz(`${z.wort}: ${l.length ? zahlWort(einmal(l.map((a) => a.name)).length, "Person kommt", "Personen kommen") : "Niemand kommt"} zurück.`, l.map((a) => ({ text: `${txt(a.name)}: ab ${tagWort(plusTage(txt(a.bis || a.von).slice(0, 10), 1))} wieder da`, ziel })), { ziel, grenze });
+      }
+      if (sieht && x.f.person && NUR_URLAUB.test(txt(x.f.roh || x.f.text)) && !ANDERE_ART.test(txt(x.f.roh || x.f.text))) {   // Z0 25.12 : « wann hat Alba Urlaub » : eine Krankmeldung ist kein Urlaub
+        const l = [...fest.filter((a) => artVon(a) === "urlaub" || A.urlaub.includes(a)), ...beantragt.filter((a) => a.typ === "urlaub").map((a) => ({ ...a, offen: true }))].sort((a, b) => a.von.localeCompare(b.von)), rest = fest.length + beantragt.length - l.length, [a] = l;
+        return satz(a ? `${x.f.person}: ${a.offen ? "Urlaub beantragt" : "Urlaub"} ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}${a.offen ? ", noch nicht entschieden" : ""}.` : `${z.wort}: Für ${x.f.person} ist kein Urlaub eingetragen.`, l.slice(1).map((b) => zeile(b, b.offen ? " (beantragt)" : "")), { ziel, grenze: rest > 0 ? `${zahlWort(rest, "andere Abwesenheit ist", "andere Abwesenheiten sind")} eingetragen, das ist kein Urlaub.` : "" });
       }
       if (weiter) {   // « Wann hat Nico Urlaub? » : ses absences à partir d'aujourd'hui, jamais la liste de tous
         const n = fest.length + beantragt.length;
@@ -182,7 +190,7 @@ export const PLANUNG = {
         const zk = (a, mehr) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}${mehr}`, ziel });
         return satz(`${z.wort}: ${n ? `${zahlWort(n, "Person ist", "Personen sind")} krank gemeldet` : ohne ? "Keine Krankmeldung, die dein Profil mit der Art sieht" : "Niemand ist krank gemeldet"}${kb.length ? `, ${zahlWort(kb.length, "Krankmeldung wartet", "Krankmeldungen warten")} noch auf Entscheidung` : ""}.`,
           [...k.map((a) => zk(a, geplant(a.name) ? ", steht noch im Wochenplan" : "")), ...kb.map((a) => zk(a, " (noch nicht entschieden)"))], { ziel, grenze: dazu }); }
-      if (sieht && /\bwer\b.*\burlaub/i.test(txt(x.f.roh || x.f.text)) && !x.f.person && !/\b(?:fehl|abwesend|weg|nicht da|krank)/i.test(txt(x.f.roh || x.f.text))) {   // Z0 25.12 : « wer hat zwischen den Jahren Urlaub » nannte auch den Kranken
+      if (sieht && /\bwer\b/i.test(txt(x.f.roh || x.f.text)) && NUR_URLAUB.test(txt(x.f.roh || x.f.text)) && !x.f.person && !ANDERE_ART.test(txt(x.f.roh || x.f.text))) {   // Z0 25.12 : « wer hat zwischen den Jahren Urlaub » nannte auch den Kranken
         const u = fest.filter((a) => artVon(a) === "urlaub" || A.urlaub.includes(a)), ub = beantragt.filter((a) => a.typ === "urlaub"), namen = einmal(u.map((a) => txt(a.name))), rest = wer.length - namen.length;
         return satz(`${z.wort}: ${namen.length ? `${namen.length <= 3 ? namen.join(" und ") : zahlWort(namen.length, "Person", "Personen")} ${namen.length === 1 ? "hat" : "haben"} Urlaub` : "Niemand hat Urlaub"}${ub.length ? `, ${zahlWort(ub.length, "Antrag wartet", "Anträge warten")} noch auf Entscheidung` : ""}.`, [...u.map((a) => zeile(a, geplant(a.name) ? ", steht noch im Wochenplan" : "")), ...ub.map((a) => zeile(a, " (beantragt)"))], { ziel, grenze: rest > 0 ? `${zahlWort(rest, "weitere Person ist", "weitere Personen sind")} aus einem anderen Grund nicht da.` : "" }); }
       if (!fest.length && !beantragt.length) return satz(x.f.person ? `${z.wort}: Es ist keine Abwesenheit gemeldet, auch kein Urlaub.` : `${z.wort}: Niemand ist abwesend gemeldet.`, [], { ziel, grenze });

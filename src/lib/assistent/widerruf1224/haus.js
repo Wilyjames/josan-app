@@ -1,5 +1,10 @@
 // JOSAN HANDELN 12 — porte de l'aller → { porte du retour, phrase } : Plan, Unterkunft, Fahrgemeinschaft, Fahrzeuge. Pur, lu par auftragLauf.js.
 export const HAUS_WIDERRUF = Object.freeze({
+  kautionBuchen1225: { porte: "kautionBuchen1225Zurueck", text: "Die Buchung der Kaution wieder entfernen" },
+  fahrtVorschlagNein1225: { porte: "fahrtVorschlagNein1225Zurueck", text: "Den Vorschlag wieder zur Entscheidung stellen" },
+  fahrtProblemAuf1225: { porte: "fahrtProblemAuf1225Zurueck", text: "Das Problem wieder als geklärt eintragen" },
+  projektAusArchiv1225: { porte: "projektAusArchiv1225Zurueck", text: "Das Projekt wieder ins Archiv legen" },
+  fahrtProblemMelden1225: { porte: "fahrtProblemMelden1225Zurueck", text: "Die Meldung als geklärt schließen" },
   unterkunftAngabe1225: { porte: "unterkunftAngabe1225Zurueck", text: "Die alte Angabe zur Unterkunft wieder eintragen" },
   projektAngabe1225: { porte: "projektAngabe1225Zurueck", text: "Die alte Angabe zum Projekt wieder eintragen" },
   unterkunftBelegen: { porte: "unterkunftBelegenZurueck", text: "Die neuen Einträge in der Unterkunft wieder entfernen" },

@@ -9,7 +9,7 @@ const worte = (s) => klein(s).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >=
 const verw = async () => (await import("../../verwaltung/repository.js")).verwaltungRepository; const beginn = (s) => txt(s.von || s.datum).slice(0, 10);
 const nennen = (welt) => { const je = new Map(maVon(welt).map((m) => [m.id, m.name])); return (s) => [txt(s.thema), s.mitarbeiterId ? je.get(s.mitarbeiterId) || "Person nicht gefunden" : "Gruppe", anzeigeTag(beginn(s))].filter(Boolean).join(", "); };
 /** Une Schulung : la personne et les mots du thème, la date si elle est dite ; plusieurs : « Nummer 2 ». */
-async function schulung(o, kopf, bsp, { korb = false, passt = () => true, leer = "Diese Schulung gibt es nicht." } = {}) {
+export async function schulung(o, kopf, bsp, { korb = false, passt = () => true, leer = "Diese Schulung gibt es nicht." } = {}) {
   const alle = await o.lesen.qmSchulungen(); if (!alle) return { halt: "Die Schulungen sind nicht gelesen. Es wird nichts geändert." }; const { personen, mehrdeutig } = personenImSatz(kopf, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const p = personen.length === 1 ? personen[0] : null, nenn = nennen(o.welt), tag = (new RegExp(`\\b(?:vom|am)\\s+(${TAGWORT})`, "iu").exec(kopf) || [])[1], iso = tag ? tagLesen(tag, o.jetzt) : null; let l = L(korb ? alle.korb : alle.liste).filter((s) => s && passt(s)); if (!l.length) return { halt: leer };
   if (p) l = l.filter((s) => s.mitarbeiterId === p.maId); if (iso && l.some((s) => beginn(s).slice(5) === iso.slice(5))) l = l.filter((s) => beginn(s).slice(5) === iso.slice(5));

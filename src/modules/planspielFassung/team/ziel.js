@@ -38,7 +38,11 @@ export function zielZuFaden(roh, { mitarbeiter = [], profile = [], faeden = [], 
     if (!l.length && z.id === drole) return { faden: "team", titel: name };   // mein eigener Dienst
     return { ...eins(l, `${name}: Zu diesem Dienst gehört gerade kein anderes Konto.`), ...(l.length ? {} : { statt: GANZ }), titel: name };
   }
-  if (z.art === "baustelle") return eins(L(faeden).filter((f) => f && klein(f.baustelle) === klein(z.name || z.id)).map((f) => ({ faden: "bs:" + f.id, name: [f.baustelle, f.zeitraumLabel].filter(Boolean).join(", ") })), `${titel}: Diese Woche ist hier niemand eingeteilt, darum gibt es keinen Chat.`);
+  if (z.art === "baustelle") {
+    const l = L(faeden).filter((f) => f && klein(f.baustelle) === klein(z.name || z.id)), offen = l.filter((f) => !f.archiviert);   // Team zeigt nur die offenen : ein beendeter Faden ginge leer auf (LOTS-VILLE, 26.12.2026)
+    if (l.length && !offen.length) return { satz: `${titel}: Die Schichten dieser Woche sind hier vorbei, der Chat ist beendet.`, statt: GANZ, titel };
+    return eins(offen.map((f) => ({ faden: "bs:" + f.id, name: [f.baustelle, f.zeitraumLabel].filter(Boolean).join(", ") })), `${titel}: Diese Woche ist hier niemand eingeteilt, darum gibt es keinen Chat.`);
+  }
   const ursache = z.id.split(":")[0], dienste = [...new Set([Object.hasOwn(URSACHEN, ursache) ? URSACHEN[ursache] : "", ...z.dienste, drole].filter(Boolean))];   // wer es führt (Vertrag der Lösungen), in wessen Haus es liegt (die Stadt), und wer gerade fragt
   if (!z.id || !dienste.length) return { satz: "Zu diesem Problem fehlt der Dienst. Es wurde nichts angelegt.", titel };
   return { problem: { schluessel: z.id, name: titel, dienste }, titel };

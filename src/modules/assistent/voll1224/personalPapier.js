@@ -45,7 +45,7 @@ export const fehler = async (e) => { const [{ urteil, ANTWORT_FEHLT }, { spurJet
 const ZAHL = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, zehn: 10 };
 /** « Hose Größe 48 und Handschuhe, 2 Helme » → [{ menge, was }]. */
 export function sachenIm(text) {
-  return txt(text).replace(/\b(?:gr|größe|grösse|groesse)\.?\s*(?=\p{L}{0,4}\d|x{0,3}[sml]\b)/giu, "Größe ").split(/\s*(?:,|;|\bund\b|\bsowie\b)\s*/iu).map((s) => txt(s.replace(/^(?:die|den|das|der|neue[nrs]?|auch|noch|bitte)\s+/iu, ""))).filter(Boolean).map((s) => {
+  return txt(text).replace(/\s*,\s*(?:in\s+)?(?=(?:gr\.?|größe|grösse|groesse)\s*(?:\d|x{0,3}[sml](?!\p{L})))/giu, " ").replace(/\b(?:gr|größe|grösse|groesse)\.?\s*(?=\p{L}{0,4}\d|x{0,3}[sml]\b)/giu, "Größe ").split(/\s*(?:,|;|\bund\b|\bsowie\b)\s*/iu).map((s) => txt(s.replace(/^(?:die|den|das|der|neue[nrs]?|auch|noch|bitte)\s+/iu, ""))).filter(Boolean).map((s) => {
     const m = /^(\d{1,3}|\p{L}+)\s*(?:x|×|stück|stk\.?|paar)?\s+(.+)$/iu.exec(s), n = m ? (/^\d/u.test(m[1]) ? Number(m[1]) : ZAHL[klein(m[1])]) : null, was = txt((n ? m[2] : s).replace(/^(?:neue[nrs]?|paar)\s+/iu, "").replace(/(\p{L})\s+(\d{2})$/u, "$1 Größe $2")).replace(/Größe Größe/gu, "Größe"); return { menge: n || 1, was: was ? was[0].toUpperCase() + was.slice(1) : "" };
   }).filter((x) => x.was);
 }
@@ -138,7 +138,7 @@ export const papierTueren = () => ({
   [PAPIER_TUER.AUSGABE]: ausgabeSetzen, psaAusgabeZurueck: ausgabeZurueck, [PAPIER_TUER.BESTELLUNG]: bestellungSetzen, psaBestellungZurueck: bestellungZurueck,
 });
 
-const B = "^(?:bitte\\s+)?", PSA = "(?:schutzausrüstung|psa|arbeitskleidung|(?:warn|sicherheits|arbeits|schutz|winter|regen)?(?:westen?|jacken?|hosen?|schuhe?|stiefel|helme?|brillen?|handschuhe?|kleidung))(?![\\p{L}])";
+const B = "^(?:bitte\\s+)?", PSA = "(?:schutzausrüstung|psa|arbeitskleidung|(?:warn|sicherheits|arbeits|schutz|winter|regen)?(?:westen?|jacken?|hosen?|schuhe?|stiefel|helme?|brillen?|handschuhe?|kleidung)|gehörschutz|kniepolster|stirnlampen?)(?![\\p{L}])";
 const g = (id, titel, re, lesen, mehr = {}) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: null, schirme: ["dokumente", "psakleidung"], re: new RegExp(re, "iu"), lesen, ...mehr }), KEIN = /\b(?:aufgabe|baustelle|kunde|fahrzeug|unterkunft|projekt|schicht|frist|abweichung)\b/iu, ok = (s) => !KEIN.test(teilen(s).kopf);
 export const PAPIER_GESTEN = Object.freeze([
   g("nachweis_eintragen", "Nachweis eintragen", `${B}(?:trag|erfass|änder|aktualisier|verlänger|setz)\\S*\\b.*(?:nachweis|schein|ausweis|erlaubnis|\\bg\\s?\\d{2}\\b|bescheinigung|zeugnis|erste\\s+hilfe)\\b.*\\b(?:gültig|bis)\\b.*\\d|${B}trag\\S*\\s+bei\\s.*\\bden\\s+nachweis\\s.*\\sein$`, nachweisLesen, { passt: (s, welt, k) => ok(s) && !(k && k.drole === "fuhrpark" && /führerschein/iu.test(s)) }),
