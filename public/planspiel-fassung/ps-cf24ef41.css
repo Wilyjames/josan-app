@@ -4101,6 +4101,17 @@ html.dos #fenster:has(>.zf) .fkopf h2{white-space:normal;text-wrap:balance}   /*
 #tafelR .zp.mk{padding-bottom:28px}
 #rahmen #seite #tafelR#tafelR .tun.zp-fuss>:is(.haupt,.neben:first-child)::before{content:"";position:absolute;left:-1px;right:-1px;bottom:calc(100% + 1px);height:32px;background:linear-gradient(transparent,var(--p1));pointer-events:none}
 @media(max-width:950px){#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt)>.haupt::before{display:none}#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt)::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(transparent,var(--p1));pointer-events:none}}
+/* ==== Was in einem Motor eingestellt ist (regler-zurueck.js): gleich unter der Antwort, ein Druck nimmt es zurück ==== */
+#tafelR .rg-z{margin:14px 0 0;padding:4px 0 10px;border-block:1px solid var(--haar)}
+#tafelR .rg-k{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--txt3)}
+#tafelR .rg-z .anl{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}#tafelR .rg-z .anx{max-width:100%;text-align:left}
+@media(max-width:950px){#tafelR .rg-z :is(.anx,.mini){min-height:44px}
+/* am Telefon eine Zeile: die Einstellungen schiebt der Finger, „Zurücksetzen“ steht fest rechts, ein Strich darunter */
+#tafelR .rg-z{display:flex;align-items:center;gap:4px;padding:0 0 6px;border-block-start:0}#tafelR .rg-k{order:2;flex:none}
+#tafelR .rg-k>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#tafelR .rg-z .anl{order:1;position:relative;flex:1;min-width:0;flex-wrap:nowrap;margin:0;padding-right:24px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;--l:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - 24px),transparent)}
+#tafelR .rg-z .anl[data-links]{--l:24px}#tafelR .rg-z .anl::-webkit-scrollbar{display:none}#tafelR .rg-z .anx{flex:none;max-width:none;white-space:nowrap}}
+#tafelR .zp-neben.zp-warn{color:var(--gelb)}
 /* ==== Vom Ziel zum Plan (ziel-plan.js): drei Bilder, eins nach dem anderen. Nur Maße und Farben des Hauses. ==== */
 .zp{padding:20px var(--rand) var(--a4);display:block}
 .zp-kopf{min-height:28px;display:flex;align-items:center;color:var(--txt3);font-size:12.5px;line-height:18px}
