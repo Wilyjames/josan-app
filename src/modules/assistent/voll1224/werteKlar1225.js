@@ -61,7 +61,7 @@ export function ortKlar(s0, welt) {
   const s = ortZusammen(ortZusammen(s0, orteIm(welt)), maVon(welt).map((m) => txt(m && m.name).split(/\s+/u).slice(1).join(" ")).filter(Boolean));   // Z0 r16 : « sverre morgen tal » fragte nach morgen
   const orte = orteIm(welt); if (!orte.length || orteImSatz(s, welt).length) return s; const w = orte.map((o) => [o, o.split(/[\s\-/]+/u).filter(Boolean)]);
   for (const m of s.matchAll(/\p{L}[\p{L}\d]{2,}/gu)) {
-    const k = klein(m[0]), hat = w.filter(([, l]) => l.slice(1).some((x) => klein(x) === k)), davor = s.slice(0, m.index); if (/[\p{L}\d-]$/u.test(davor) || ALLERWELT.test(k) || /^-/u.test(s.slice(m.index + m[0].length))) continue;
+    const k = klein(m[0]), hat = w.filter(([, l]) => l.slice(1).some((x) => klein(x) === k)), davor = s.slice(0, m.index); if (/[\p{L}\d-]$/u.test(davor) || ALLERWELT.test(k) || /^(?:-|\s+(?:AG|GmbH|KG|SE|OHG|GbR|UG|eG)(?![\p{L}]))/u.test(s.slice(m.index + m[0].length))) continue;   // « für Muster AG » : der Kunde, nicht « Bahnhof Muster »
     if (hat.length === 1 && !w.some(([o, l]) => o !== hat[0][0] && l.some((x) => klein(x) === k)) && (/^\p{L}?[^aeiouäöü]+$/iu.test(k) || (k.length >= 6 ? /^\s*$|(?:^|\s)(?:im|am|beim|zum|vom|den|dem|der|auto|is|ist|isch|für|fürs|mängel|mangel|abweichungen)\s+$/iu : /(?:^|\s)(?:im|am|beim|zum|vom|den|dem|der|auto)\s+$/iu).test(davor))) return `${davor}${hat[0][0]}${s.slice(m.index + m[0].length)}`;
     const f = FLACH(k), nah = k.length >= 7 ? w.filter(([, l]) => l[0].length >= 7 && fast(f, FLACH(l[0]))) : []; if (nah.length === 1 && klein(nah[0][1][0]) !== k) return `${davor}${nah[0][1][0]}${s.slice(m.index + m[0].length)}`;
   }

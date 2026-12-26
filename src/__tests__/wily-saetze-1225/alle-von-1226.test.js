@@ -1,0 +1,17 @@
+// S1 26.12.2026 — « Alle aus A sollen am Freitag nach B » (alleVon1226.js) und « dass Anna morgen nicht kommt » (ausNebensatz1225.js). Alles erfunden.
+import { describe, expect, it } from "vitest"; import { alleVon } from "../../modules/assistent/alleVon1226.js"; import { ausNebensatz } from "../../modules/assistent/ausNebensatz1225.js";
+const LEUTE = ["Alba Testmann", "Cleo Musterfeld", "Ida Fantasius"].map((name, i) => ({ id: `m${i}`, name })), sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d)), z = (n) => ({ gemeldet: n, maId: LEUTE.find((m) => m.name === n).id, funktion: "SI", status: "bestaetigt" });
+const block = (ort, namen) => ({ titles: sieben(() => ort), days: sieben(() => ({ uhrzeit: "06:00-14:00" })), pers: namen.map((n) => ({ perDay: sieben((d) => (d === 4 ? z(n) : {})) })) });
+const weeks = [{ tag: "KW53", monday: "2026-12-28", blocks: [block("Musterstadt Gbf", ["Alba Testmann", "Cleo Musterfeld"]), block("Probeheim Strecke", ["Ida Fantasius"])] }], stammdaten = { mitarbeiter: LEUTE, kunden: [], baustellenAdr: { "Musterstadt Gbf": "x", "Probeheim Strecke": "y" } };
+const welt = { data: { weeks, stammdaten }, ma: { stamm: LEUTE, weeks } }, sag = (q, drole = "einsatzleiter") => alleVon(q, { welt, jetzt: new Date("2026-12-26T09:00:00Z"), drole, haeuser: ["Haus Linde", "Pension Probe"] });
+const ZWEI = "Verschiebe Alba Testmann am 01.01.2027 nach Probeheim Strecke. Dann verschiebe Cleo Musterfeld am 01.01.2027 nach Probeheim Strecke";
+describe("alle von dort nach da", () => {
+  for (const q of ["Alle aus Musterstadt Gbf sollen am Freitag nach Probeheim Strecke", "Setz das ganze Team von Musterstadt Gbf am Freitag nach Probeheim Strecke um", "Schick am Freitag alle von Musterstadt Gbf nach Probeheim Strecke", "Verschieb Alba und Cleo am Freitag nach Probeheim Strecke"]) it(q, () => expect(sag(q)).toBe(ZWEI));
+  it("niemand geplant : die Frage, keine Karte", () => expect(sag("Alle aus Musterstadt Gbf sollen am Dienstag nach Probeheim Strecke")).toBe("Wer arbeitet am 29.12.2026 in Musterstadt Gbf?"));
+  for (const q of ["Schreib allen in Musterstadt Gbf, dass sie am Freitag nach Probeheim Strecke sollen", "Sollen alle aus Musterstadt Gbf am Freitag nach Probeheim Strecke?", "Alle aus Musterstadt Gbf sollen nach Probeheim Strecke", "Alle aus Musterstadt Gbf sollen am Freitag pünktlich kommen"]) it(`nicht gemeint : ${q}`, () => expect(sag(q)).toBe(null));
+  it("wer den Plan nicht schreibt, bekommt keinen Planauftrag", () => expect(sag("Alle aus Musterstadt Gbf sollen am Freitag nach Probeheim Strecke", "lohn")).toBe(null));
+  it("Häuser", () => { expect(sag("Alle aus Haus Linde sollen ins Pension Probe", "unterkunft")).toBe("Zieh alle aus Haus Linde in Pension Probe um"); expect(sag("Räum das Haus Linde, alle am Montag in die Pension Probe", "unterkunft")).toBe("Zieh alle aus Haus Linde am Montag in Pension Probe um"); });
+});
+describe("dass …, mit einem Namen vorn", () => {
+  for (const [q, soll] of [["dass Anna krank ist", "Anna ist krank"], ["dass Anna morgen nicht kommt", "Anna kommt morgen nicht"], ["dass Anna Urlaub bekommen hat", "Anna hat Urlaub bekommen"], ["dass Sprinter 2 in der Werkstatt steht", "Sprinter 2 steht in der Werkstatt"], ["dass Anna Muster um 6 ankommt", "Anna Muster kommt um 6 an"], ["dass Anna und Ben am Montag mitfahren", "Anna und Ben fahren am Montag mit"]]) it(q, () => expect(ausNebensatz(q)).toBe(soll));
+});
