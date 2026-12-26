@@ -1,6 +1,6 @@
 // JOSAN HANDELN 12 (24.12.2026) — « Bereite die Nachricht mit dem Plan vor. » : après le « Ja », le plan part par l'envoi de la maison (planAnAlleSenden :
 // ses contrôles, sa Mitteilung, sa cloche), à ceux qui ne l'ont pas encore. Jamais par WhatsApp. Un envoi ne se reprend pas : la carte le dit avant.
-import { ohneKontoSatz } from "./kontoDa1225.js"; import { txt, kwIm, kwVon, nein, stand } from "../handelnBueroHilfe.js";
+import { ohneKontoSatz } from "./kontoDa1225.js"; import { txt, kwIm, kwVon, nein, orteImSatz, stand } from "../handelnBueroHilfe.js"; import { weekEinsaetze } from "../../../lib/woche.js";
 import { wocheFinden } from "../handelnEmpfaenger.js";
 import { eine, kurz } from "./geldHilfe.js";
 import { berlinTag, dayDate } from "../../../lib/dates.js";
@@ -23,19 +23,22 @@ export async function planLage(tag, nur = null) {
 }
 const spanne = (w) => { const f = (d) => berlinTag(d).split("-").reverse().join("."); return `KW ${kwVon(w)}, ${f(dayDate(w.monday, 0))} bis ${f(dayDate(w.monday, 6))}`; };
 
+/** « nur für Musterstadt » (S1 26.12) : wer in dieser Woche dort eingeplant ist. */
+const leuteDort = (w, orte) => { const l = new Map(); for (const e of weekEinsaetze(w)) { const b = ((w.blocks || [])[e.block] || {}).titles || []; if (txt(e.name) && orte.includes(txt(b[e.tag]))) l.set(txt(e.maId) || txt(e.name).toLowerCase(), { name: txt(e.name), maId: txt(e.maId) || null }); } return [...l.values()]; };
+const ohneOrt = (satz, orte) => { const w = new Set(orte.flatMap((x) => x.toLowerCase().split(/[\s/-]+/u))); return satz.split(/\s+/u).filter((x) => !w.has(x.toLowerCase().replace(/[.,!?]+$/u, ""))).join(" "); };
 async function planLesen(o) {
-  const p = eine(o.satz, o); if (p.halt) return p; const lesen = o.lesen.planLage || planLage; const weeks = ((o.welt && o.welt.data) || {}).weeks; if (!Array.isArray(weeks)) return { halt: NICHT };
+  const orte = orteImSatz(o.satz, o.welt), p = eine(orte.length ? ohneOrt(o.satz, orte) : o.satz, o); if (p.halt) return p; const nurDort = (x) => (p.person || !orte.length ? p.person : { viele: leuteDort(x, orte) }); const lesen = o.lesen.planLage || planLage; const weeks = ((o.welt && o.welt.data) || {}).weeks; if (!Array.isArray(weeks)) return { halt: NICHT };
   const kw = kwIm(o.satz); const naechste = /\b(?:nächste[rn]?|kommende[rn]?)\s+woche\b/iu.test(o.satz); const fest = kw != null || naechste || /\bdiese[rn]?\s+woche\b/iu.test(o.satz);
   const kand = (fest ? [wocheFinden(o.welt, kw != null ? { kw } : { naechsteWoche: naechste }, o.jetzt)] : [wocheFinden(o.welt, {}, o.jetzt), wocheFinden(o.welt, { naechsteWoche: true }, o.jetzt)]).filter(Boolean);
   if (!kand.length) return { halt: "Diese Woche ist nicht im Plan. Zum Beispiel: Schick den Plan für nächste Woche" };
-  let w = null; let l = null; for (const x of kand) { const y = await lesen(x.tag, p.person); if (!y) return { halt: NICHT }; if (!l || (!l.lage.zuSenden.length && y.lage.zuSenden.length)) { w = x; l = y; } if (l.lage.zuSenden.length) break; }
+  let w = null; let l = null; for (const x of kand) { const y = await lesen(x.tag, nurDort(x)); if (!y) return { halt: NICHT }; if (!l || (!l.lage.zuSenden.length && y.lage.zuSenden.length)) { w = x; l = y; } if (l.lage.zuSenden.length) break; }
   if (berlinTag(dayDate(w.monday, 6)) < berlinTag(o.jetzt)) return { halt: "Diese Woche ist schon vorbei. Es wird nichts gesendet." };
   const namen = l.lage.zuSenden; const ohne = l.lage.alle.filter((n) => !l.lage.mitFiche.includes(n)); const neu = namen.filter((n) => l.lage.veraltet.includes(n));
-  const zeilen = [["Woche", spanne(w)], [namen.length === 1 ? "An" : `An (${namen.length})`, namen.length ? kurz(namen, 15) : "niemand"], ...(neu.length ? [["Davon geändert seit dem letzten Senden", kurz(neu, 15)]] : [])];
+  const zeilen = [["Woche", spanne(w)], ...(orte.length && !p.person ? [["Nur für", orte.join(", ")]] : []), [namen.length === 1 ? "An" : `An (${namen.length})`, namen.length ? kurz(namen, 15) : "niemand"], ...(neu.length ? [["Davon geändert seit dem letzten Senden", kurz(neu, 15)]] : [])];
   const offen = [...(ohne.length ? [`Bekommt nichts, weil keine Person in der App dazu gehört: ${ohne.join(", ")}`] : []), ...(l.abwesend.length ? [`Bekommt nichts, weil abwesend oder abgelehnt: ${l.abwesend.join(", ")}`] : [])];
-  if (!namen.length) return { halt: p.person && !l.lage.alle.length && !l.abwesend.length ? `${p.person.name} ist in dieser Woche nicht eingeplant.` : l.lage.mitFiche.length ? "Alle haben ihren Plan schon. Es wird nichts gesendet." : "In dieser Woche bekommt niemand einen Plan.", zeilen, offen };
+  if (!namen.length) return { halt: p.person && !l.lage.alle.length && !l.abwesend.length ? `${p.person.name} ist in dieser Woche nicht eingeplant.` : l.lage.mitFiche.length ? "Alle haben ihren Plan schon. Es wird nichts gesendet." : orte.length && !p.person ? `In dieser Woche ist auf ${orte.join(", ")} niemand eingeplant.` : "In dieser Woche bekommt niemand einen Plan.", zeilen, offen };
   return { zeilen, offen: [...offen, ...[await ohneKontoSatz(namen, o.welt, o.lesen && o.lesen.konto)].filter(Boolean), "Der Plan geht als Mitteilung in die App, nicht über WhatsApp. Eine gesendete Nachricht lässt sich nicht zurücknehmen."],
-    schritt: { porte: PLAN_TUER.SENDEN, args: { weekTag: w.tag, wi: weeks.indexOf(w), nur: p.person, namen, stempel: l.stempel }, text: `Den Plan an ${namen.length === 1 ? namen[0] : `${namen.length} Personen`} senden` } };
+    schritt: { porte: PLAN_TUER.SENDEN, args: { weekTag: w.tag, wi: weeks.indexOf(w), nur: nurDort(w), namen, stempel: l.stempel }, text: `Den Plan an ${namen.length === 1 ? namen[0] : `${namen.length} Personen`} senden` } };
 }
 export const PLAN_GESTEN = Object.freeze([{ id: "plan-senden", titel: "Plan senden", auftrag: "nachricht-senden", ansichten: ["plan", "wa"], recht: ["plan"], re: RE, passt: (s) => !/\b(?:frage?|urlaubsplan|pdf|excel)\b/iu.test(s), lesen: planLesen }]);
 

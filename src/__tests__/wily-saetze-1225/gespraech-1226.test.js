@@ -109,7 +109,7 @@ describe("ein Stück, während die Karte wartet : nie bleibt der alte Auftrag st
     ["Erinner mich morgen an den Anruf bei Kunde Eins", "Erinnere mich am 27.12.2026 um 9 Uhr an: Anruf bei Kunde Eins", "nein, besser zehn", "Erinnere mich am 27.12.2026 um zehn Uhr an: Anruf bei Kunde Eins"],
     ["Gib Enno 4 Warnleuchten mit", "Gib Enno Sandmark 4 Warnleuchten für Musterstadt Gbf aus", "ach, gib ihm lieber 6", "Gib Enno Sandmark 6 Warnleuchten für Musterstadt Gbf aus"],
     ["Erfasse eine Abweichung in Musterstadt Gbf: Absperrung umgefallen", "", "Schwere hoch", "Erfasse eine Abweichung in Musterstadt Gbf: Absperrung umgefallen, Schwere hoch"],
-    ["Leg Tom Beispielmann als neuen Mitarbeiter an", "", "er fängt am 1. Februar an", "Lege einen neuen Mitarbeiter an: Tom Beispielmann, Eintritt 01.02."],
+    ["Leg Tom Beispielmann als neuen Mitarbeiter an", "", "er fängt am 1. Februar an", "Lege einen neuen Mitarbeiter an: Tom Beispielmann, Eintritt 01.02.2027"],
   ]) it(`${text} → ${q}`, () => { const { r, k } = F1(text, buero, q); expect(r.satz).toBe(neu); expect(r.statt).toBe(k); });
   it("zwei Mengen : Wily rät nicht und sagt es", () => expect(F1("Gib 5 Absperrgitter und 3 Lampen nach Testdorf BÜ", "", "vier").r.f.saetze[0].text).toMatch(/noch unverändert/));
   it("eine Frage oder ein ganzer Auftrag ist kein Stück", () => { expect(F1("Nimm Arvid am Donnerstag raus", "", "wer kann dafür rein").r).toBe(null); });

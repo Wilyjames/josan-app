@@ -94,6 +94,7 @@ export const TAFEL = Object.freeze([
   ["funktion_aendern", T.EIN, W("funktion"), { wenn: (w) => w.funktion }, "Trag die Funktion {funktion} bei {wer} ein"],
   // Material : erst wohin, dann woher
   ["mm_transfer", W("verleg\\p{L}*|bring\\p{L}*|umlager\\p{L}*|schaff\\p{L}*|von"), W("nach|rüber"), { wenn: (w) => w.ort2 && w.n && w.ding }, "Verleg {n} {ding} von {ort} nach {ort2}"],
+  ["ausgabe_geben", W("schick\\p{L}*|bring\\p{L}*|liefer\\p{L}*|fahr\\p{L}*"), W("nach|zu[rm]?|auf|an"), { nie: W("zurück|bedarf|nicht|aufgabe|nachricht|leute|mann|liste|lager"), wenn: (w, d) => w.ding && d === "material" && w.ort && !w.ort2 && !w.wer && w.n }, "Gib {n} {ding} an {ort} aus"],
   ["mt_bestellen", W("bestell\\p{L}*|nachbestell\\p{L}*|order\\p{L}*|kauf\\p{L}*"), W("\\p{L}{4,}"), { nie: W("bestellungen|essen|zimmer|noch\\s+offen|größe|gr|xs|s|m|l|xl|xxl"), wenn: (w) => w.ding && !w.wer }, "Bestell {n} {ding}"],
   ["mt_zurueck", T.HOL, W("\\p{L}{4,}"), { wenn: (w, d) => w.ding && d === "material" && !w.wagen }, "Hol {n} {ding} von {wer} zurück"],
   ["ausgabe_geben", T.GIB, W("\\p{L}{4,}"), { nie: W("bedarf|nicht|kein\\p{L}*|frei|wagen|auto|euro|vorschuss|aufgabe|stunden|minuten|bescheid|nachricht|leute|mann|schichten|lieferschein\\p{L}*|liste|pdf|rechnung"), wenn: (w, d) => w.ding && d === "material" && !w.wagen && !w.min }, "Gib {n} {ding} an {wer} aus", "Gib {n} {ding} an {ort} aus"],
