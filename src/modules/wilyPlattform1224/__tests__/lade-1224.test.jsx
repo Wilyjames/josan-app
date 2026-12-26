@@ -53,11 +53,11 @@ describe("② les phrases", () => {
 });
 
 describe("③ le meilleur plan", () => {
-  const wert = { roh: { V: {}, stand: { weeks: [WOCHE] } }, karte: { art: "besser", uebernehmbar: true, zahl: "+22,5", einheit: "Stunden mehr besetzt", satz: "Zwei springen ein.", danach: "7,5 Stunden bleiben offen.", liste: "", sicht: {}, schritte: [{ id: "1", wann: "Fr 25. Dez.", was: "Enno Sandmark springt ein", wo: "Testdorf BÜ", gut: false }, { id: "geprueft", wann: "Geprüft", was: "Ruhezeit", wo: "", gut: true }] } };
+  const wert = { roh: { V: {}, stand: { weeks: [WOCHE] } }, karte: { art: "besser", uebernehmbar: true, zahl: "+22,5", einheit: "Stunden mehr möglich", satz: "Zwei springen ein.", danach: "7,5 Stunden bleiben offen.", liste: "", sicht: {}, schritte: [{ id: "1", wann: "Fr 25. Dez.", was: "Enno Sandmark springt ein", wo: "Testdorf BÜ", gut: false }, { id: "geprueft", wann: "Geprüft", was: "Ruhezeit", wo: "", gut: true }] } };
   const opt = { kontext: PLAN, profil: "einsatzleiter", jetzt: JETZT };
   it("sur sa semaine, avec le droit", () => {
-    expect(planBild(wert, opt)).toMatchObject({ titel: "So sind 22,5 Stunden mehr besetzt.", rest: "7,5 Stunden bleiben offen.", fakten: [["Enno Sandmark springt ein", "Fr 25. Dez. · Testdorf BÜ"], ["Geprüft", "Ruhezeit"]] });
-    expect(planBild({ ...wert, karte: { ...wert.karte, zahl: "+1", einheit: "Stunde mehr besetzt" } }, opt).titel).toBe("So ist 1 Stunde mehr besetzt.");
+    expect(planBild(wert, opt)).toMatchObject({ titel: "So wären 22,5 Stunden mehr besetzt.", rest: "7,5 Stunden bleiben offen.", fakten: [["Enno Sandmark springt ein", "Fr 25. Dez. · Testdorf BÜ"], ["Geprüft", "Ruhezeit"]] });
+    expect(planBild({ ...wert, karte: { ...wert.karte, zahl: "+1", einheit: "Stunde mehr möglich" } }, opt).titel).toBe("So wäre 1 Stunde mehr besetzt.");
   });
   it("ailleurs, une autre semaine, sans le droit, rien à prendre : rien", () => {
     expect(planBild(wert, { ...opt, kontext: tiroirKontext({ schirm: "Lage", woche: weekLabel(WOCHE) }) })).toBe(null);
