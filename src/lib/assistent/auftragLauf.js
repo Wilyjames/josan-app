@@ -188,6 +188,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
   try {
   for (const s0 of schritte) {
     const s = s0 && typeof s0 === "object" ? s0 : {};   // F19 : une étape illisible échoue en le disant, elle ne lève pas (la ligne resterait « offen »)
+    if (typeof opt.fortschritt === "function" && schritte.length > 2) { try { opt.fortschritt({ fertig: bericht.length, alle: schritte.length }); } catch { /* der Zähler hält nichts auf */ } }   // S1 26.12 : die Karte zählt mit
     if (gefallen) {
       bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.NICHT_VERSUCHT, refus: LAUF_REFUS.nicht_versucht });
       continue;

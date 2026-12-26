@@ -2,6 +2,7 @@
 export const GELD_WIDERRUF = Object.freeze({
   personAufnehmen: { porte: "personAufnehmenZurueck", text: "Die neue Person wieder entfernen" },
   stundensatzSetzen: { porte: "stundensatzZurueck", text: "Den Stundensatz zurücknehmen" },
+  stundensaetzeSetzen: { porte: "stundensaetzeZurueck", text: "Diese Stundensätze zurücknehmen" },
   tankbelegZuordnen: { porte: "tankbelegZurueck", text: "Die Zuordnung des Belegs aufheben" },
   einbehaltungVorschlagen: { porte: "einbehaltungZurueck", text: "Den Vorschlag zur Einbehaltung zurücknehmen" },
   kostenZuordnen: { porte: "kostenZurueck", text: "Die Zuordnung der Kosten zurücknehmen" },

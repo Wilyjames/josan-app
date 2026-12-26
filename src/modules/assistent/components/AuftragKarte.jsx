@@ -79,7 +79,7 @@ const ohneNein = (b) => kontoHandelnAn() && !!b.blockiert && !(b.wahl || []).len
 const nurAngabe = (l) => (l || []).length > 0 && l.every((f) => ["person", "zeit", "ort", "verb", "wache_text"].includes(f));
 
 export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stand = "offen", busy = false,
-  onJa = null, onNein = null, onWahl = null, onZurueck = null, gegen = null, onGegen = null, leicht = false, klar = false }) {
+  onJa = null, onNein = null, onWahl = null, onZurueck = null, gegen = null, onGegen = null, leicht = false, klar = false, fort = null }) {
   const tt = leicht ? leichtTt : klar ? klarTt : ttRoh, [gedrueckt, setGedrueckt] = useState(false);   // A1 26.12 : nach dem « Ja » sagt die Karte sofort, dass sie arbeitet ; « ausgeführt » erst, wenn geschrieben ist
   const ja = () => { setGedrueckt(true); Promise.resolve(onJa()).then(() => setGedrueckt(false), () => setGedrueckt(false)); };
   if (!befehl) return null;
@@ -127,7 +127,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
                 : null}
             </div>
           ) : null}
-          {stand === "offen" && busy && gedrueckt ? <p className="ja-hinweis" role="status" data-anker="assistent.befehl.arbeitet">{tt("Wily führt es gerade aus …")}</p> : null}
+          {stand === "offen" && busy && gedrueckt ? <p className="ja-hinweis" role="status" data-anker="assistent.befehl.arbeitet">{tt("Wily führt es gerade aus …")}{fort && fort.fertig ? ` ${fort.fertig} / ${fort.alle}` : ""}</p> : null}
           {stand === "nein" ? <p className="ja-stumm" data-anker="assistent.befehl.verworfen">{tt("Nicht ausgeführt: du hast Nein gesagt.")}</p> : null}
         </>
       )}

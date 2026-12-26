@@ -4,7 +4,7 @@ import { gruppeIm, jeder } from "./alleJe1226.js"; import { txt, maVon, sdVon, n
 import { eine, euro, betragIm, monatWort, monatText, tagVoll, tagWort, kurz, wer } from "./geldHilfe.js";
 import { berlinTag } from "../../../lib/dates.js"; import { alleLesen, fuerAlle, fuerAlleOhne } from "./satzAlle1226.js";
 
-export const LOHN_TUER = Object.freeze({ SATZ: "stundensatzSetzen" });
+export const LOHN_TUER = Object.freeze({ SATZ: "stundensatzSetzen", VIELE: "stundensaetzeSetzen" });
 const BSP = "Zum Beispiel: Trag bei Max Muster 17,50 € Stundensatz ein ab Januar";
 const RE = /^(?:bitte\s+)?(?:trag|trage|setz|setze|erfass|erfasse|ändere?|erhöhe?|leg|lege|gib)\b(?=.*(?:stundens[aä]tz|stundenl[oö]hn|grundlohn|\d\s*(?:€|euro\b)))/iu;
 const LOHNWORT = /stundens[aä]tz|stundenl[oö]hn|grundlohn|(?:pro|je|die)\s+stunde/iu;
@@ -28,7 +28,7 @@ async function saetze() {
 const NICHT = "Die Stundensätze sind nicht gelesen. Es wird nichts eingetragen.";
 /** Le mois fermé que ce taux toucherait : la même règle que la porte (`konditionGeschlossenerMonat`). Une lecture tombée ne refuse rien ici, la porte juge après le « Ja ». */
 async function monatZu(q, maId, wert, ab) {
-  const A = await stand("state:monatsabschluss", {}); if (!A || typeof A !== "object" || A.gefallen) return null; const [{ geschlosseneMonate }, { konditionGeschlossenerMonat }] = await Promise.all([import("../../abschluss/logic.js"), import("../../lohn/konditionen.js")]);
+  const A = await (q.abschluss ||= stand("state:monatsabschluss", {})); if (!A || typeof A !== "object" || A.gefallen) return null; const [{ geschlosseneMonate }, { konditionGeschlossenerMonat }] = await Promise.all([import("../../abschluss/logic.js"), import("../../lohn/konditionen.js")]);
   const zu = geschlosseneMonate(A), monat = konditionGeschlossenerMonat(q.k, { art: "grundlohn", mitarbeiterId: maId, wert, gueltigAb: ab }, zu); return monat ? { monat, letzter: zu.at(-1) } : null;
 }
 const fingerabdruck = (s, version) => JSON.stringify([s.satz ?? null, version ? [version.id, version.wert, version.gesetztAm] : null]);
@@ -44,7 +44,7 @@ const satzMehrere = jeder((o) => satzLesen(o), { lesen: { saetze: () => saetze()
 async function satzLesen(o) {
   const { darfLohnsaetzePflegen } = await import("../../../lib/lohnsaetze.js"); if (!darfLohnsaetzePflegen(o.kontext.drole)) return { halt: "Stundensätze trägt nur ein, wer die Löhne pflegt. Dein Profil darf das nicht." };
   const q = await (o.lesen.saetze ? o.lesen.saetze() : saetze()); if (!q) return { halt: NICHT }; const heute = berlinTag(o.jetzt);
-  if (!o.fest && (fuerAlleOhne(o.satz) || (fuerAlle(o.satz) && betragIm(o.satz)))) return alleLesen(o, q, { heute, ab: abTag(o.satz, o.jetzt), lage, monatZu, tuer: LOHN_TUER.SATZ });   // S1 26.12 : « für alle ohne Stundensatz 15 €, außer Hanno » (satzAlle1226.js)
+  if (!o.fest && (fuerAlleOhne(o.satz) || (fuerAlle(o.satz) && betragIm(o.satz)))) return alleLesen(o, q, { heute, ab: abTag(o.satz, o.jetzt), lage, monatZu, tuer: LOHN_TUER.VIELE });   // S1 26.12 : « für alle ohne Stundensatz 15 €, außer Hanno » (satzAlle1226.js)
   const p = o.fest ? { person: { maId: o.fest.maId, name: o.fest.name } } : eine(o.satz, o); if (p.halt) return p; let wert = o.fest ? o.fest.wert : betragIm(o.satz); const ab = o.fest ? o.fest.ab : abTag(o.satz, o.jetzt);   // fest : Person, Betrag und Beginn sind gewählt, nicht gesagt (Zwilling, u-lohn-schritte-tueren.js)
   if (!p.person) {
     const { stundensatzAm } = await import("../../lohn/stundensatz.js"); const da = maVon(o.welt).filter((m) => m && txt(m.name) && !m.deletedAt); const ohne = da.filter((m) => stundensatzAm(q.sd, m.id, "std", heute, q.k).satz == null); const fix = ohne.filter((m) => (q.buero[m.id] || {}).modus === "fix"); const l = ohne.filter((m) => !fix.includes(m)).map((m) => txt(m.name));
@@ -76,6 +76,21 @@ export const lohnTueren = () => ({
     if (g.stempel !== stempel) return nein("geaendert", "Der Stundensatz wurde inzwischen geändert. Es wird nichts überschrieben.");
     const r = await (await repo()).konditionenSetzen({ kondition: { art: "grundlohn", mitarbeiterId: maId, wert, gueltigAb: ab }, akteur: von, drole: profil });
     return { ok: true, neu: true, id: r.id, gesetztAm: r.gesetztAm, ersetzt: alt ? alt.wert : null };
+  },
+  // S1 26.12 : « Erhöh alle Stundensätze um 1 Euro ». Jede Person wird geprüft wie allein ; geschrieben wird einmal, für alle oder für niemand.
+  [LOHN_TUER.VIELE]: async ({ liste, ab, profil, von } = {}) => {
+    const q = await saetze(), L = Array.isArray(liste) ? liste : []; if (!q || !sdVon({ data: { stammdaten: q.sd } })) return nein("nicht_gelesen", NICHT); if (!L.length) return nein("leer", "Hier ändert sich bei niemandem etwas.");
+    const weg = L.filter((e) => !q.sd.mitarbeiter.some((m) => m && m.id === e.maId) && !(q.sd.austritte || {})[e.maId]); if (weg.length) return nein("weg", `Nicht mehr da: ${weg.map((e) => e.name).join(", ")}. Es ist nichts geändert.`);
+    const alt = new Map(), anders = []; for (const e of L) { const g = await lage(q, e.maId, ab), a = g.v && g.v.gueltigAb === ab ? g.v : null; alt.set(e.maId, a ? a.wert : null); if (g.stempel !== e.stempel && !(a && a.wert === e.wert)) anders.push(e.name); }
+    if (anders.length) return nein("geaendert", `Inzwischen geändert: ${anders.join(", ")}. Es ist bei niemandem etwas geändert.`);
+    const r = await (await repo()).konditionenSetzen({ viele: L.map((e) => ({ art: "grundlohn", mitarbeiterId: e.maId, wert: e.wert, gueltigAb: ab })), akteur: von, drole: profil }), neu = r.filter((x) => x.neu);
+    return { ok: true, neu: neu.length, ...(neu.length ? {} : { hinweis: "Diese Stundensätze sind schon eingetragen." }), zeilen: neu.map(({ rec }) => ({ maId: rec.mitarbeiterId, id: rec.id, wert: rec.wert, gesetztAm: rec.gesetztAm, ersetzt: alt.get(rec.mitarbeiterId) ?? null })) };
+  },
+  stundensaetzeZurueck: async ({ ab, profil, ergebnis, von } = {}) => {
+    const L = (ergebnis && ergebnis.zeilen) || []; if (!L.length) return nein("nichts", "Hier ist nichts zurückzunehmen: die Stundensätze standen schon da."); const l = await stand("state:lohnkonditionen", []); if (!Array.isArray(l)) return nein("nicht_gelesen", NICHT);
+    if (L.some((e) => { const x = l.find((k) => k && k.id === e.id && !k.zurueckgenommen); return !x || x.gesetztAm !== e.gesetztAm || x.wert !== e.wert; })) return nein("geaendert", "Ein Stundensatz wurde inzwischen geändert. Es wird nichts überschrieben.");
+    const r = await repo(), wieder = L.filter((e) => e.ersetzt != null), ganz = L.filter((e) => e.ersetzt == null); if (ganz.length) await r.konditionenZuruecknehmen({ ids: ganz.map((e) => e.id), grund: RUECKNAHME, akteur: von, drole: profil });
+    if (wieder.length) await r.konditionenSetzen({ viele: wieder.map((e) => ({ art: "grundlohn", mitarbeiterId: e.maId, wert: e.ersetzt, gueltigAb: ab })), akteur: von, drole: profil }); return { ok: true };
   },
   stundensatzZurueck: async ({ maId, wert, ab, profil, ergebnis, von } = {}) => {
     if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: der Stundensatz stand schon da."); const l = await stand("state:lohnkonditionen", []); if (!Array.isArray(l)) return nein("nicht_gelesen", NICHT);

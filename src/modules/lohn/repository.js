@@ -480,6 +480,37 @@ export const istLohnfreigabeMonatZu = (e) => { for (let x = e, i = 0; x && i < 4
     : null;
 };
 
+/** S1 26.12 (Auftrag von COORD) — DER STUNDENSATZ FÜR VIELE IN EINEM SCHREIBEN. 18 Personen waren 18-mal lesen, schreiben und läuten, 7,7 Sekunden.
+ *  Dieselben Prüfungen je Person wie `konditionenSetzen`, dieselbe Zeile, dieselbe Spur ; aber einmal gelesen und einmal geschrieben : alle oder niemand.
+ *  Spur und Glocke gehen danach im Hintergrund, in derselben Reihenfolge (wie `buero`). → je Person { rec, alt, neu }. */
+async function konditionenVieleSetzen(liste, { akteur, zeile, nachher }) {
+  const neue = liste.map((k) => { const fehler = konditionFehler(k); if (fehler) throw new Error(tt(fehler)); return normKondition(k); });
+  for (const m of new Set(neue.map((k) => konditionMonat(k.gueltigAb)))) { const zu = await monatZu(m); if (zu) throw new Error(zu); }
+  const geschlossen = geschlosseneMonate(await abschlussRepository.list()); let alle = await _lohnRepositoryRoh.konditionen(); const erg = [];
+  for (const neu of neue) {
+    const m = konditionGeschlossenerMonat(alle, neu, geschlossen); if (m) throw new Error(tt(KONDITION_AENDERT_GESCHLOSSENEN_MONAT).replace("{monat}", m));
+    const alt = konditionAm(alle, konditionSchluessel(neu), neu.gueltigAb); if (alt && alt.gueltigAb === neu.gueltigAb && alt.wert === neu.wert) { erg.push({ rec: alt, alt, neu: false }); continue; }
+    const z = zeile(alle, neu, akteur); alle = z.liste; erg.push({ rec: z.rec, alt, neu: true });
+  }
+  if (erg.some((e) => e.neu)) { await sSet(LOHN_KONDITIONEN_KEY, alle); try { konditionenAnwenden(alle); } catch { /* hors app */ } konditionenInvalidiere(); (async () => { for (const e of erg.filter((x) => x.neu)) await nachher(e); })().catch((e) => console.warn("[lohn-viele]", e)); }
+  return erg;
+}
+/** Die neue Zeile und die Liste danach : dieselbe Adresse (Serie + Tag) wird ersetzt, eine zurückgenommene bleibt im Buch. */
+const konditionZeileNeu = (alle, neu, akteur) => {
+  const rec = { ...neu, id: neu.id, gesetztVon: akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || tt("Lohnbuchhaltung"), gesetztAm: new Date().toISOString() };
+  return { rec, liste: [...alle.filter((k) => k && (k.id !== rec.id || k.zurueckgenommen)).map((k) => (k.id === rec.id ? { ...k, id: `${k.id}~zurueck~${clean(k.zurueckgenommen.am)}` } : k)), rec] };
+};
+/** Spur und Glocke einer gesetzten Kondition ; die Spur nach der Tat, die Glocke mit Alt und Neu. */
+const konditionNachher = async ({ rec, alt }) => {
+  const schluessel = konditionSchluessel(rec);
+  try {
+    await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_gesetzt", akteur: rec.gesetztVon, ref: { kondition: schluessel, gueltigAb: rec.gueltigAb },
+      vorher: alt ? konditionZeile(alt) : null, nachher: konditionZeile(rec),
+      details: { mitarbeiterId: rec.mitarbeiterId, art: rec.art, funktion: rec.schluessel || null, wert: rec.wert, gueltigAb: rec.gueltigAb } });
+  } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+  for (const wer of ["chefin", "lohn"]) await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_kondition", prioritaet: "wichtig", id: `lohn-kondition:${wer}:${schluessel}:${rec.gueltigAb}`, titel: tt("Kondition geändert"), text: `${alt ? konditionZeile(alt) : tt("Regel fehlt")} → ${konditionZeile(rec)}`, ziel: { view: "loehne" } });
+};
+
 const _lohnRepositoryRoh = {
   async konfig() { return anwenden(await kv.konfig()); },
 
@@ -875,8 +906,9 @@ const _lohnRepositoryRoh = {
     return liste;
   },
 
-  async konditionenSetzen({ kondition, akteur, drole = null, buero = false } = {}) {
+  async konditionenSetzen({ kondition, viele = null, akteur, drole = null, buero = false } = {}) {
     if (!darfLohnsaetzePflegen(drole)) throw new Error(konditionRechtText());
+    if (Array.isArray(viele)) return konditionenVieleSetzen(viele, { akteur, zeile: konditionZeileNeu, nachher: konditionNachher });   // S1 26.12 : viele Personen, ein Schreiben
     // ① le refus dit POURQUOI, et il le dit avec les mots de l'écran : une
     //    seule autorité (`konditionFehler`) pour le title du bouton et pour
     //    ce throw — les deux ne peuvent plus se contredire.
@@ -948,8 +980,19 @@ const _lohnRepositoryRoh = {
   /** LE CHEMIN DE RETOUR. Une version posée par erreur se REPREND : elle
    *  reste au magasin, marquée, avec son motif et son auteur, et cesse de
    *  payer. On n'efface pas une ligne d'argent (doctrine n°430). */
-  async konditionenZuruecknehmen({ id, grund, akteur, drole = null } = {}) {
+  async konditionenZuruecknehmen({ id, ids = null, grund, akteur, drole = null } = {}) {
     if (!darfLohnsaetzePflegen(drole)) throw new Error(konditionRechtText());
+    if (Array.isArray(ids)) {   // S1 26.12 : viele zurück, ein Schreiben, alle oder niemand
+      if (!clean(grund)) throw new Error(tt("Grund ist Pflicht")); const liste = await _lohnRepositoryRoh.konditionen(), weg = ids.map((x) => liste.find((k) => k && clean(k.id) === clean(x)) || null);
+      if (weg.some((k) => !k)) throw new Error(tt("Diese Kondition gibt es nicht")); if (weg.some((k) => k.zurueckgenommen)) throw new Error(tt("Diese Kondition ist bereits zurückgenommen"));
+      for (const m of new Set(weg.map((k) => konditionMonat(k.gueltigAb)))) { const zuM = await monatZu(m); if (zuM) throw new Error(zuM); } const geschlossen = geschlosseneMonate(await abschlussRepository.list());
+      for (const k of weg) { const m = konditionGeschlossenerMonat(liste, k, geschlossen); if (m) throw new Error(tt(RUECKNAHME_AENDERT_GESCHLOSSENEN_MONAT).replace("{monat}", m)); }
+      const werViele = akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || tt("Lohnbuchhaltung"), am = new Date().toISOString(), W = new Set(weg.map((k) => clean(k.id))), danach = liste.map((k) => (k && W.has(clean(k.id)) ? { ...k, zurueckgenommen: { am, von: werViele, grund: clean(grund) } } : k));
+      await sSet(LOHN_KONDITIONEN_KEY, danach); try { konditionenAnwenden(danach); } catch { /* hors app */ } konditionenInvalidiere();
+      (async () => { for (const k of weg) { try { await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_zurueckgenommen", akteur: werViele, ref: { kondition: konditionSchluessel(k), gueltigAb: k.gueltigAb }, vorher: konditionZeile(k), nachher: null, grund: clean(grund), details: { mitarbeiterId: k.mitarbeiterId, art: k.art, funktion: k.schluessel || null, wert: k.wert, gueltigAb: k.gueltigAb } }); } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+        for (const an of ["chefin", "lohn"]) await freigabeMelde({ an: "dispo:" + an, typ: "lohn_kondition", prioritaet: "wichtig", id: `lohn-kondition-zurueck:${an}:${clean(k.id)}`, titel: tt("Kondition zurückgenommen"), text: `${konditionZeile(k)} — ${clean(grund)}`, ziel: { view: "loehne" } }); } })().catch((e) => console.warn("[lohn-viele]", e));
+      return danach.filter((k) => k && W.has(clean(k.id)));
+    }
     if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
     const alle = await _lohnRepositoryRoh.konditionen();
     const alt = alle.find((k) => k && clean(k.id) === clean(id)) || null;
