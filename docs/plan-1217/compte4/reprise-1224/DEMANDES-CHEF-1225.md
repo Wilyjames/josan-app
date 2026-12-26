@@ -182,3 +182,10 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - 05:08 : 20261226010400 (40001 → PT409, deux fonctions) posée test + production. L'app qui lit PT409 : MA-TELEFON 55bf347a302, à réunir au 64/65.
 - **Train 63** : au test maintenant (tête e1918d10de4).
 - lohnkosten-rechnen : quatre 546 en production à minuit, 500 en boucle au test : chez FONCTIONS-1. 20261226010500 réservée.
+- 05:26 : **train 63 EN PRODUCTION** (a6ad545f648) : page LOTS-VILLE d15356eb101, app téléphone 48e95617734. 254 écrans, 0 faute.
+- 05:11 : 20261226010100 (Sakra-Kanal) posée test + production ; clé `ln:sakra_schreibt_1226` après la pose du 63b.
+- 05:26 : 20261226010500 + lohnkosten-rechnen (FONCTIONS-1 e4243d5c62c) test + production : le mois bloqué du test s'est calculé, production sans mois manquant. À lire cette nuit à 00:00 : aucun 546.
+- **Train 63b** en essais : MA-TELEFON 57bf16b07ba, FONCTIONS-1, JUMEAU-2 59026bb8d57 (clé `durchfuehrung:absage_bleibt_1226`), SMART-4 7715d8abb70. Branche c4/zug63b-stand-0530.
+- LOHN, mesuré en production (nombres) : zugesagt sans Feststellung ni Ist-Zeit : oct. 235/495, nov. 104/461, déc. 379/398. Chez JUMEAU-2. À faire par la Verwaltung avant la paie de décembre.
+- Wily, phrases vraiment neuves : direction 36/80 (45 %), lecteur 100/208 (48 %), argent et Nachweise 59/70 (84 %) après réparation. Les 69 % d'avant étaient faux.
+- 20261226010600 réservée à MA-TELEFON (Träger choisi dans les conversations).
