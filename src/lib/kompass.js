@@ -108,7 +108,6 @@ export const ABSCHLUSS_BEDINGUNG = Object.freeze({
   pflicht_vor_einsatz: "Die anwendbare Pflicht ist für den gesamten Bedarfszeitraum gedeckt.",
   ln_korrektur_angefordert: "Der Leistungsnachweis-Manager hat über die Korrekturanforderung entschieden.",
   nachweis_laeuft_ab: "Die Erneuerung ist dokumentiert und deckt die geplanten Schichten.",
-  nk_massnahme_fehlt: "Eine Maßnahme mit Frist und verantwortlicher Person ist festgelegt.",
   nk_wirksamkeit_offen: "Die Wirksamkeit der gemeldeten Korrektur ist geprüft und festgehalten.",
   nk_frist_ueberschritten: "Die Durchführung der Maßnahme ist gemeldet, oder eine neue Frist ist mit Grund vereinbart.",
   // 01.10.2026 · K3 : une tâche acceptée ne vaut pas résolution ; la veille
@@ -185,7 +184,7 @@ export const KOMPASS_SCHWERPUNKT = Object.freeze({
   //  Schicht a venir (2). Ce n est pas une seconde file : c est ce qui monte
   //  en tete de LA file, pour ce profil, comme pour les quatre autres lignes
   //  du §9.
-  qm: ["nk_bewertung_offen", "nk_wirksamkeit_offen", "nk_massnahme_fehlt", "nk_frist_ueberschritten", "pflicht_vor_einsatz",
+  qm: ["nk_bewertung_offen", "nk_wirksamkeit_offen", "nk_frist_ueberschritten", "pflicht_vor_einsatz",
     "nachweis_laeuft_ab", "einweisung_fehlt"],
 });
 
