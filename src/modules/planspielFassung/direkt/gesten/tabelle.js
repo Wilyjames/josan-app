@@ -9,7 +9,7 @@ export const SCHIRM = Object.freeze({
   fzprotokoll: 'Übergabe-Protokolle', fzfuehrerschein: 'Führerscheine', fzwartung: 'TÜV & Wartung', fzereignis: 'Ereignisse', fzversicherung: 'Versicherung', fzkosten: 'Kfz-Kosten', fzadac: 'ADAC', fzpostfach: 'Fahrzeugpostfach', dokumente: 'Dokumente & Befähigungen',
   schulungen: 'Schulungen', bestaetigungen: 'Bestätigungen', psakleidung: 'PSA & Kleidung', stamm: 'Stammdaten', projekte: 'Projekte & Nachträge', qmcockpit: 'QM-Übersicht', abweichungen: 'Abweichungen & Maßnahmen',
   auditmappe: 'Audit-Mappe', berichte: 'Berichte', finanzen: 'Kosten & Erlöse', rentab: 'Rentabilität je Baustelle', statzuord: 'Kosten-Zuordnung', defizit: 'Wirtschaft', mein_zwilling: 'Mein Überblick', zwilling_regler: 'Zwilling-Steuerung', todos: 'Meine Aufgaben', todosall: 'Alle Aufgaben', ziele: 'Ziele', notation: 'Notation', projektierung: 'Projektierung',
-  tagesberichte_team: 'Leitwerk', tagesbericht_stand: 'Tagesbericht · Stand', konto: 'Mein Konto', diagnose: 'System-Health', postfach: 'Baustellen-Postfach', entscheidungen: 'Entscheidungen', medizinisch: 'Medizin. Unterlagen', kosten: 'Kosten', assistent: 'Wily',
+  tagesberichte_team: 'Leitwerk', tagesbericht_stand: 'Tagesbericht · Stand', konto: 'Mein Konto', diagnose: 'System-Health', postfach: 'Baustellen-Postfach', entscheidungen: 'Entscheidungen', medizinisch: 'Medizin. Unterlagen', kosten: 'Kosten', assistent: 'Wily', lohnauto: 'Lohn (automatisch)', lohnmonat: 'Lohn-Monat', tagesbericht: 'Mein Tagesbericht',
 })
 export const schirmName = (view) => SCHIRM[view] || 'Bildschirm der App'
 
