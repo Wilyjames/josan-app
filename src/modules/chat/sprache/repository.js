@@ -27,20 +27,25 @@ export function base64ZuBlob(b64, mime) {
   return new Blob([a], { type: mime || "audio/webm" });
 }
 
+const toene = new Map();   // id → Blob
+async function ton(id) {
+  if (toene.has(id)) return toene.get(id);
+  const z = await rpc("ma_chat_sprache_lesen", { p_id: id }), r = Array.isArray(z) ? z[0] : z;
+  if (!r || !r.daten_b64) throw new Error("Sprachnachricht nicht verfügbar");
+  const b = base64ZuBlob(r.daten_b64, r.mime); toene.set(id, b); return b;
+}
 const urls = new Map();   // id → URL blob: (une lecture réseau par message et par page)
 
 export const spracheRepository = Object.freeze({
   ablegen: async (konvId, id, { blob, mime, dauerMs, welle }) => rpc("ma_chat_sprache_ablegen", {
     p_schluessel: reaktionSchluessel(konvId), p_id: id, p_mime: mime, p_dauer_ms: Math.round(dauerMs),
     p_daten_b64: await blobZuBase64(blob), p_wellenform: welle || [] }),
+  ton,   // 26.12 : der Ton selbst, für « Als Text lesen »
   url: async (id) => {
     if (urls.has(id)) return urls.get(id);
-    const z = await rpc("ma_chat_sprache_lesen", { p_id: id });
-    const r = Array.isArray(z) ? z[0] : z;
-    if (!r || !r.daten_b64) throw new Error("Sprachnachricht nicht verfügbar");
-    const u = URL.createObjectURL(base64ZuBlob(r.daten_b64, r.mime));
+    const u = URL.createObjectURL(await ton(id));
     urls.set(id, u);
     return u;
   },
-  archivieren: (id) => { const u = urls.get(id); if (u) { try { URL.revokeObjectURL(u); } catch { /* rien */ } urls.delete(id); } return rpc("ma_chat_sprache_archivieren", { p_id: id }); },
+  archivieren: (id) => { toene.delete(id); const u = urls.get(id); if (u) { try { URL.revokeObjectURL(u); } catch { /* rien */ } urls.delete(id); } return rpc("ma_chat_sprache_archivieren", { p_id: id }); },
 });

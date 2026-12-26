@@ -3,7 +3,7 @@
 //  vrai humain (ses offres de Weitergabe encore dans le délai). Clés AUS : rien n'est rendu (la lecture rend {an:false}).
 //  Styles : jetons du thème (--sp-*, --t-*, --r-*, --tinte, --flaeche) ; aucun px hors 1px ; aucun texte technique.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { kommKarteSicht, kommHeuteLesen } from "../kommAutopilot.js";
 
@@ -32,6 +32,6 @@ export function KommAutopilotKarteAnsicht({ sicht }) {
 
 export default function KommAutopilotKarte({ lesen = kommHeuteLesen }) {
   const [sicht, setSicht] = useState(null);
-  useEffect(() => { let lebt = true; lesen().then((d) => { if (lebt) setSicht(kommKarteSicht(d)); }, () => {}); return () => { lebt = false; }; }, [lesen]);
+  const tabRunde = useTabellenRunde(/^zwilling_auftraege$|^smart_relais$/); useEffect(() => { let lebt = true; lesen().then((d) => { if (lebt) setSicht(kommKarteSicht(d)); }, () => {}); return () => { lebt = false; }; }, [lesen, tabRunde]);
   return <KommAutopilotKarteAnsicht sicht={sicht} />;
 }

@@ -10,7 +10,7 @@
 //  MONTAGE : la ligne de la demande dans la liste du décideur est écrite dans src/legacy/App.jsx (aucun point de
 //  montage de module pour un Gespräch accordé) — couche GESPRAECH2 (docs/tagesbericht/GESPRAECH2-APP-PATCH.md, l.403 et l.13540, aucune ligne neuve), posée par la coordination.
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { gespraechTerminEntscheiderZeigen, gespraechTermine2Lesen, gespraechTerminText, gespraechTerminZustand,
@@ -23,11 +23,11 @@ function Zeile({ antrag, fragen, vorgabe }) {
   const [laeuft, setLaeuft] = useState(false);
   const [sicher, setSicher] = useState(false);
   const [fehler, setFehler] = useState("");
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^team_anforderung$/); useEffect(() => {
     let lebt = true;
     gespraechTermine2Lesen().then((l) => { if (lebt) setT((l || []).find((x) => x && x.eigene && x.antrag_id === String(antrag.id).trim()) || null); });
     return () => { lebt = false; };
-  }, [antrag.id, runde]);
+  }, [antrag.id, runde, tabRunde]);
   const nach = (r) => { setLaeuft(false); setSicher(false); setFehler(r && !r.ok ? tt(r.fehler) : ""); setRunde((n) => n + 1); };
   const verschieben = useCallback(async () => {
     const ende = t && t.ende ? gespraechIsoNachLokal(t.ende).slice(11) : "";

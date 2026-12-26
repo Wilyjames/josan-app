@@ -9,7 +9,7 @@
 //      « jamais de groupe de comparaison artificiel ».
 //  Clé concept:v2_ergebnis_1218 (AUS) par l'hôte ./ergebnisHost.jsx. Aucun geste réel : rien n'est adopté ici.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { useTabellenRunde } from "../../../../lib/useTabellenRunde.js";
 import { tt } from "../../../../i18n.js";
 import { stundenText } from "../../kern/zeit.js";
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
@@ -165,13 +165,13 @@ function Lektion({ lektion, last, regel }) {
 export function V2Ergebniskontrolle({ onGehZu = null, lesen = standardLesen, anfang = null } = {}) {   // A8 : `anfang` = ce qui est déjà lu (bancs)
   const echt = v2EchteDatenAn();
   const mitEcht = echt && v2ErgebnisEchtAn();   // A8 : AUS → rien n'est lu, l'écran d'avant
-  const [gelesen, setGelesen] = useState(anfang);
+  const [gelesen, setGelesen] = useState(anfang); const tabRunde = useTabellenRunde(/^zwilling_(entscheidung|kette_woche$)/);
   useEffect(() => {
     if (!mitEcht) return undefined;
     let weg = false;
     Promise.resolve().then(lesen).then((g) => { if (!weg) setGelesen(g); }, () => { if (!weg) setGelesen({}); });
     return () => { weg = true; };
-  }, [mitEcht]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mitEcht, tabRunde]);   // eslint-disable-line react-hooks/exhaustive-deps
   const d = useMemo(() => (mitEcht && gelesen ? ergebnisEchtInhalt(gelesen) : ergebnisInhalt({ echt })), [echt, mitEcht, gelesen]);
   const b = d.beweis && d.beweis.bilanz;
   return (

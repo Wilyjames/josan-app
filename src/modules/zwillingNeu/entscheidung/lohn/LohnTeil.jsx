@@ -22,7 +22,7 @@ export default function LohnTeil({ profil, onZiel, lesen = lohnLesen }) {
   useEffect(() => {
     if (!darf) return undefined; let lebt = true, laeuft = false, nochmal = false, t = null;
     const los = async () => { if (laeuft) { nochmal = true; return; } laeuft = true; const m = await lesen({ profil }); laeuft = false; if (!lebt) return; setMonate(m === undefined ? null : m); if (nochmal) { nochmal = false; los(); } };
-    const auf = () => { clearTimeout(t); t = setTimeout(los, 1500); }, ab = lohnHoeren(auf);   // plusieurs écritures de suite : une seule lecture
+    const auf = () => { clearTimeout(t); t = setTimeout(los, 400); }, ab = lohnHoeren(auf);   // plusieurs écritures de suite : une seule lecture
     const wieder = () => { if (document.visibilityState === "visible") los(); };
     los(); document.addEventListener("visibilitychange", wieder); return () => { lebt = false; clearTimeout(t); ab(); document.removeEventListener("visibilitychange", wieder); };
   }, [darf, lesen, profil]);

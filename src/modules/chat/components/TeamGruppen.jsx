@@ -9,7 +9,7 @@
 //  nurLesen (Nur-Ansicht) : on lit, on n'écrit, ne confirme ni ne verwaltet rien.
 // ============================================================
 import { useTeamAnhaenge, ohneDateiname } from "../teamAnhang1225.js"; import { zeitOderLeer } from "../../../lib/zeitOderLeer.js"; import TeamAnhang from "./TeamAnhang.jsx";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import BildZuschnitt from "../../gemeinsam/BildZuschnitt.jsx";   // KOMM-12 : recadrer, fond blanc
 import { GRUPPEN_TYPEN, gruppenTypLabel, gruppenName, gruppenText, gruppenKuerzel, neueGruppenNachrichtId,
   bestaetigungZustand, darfBestaetigungVerlangen, bildGueltig, gruppenServer } from "../gruppen.js";
@@ -30,7 +30,7 @@ export default function TeamGruppen({ server = gruppenServer, tt = (s) => s, toa
   const [stand, setStand] = useState(anfang);
   const [offen, setOffen] = useState(null);     // id der geöffneten Gruppe
   const [neu, setNeu] = useState(false);
-  const laden = useCallback(() => server.meine().then(setStand, () => { /* 11.11 : relecture ratée (rejet) — la bande déjà lue reste ; rev-chat : un null du serveur (plus de droit) la retire, comme au premier montage */ }), [server]);
+  const laden = useCallback(() => server.meine().then(setStand, () => { /* 11.11 : relecture ratée (rejet) — la bande déjà lue reste ; rev-chat : un null du serveur (plus de droit) la retire, comme au premier montage */ }), [server]); useTabellenRuf(/^team_gruppen/, laden);
   useEffect(() => {
     let aus = false;
     server.meine().then((r) => { if (!aus) setStand(r); }, () => { if (!aus) setStand(null); });
