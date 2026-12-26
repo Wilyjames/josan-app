@@ -198,3 +198,10 @@ Reçues par COORD, sauf les dernières. Les phrases entre « » sont telles qu'e
 **Fait et poussé** : `f29db6718a05a9d5edc29ba1203eef341c0e5693` (`c4/smart-2-instrumente-1226`), ligne « À poser » écrite. Fristen, Mehrkosten, Erfahrung et Autopilot : ville = Wily chez les 15 profils. La ville dit 12, comme Wily. `direkt/teile/zahlen.js` calcule maintenant avec les Nachweise.
 **Comment** : `josan/werte1226.js` prend les faits comme la page, `instrumente1226.js` donne la phrase. L'essai fait tourner le code servi par la page à côté : si la page change KOSTEN, ANFAHRT ou VORAUSK, il devient rouge, et il faut suivre dans `werte1226.js`.
 **Reste** : formulaires « Check-in korrigieren » et « Schulung » (il faut un message dans le Postfach du banc) ; effet net et priorité par profil du Leitstand ; Dimension « Zwilling » ; « Zusagen nachziehen » au catalogue ; « Ziel → Plan » ; Autopilot 0 puis 8 au tout début du banc, cause pas cherchée.
+
+## État du 26.12., 18:50
+**Fait et poussé** : `56fd7ecd76ee7cac1e43b4c8d2f0098302ce1909` (`c4/smart-2-netto-1226`), ligne « À poser » écrite. L'effet net est le même dans la ville, Smart, Team et Wily.
+**Comment** : `einsatzsteuerung/besterPlan/anfahrt1226.js` (`planNachAnfahrt`) passe après le moteur, avant `planAbJetzt`. Les distances viennent de `preiseLesen.js#wegeLesen`, sans aucun montant, donc pour chaque profil. L'essai `anfahrt-1226.test.js` fait tourner ANFAHRT de la page à côté : si la page change sa règle, il devient rouge.
+**Tableau** : `ECARTS-LEITSTAND-1226.md`. Restent des écarts dans la page (JUMEAU-1) : deux montants à la fois dans « Mehrkosten », lit dans « So machen », ordre « Jetzt entscheiden » de la Fahrgemeinschaft et du Teamleiter.
+**Pièges** : `GIT_NO_LAZY_FETCH=1` devant vitest dans un clone sans blobs, sinon des essais téléchargent des Go et remplissent le disque. Ne jamais lancer deux vitest à la fois : la mémoire est pleine.
+**Reste** : Dimension « Zwilling » (critères de SMART-7) ; formulaires « Check-in korrigieren » et « Schulung » ; « Zusagen nachziehen » au catalogue ; « Ziel → Plan » ; l'écart des lits de JUMEAU-3.

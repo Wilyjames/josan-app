@@ -214,3 +214,16 @@ Aucun. Je n'ai rien programmé et plus aucun de mes programmes ne tourne.
 **À décider par COORD et le Chef** : donner les noms du plan au serveur comme aide (partie G).
 **Reste** : régler sur les vraies phrases du Chef ; `nova-3` un jour où le TEST a des demandes libres.
 **Piège** : `c4/fonctions-2-meintest-1226` est remplacée, ne pas la prendre.
+
+## 18. État le 26.12., 19:00
+| Lot | sha | État |
+|---|---|---|
+| **Le seul à prendre** : `c4/fonctions-2-alt-iphone-stadt-1226` | 70902bb68d862591390d486472ec379a2d2e1c57 | contient micro, accident, accent, vieux iPhone, ville, noms ; donné à S5 pour le 70 |
+| Vieux iPhone | 53dab6bc431af900c98987ece4684570e43ef91e | avant iOS 16.4 le bouton micro manquait ; le serveur écoute seul, en allemand |
+| Vieux iPhone, ville | 8d77036c7068bf6ee42bb99a5437150d40d15314 | côté app seulement, la page ne change pas |
+| Noms rapprochés sur l'appareil, sous `josan:ohr_leser_1226` | 70902bb68d8 | 60 sons : 27 → 33 (39 avec les noms au serveur, interdit) ; 80 sons neufs : 38 → 44 |
+
+Contrôle du 69 réuni (c5e6bd7248b), part 2/3 : 56 fichiers, 2 707 verts, 0 rouge.
+**Pas couvert sur un vieil iPhone** : les autres langues, le micro du Chat et la dictée du Tagesbericht : ils ont besoin du moteur de l'appareil.
+**Pas prouvé** : un vrai vieil iPhone, une vraie voix.
+**Outils** (`outils/FONCTIONS-2/echt-1226/`) : `bma9.mjs` avec `ALT=1` et `bank-stadt4.mjs` avec `ALT=1` imitent un vieil iPhone ; `nam.test.js.txt` compte les noms ; `laerm4.py` mesure le bruit.

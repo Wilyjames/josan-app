@@ -274,3 +274,27 @@ Mettre `c6319528838` en ligne et regarder les leçons dans la vraie app. Suivre 
 **Pièges**
 - lehrerE avait vu, mot pour mot : S5-GEHEIM 15, Z0-208 1, suites gardées 42, juge Z0 14.
 - `vitest list` n'écoute pas `--shard`. Ne pas lancer un entraînement pendant une série : la mémoire déborde.
+
+## 17. 26.12., 19:00 : le petit lecteur de phrases
+
+**Remplace l'état de la partie 16.**
+
+**Poussé** : `c4/fonctions-1-satzleser-1226` @ `7cc5fbc6ebb403760e723a3c386ada0da88ff581`, base `c4/zug67-stand-1355` @ 368ca7d80a1. Clé `josan:wily_satzleser_1226`, éteinte. 9,2 Mo, 5 fichiers sous `/stimme/satzleser-1/`. Fiche : `docs/schalter/josan-wily-satzleser-1226.md`.
+
+| pruef.json (4 753 phrases connues) | Premier juste | Dans les trois | Sûr dès 0,8 | Dont faux |
+|---|---|---|---|---|
+| En ligne | 81,2 % | 93,1 % | 60,2 % | 4,4 % |
+| Élève E | 82,1 % | 93,6 % | 63,4 % | 4,8 % |
+| Petit lecteur (maître E) | 85,1 % | 94,9 % | 66,3 % | 3,6 % |
+
+Sur les questions seules : premier juste 65,9 → 70,2 % ; faux parmi les sûrs 13,6 → 11,9 %.
+
+- **Noms** : sans remplacement, un nom jamais vu fait tomber le score de 85,1 à 74,5 %. Avec remplacement par un nom connu : 84,0 % dans les deux cas. Ne jamais retirer `ohneNamen`.
+- **Vitesse**, Chromium, pas de vrai téléphone : bridé 4 fois 16 à 49 ms, bridé 6 fois 23 à 77 ms selon la longueur.
+- **Prudence** (`WAERME = 1.3`) : réglée sur pruef.json, donc un peu favorable. Seul Z0 juge.
+- **Essais** : 334 verts, clé éteinte. Avec le petit lecteur à la place de l'élève : 260 verts, 3 rouges, tous dans l'app des employés (`maLeser-1226` deux, `vorrang-1226` un : un bouton de trop à côté de l'accident).
+- **« Sûr mais faux » du maître F** : 11,5 % contre les étiquettes ; environ 3 % de vraies fautes après la relecture de Z0 (13 fautes, 7 discutables, 30 justes sur 50). Dossier `wily-sicher-falsch/`.
+
+**En cours** : `kette.sh` (étiquettes de F, élève de F), puis `kette2.sh` (petit lecteur avec F, trois tours). Tout reprend où il s'est arrêté.
+
+**Ensuite** : l7 (`neu7.py`) = l6 + les 384 paires de S2 (371 entrent). Les 190 pronoms de S2 : garder les 120 qui ne sont pas dans mes 119 phrases de mesure, moins 2 phrases gardées.
