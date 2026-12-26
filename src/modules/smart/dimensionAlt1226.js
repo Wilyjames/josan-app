@@ -2,9 +2,16 @@
 import { OHNE_ZAHL } from "../../lib/smart/lage.js";
 import { DIMENSION } from "../../lib/smart/dimensionen.js";
 
-/** Was die alte Zahl zählt ; dieselben Worte wie in ihrem « Warum? » (lib/smart/herkunft.js). Der Assistent zählt oben und unten dasselbe. */
+/** CSS-BUERO 26.12 : in der geschlossenen Zeile höchstens eine kurze Wortgruppe ; der ganze Satz der Dimension steht nach dem Aufklappen. */
+export const KURZ = Object.freeze({
+  [DIMENSION.ZWILLING]: "was wäre, wenn", [DIMENSION.VORSCHAU]: "bald fällig", [DIMENSION.ASSISTENT]: "auf dein Ja", [DIMENSION.ERFAHRUNG]: "zum Planen",
+  [DIMENSION.KOMPASS]: "dein Teil", [DIMENSION.KETTE]: "nach einem Ja", [DIMENSION.RADAR]: "was Prüfer fänden",
+});
+/** Das Zeichen, gezeichnet wie im Menü (LinienIcon) statt als Emoji. */
+export const ZEICHEN = Object.freeze({ zwilling: "box", vorschau: "auge", assistent: "chat", erfahrung: "verlauf", kompass: "ziel", kette: "link", radar: "schild" });
+/** Was die alte Zahl zählt, kurz ; ihr « Warum? » (lib/smart/herkunft.js) nennt die Quelle mit vollem Namen. Der Assistent zählt oben und unten dasselbe. */
 export const ZWEITE = Object.freeze({
-  [DIMENSION.ZWILLING]: "Gespeicherte Varianten", [DIMENSION.KETTE]: "Laufende Ketten im ganzen Betrieb", [DIMENSION.ERFAHRUNG]: "Gelernte Lektionen",
+  [DIMENSION.ZWILLING]: "Varianten", [DIMENSION.KETTE]: "Im Betrieb", [DIMENSION.ERFAHRUNG]: "Lektionen",
   [DIMENSION.KOMPASS]: "Fälle", [DIMENSION.VORSCHAU]: "Fälle", [DIMENSION.RADAR]: "Fälle",
 });
 /** Eigene Quelle : sie steht immer da, auch gleich groß oder nicht gemessen. Die anderen zählen dieselbe Liste in Fällen statt Zeilen : nur, wenn es etwas anderes ist. */

@@ -11,7 +11,7 @@ import { DROLE_LABEL } from "../../lib/profilWort.js";
 import LageNeu from "../../modules/smart/components/LageNeu.jsx";
 import Lage from "../../modules/smart/components/Lage.jsx";
 import { LageNeuDa } from "../../modules/smart/lageBestand1224.js";
-import { zweiteZahl, grundVon, herkunftLage } from "../../modules/smart/dimensionAlt1226.js";
+import { KURZ, zweiteZahl, grundVon, herkunftLage } from "../../modules/smart/dimensionAlt1226.js";
 
 const JETZT = "2026-12-26T09:00:00.000Z";
 const VOLL = { auftraege: [{ id: "a1", titel: "x", stand: "offen" }], lektionen: [{ id: "l1", stand: "treffen", text: "x" }, { id: "l2", stand: "unklar", text: "y" }], ketten: [{ id: "k1", stand: "laeuft", schritte: [] }], varianten: [{ id: "v1" }, { id: "v2" }] };
@@ -22,18 +22,20 @@ const PROFILE = Object.keys(DROLE_LABEL).filter((p) => ansichtenVon(p).includes(
 const text = (h) => h.replace(/<[^>]*>/g, "").replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#x27;", "'");
 /** Je Dimension, was ohne Klick da steht : ohne das Innere der geschlossenen <details>. */
 const neu = (p, lage, q) => { const h = renderToStaticMarkup(<LageNeu liste={listeVon(p)} jetzt={Date.parse(JETZT)} auftraege={q.auftraege} lektionen={q.lektionen} lage={lage} oeffnen={() => {}} offen />), aus = {}; for (const st of h.split('<li><details data-dimension="').slice(1)) aus[st.slice(0, st.indexOf('"'))] = st.replace(/<\/summary>[\s\S]*?<\/details>/, "</summary>").split("</ul>")[0]; return aus; };
-const zahlWort = { zwilling: "Gespeicherte Varianten", kette: "Laufende Ketten im ganzen Betrieb" };
+/** Alles, auch was erst nach dem Aufklappen da steht. */
+const ganz = (p, lage, q) => text(renderToStaticMarkup(<LageNeu liste={listeVon(p)} jetzt={Date.parse(JETZT)} auftraege={q.auftraege} lektionen={q.lektionen} lage={lage} oeffnen={() => {}} offen />));
+const zahlWort = { zwilling: "Varianten", kette: "Im Betrieb" };
 
 describe("der alte Block verschwindet erst, wenn der neue alles zeigt", () => {
   it("die Lage gibt es bei mindestens fünfzehn Profilen", () => { expect(PROFILE.length).toBeGreaterThanOrEqual(15); });
-  for (const [name, q] of [["alles gelesen", VOLL], ["nichts gelesen", STUMM]]) it(`${name} : Zeichen, Name, Satz, Zahl oder Grund, « Warum? » und « Öffnen », bei jedem Profil`, () => {
+  for (const [name, q] of [["alles gelesen", VOLL], ["nichts gelesen", STUMM]]) it(`${name} : Zeichen, Name, kurze Wortgruppe, Zahl oder Grund, « Warum? » und « Öffnen », bei jedem Profil`, () => {
     for (const p of PROFILE) {
-      const lage = lageVon(p, q), n = neu(p, lage, q); expect(lage.dimensionen).toHaveLength(7);
+      const lage = lageVon(p, q), n = neu(p, lage, q), alles = ganz(p, lage, q); expect(lage.dimensionen).toHaveLength(7);
       for (const d of lage.dimensionen) {
         const li = n[d.id], t = text(li), wo = `${p}/${d.id}`;
-        for (const x of [d.ic, d.wort, d.satz]) expect(t, wo).toContain(x);
+        for (const x of [d.wort, KURZ[d.id]]) expect(t, wo).toContain(x); expect(li, wo).toContain("linien-icon"); expect(alles, wo).toContain(d.satz);   // CSS-BUERO 26.12 (COORD) : zwei Zeilen, Zeichen gezeichnet ; der ganze Satz nach dem Aufklappen
         expect(li.split('data-anker="herkunft.knopf"').length - 1, wo).toBe(1);
-        expect(li.includes('data-anker="lage.dimension.oeffnen"'), wo).toBe(!!d.ziel);
+        expect(li.includes('data-anker="lage.dimension.oeffnen"'), wo).toBe(!!d.ziel || d.id === "kompass");
         if (d.zahl === null) { if (!["kompass", "vorschau", "radar"].includes(d.id)) expect(t, wo).toContain(d.grund); }   // diese drei liest die neue Liste selbst (dimensionen.test.jsx)
         else if (zahlWort[d.id]) expect(t, wo).toContain(`${zahlWort[d.id]}: ${d.zahl}`);
       }
