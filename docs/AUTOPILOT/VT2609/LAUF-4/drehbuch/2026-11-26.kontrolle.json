@@ -8510,7 +8510,7 @@
      "porte": "durchfuehrungRepository.setzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:629",
+     "zeile": "src/modules/durchfuehrung/repository.js:648",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8639,7 +8639,7 @@
      "porte": "durchfuehrungRepository.setzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:629",
+     "zeile": "src/modules/durchfuehrung/repository.js:648",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Durchführung“ nicht schreiben",

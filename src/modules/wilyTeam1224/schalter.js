@@ -27,3 +27,16 @@ export function wilyBueroAn() {
 }
 /** Banc seulement : true / false force la clé, null rend la main à la carte. */
 export function wilyBueroSetzen(an) { forciertBuero = an == null ? null : !!an; }
+
+// « Tout ce que Smart et Willy peuvent faire, il faut également l'intégrer dans Team » (Chef, 25.12.2026). CLÉ NEUVE, ÉTEINTE : team:wily_alles_1226, seulement avec team:wily_buero_1225.
+//   AUS : « Frag Wily » d'hier. AN : « Heute », « Verlauf », « Favoriten », l'étoile et « Heute im Blick » dans le chat, sans quitter Team.   Fiche : docs/schalter/team-wily-alles-1226.md
+export const WILY_ALLES_SCHALTER = "team:wily_alles_1226";
+let forciertAlles = null;
+export function wilyAllesAn() {
+  if (!wilyBueroAn()) return false; if (forciertAlles !== null) return forciertAlles;
+  try { return schalterAn(WILY_ALLES_SCHALTER) === true; } catch { return false; }
+}
+/** Ce que l'écran « Wily » reçoit et que les autres endroits (Team, son tiroir, la ville) n'avaient pas : la liste du jour du menu et ce qui est aufgeschoben. Sans elles, « Heute » était vide et une Entscheidung « nicht gelesen ». Clé éteinte : rien. */
+export const wilyBueroWelt = (fileWelt, aufschuebe) => (wilyAllesAn() ? { fileWelt, aufschuebe } : {});
+/** Banc seulement : true / false force la clé, null rend la main à la carte. */
+export function wilyAllesSetzen(an) { forciertAlles = an == null ? null : !!an; }

@@ -4,11 +4,11 @@ import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { dossierAn } from "../planspielFassung/direkt/dossierSchalter.js";
 import { flaecheVon, hoeheSetzen } from "../zwillingNeu/mein/rollen.js";
 import { ausDerStadt, erledigtLesen, gedrucktVon, schluessel, wiederId } from "../../components/loesen/erledigt.js";
-import { HIER, nachDruck, schrittKey } from "./daten/smartDossier.js";
+import { nachDruck, schrittKey, vonSmart } from "./daten/smartDossier.js";
 
 const FRIST = 6000, RUHE = 700, GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
 /** Das Dossier, mit dem diese Person von Smart in die Stadt gegangen ist ; ein anderes, ein fremdes oder keines : null. */
-export function mitgebracht() { const d = dossierAn() ? dossierLesen(werJetzt()) : null; return d && d.zurueck && d.zurueck.view === HIER.view && d.zurueck.reiter === HIER.reiter ? d : null; }
+export function mitgebracht() { const d = dossierAn() ? dossierLesen(werJetzt()) : null; return d && vonSmart(d.zurueck) ? d : null; }
 
 const ortVon = (x) => schluessel(x.loesen.ursache, x.loesen.dinge, werJetzt()), BLEIBT = 3; let gemerkt = [];
 /** Die Quelle, nachgelesen, sagt : das Problem steht noch da. */

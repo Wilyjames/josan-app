@@ -71,7 +71,7 @@ import AuftraegeListe from "./AuftraegeListe.jsx";
 import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import AntwortRuhig from "../antwortRuhig/AntwortRuhig.jsx"; import { ruhigFuer } from "../antwortRuhig/schalter.js"; import { useFeldUnten } from "../antwortRuhig/feldUnten.js";   /* 25.12 (josan:antwort_ruhig_1225, AUS : la réponse d hier) */ import JosanHoert, { ladeWort } from "./JosanHoert.jsx"; import OhrSprache from "./OhrSprache.jsx"; import { useOhr } from "../ohrSprache.js";
 import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11) : un seul stockage pour la coque et l'assistant
 import Loesungen from "../../../components/loesen/Loesungen.jsx"; import { loestAn } from "../../../components/loesen/schalter.js"; import { dossierAn } from "../dossierGespraech1225.js";
-import { neuerAuftragHaus } from "../voll1224/neuerAuftragHaus1225.js"; import { aufGezeigte, nurGezeigt } from "../sofort1224.js"; import { mitRest, restHinweis } from "../restGesagt1225.js"; import { schirmVonSelbst } from "../../../lib/assistent/antwortZuerst1225.js"; import { tagesFrage } from "../../../lib/assistent/tagesFrage1225.js"; import { genauOeffnen } from "../genauOeffnen1224.js"; import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { zusammenGesagt } from "../kurzAuftrag1225.js"; import { zweiBitten } from "../voll1224/zweiAuftraege1225.js"; import { zusammenBefehl, zusammenLesen } from "../zusammen1224.js"; import { gewacht } from "../voll1224/kartenWache.js"; import { fadenGewacht } from "../voll1224/antwortTraegt1225.js"; import { planFrei } from "../voll1224/planFrei.js"; import { mitTelefon } from "../telefonLink.jsx"; import { mitDatei } from "../antwortDatei1224.js"; import { offeneAntwort, vorFolge } from "../alltag1224.js"; import { anzeigeSetzen } from "../anzeige1224.js"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { tlSatz, eigenerSatz, mitwachsen, unterwegs, ganzerKurzAuftrag, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen, mundFrueh, UNFALL_AKTE } from "../unterwegs.js"; import { notfallStufe } from "../notfall1225.js"; import { weltMitPlan, zwillingFragt, warumSache, motorSagt, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
+import { neuerAuftragHaus } from "../voll1224/neuerAuftragHaus1225.js"; import { aufGezeigte, nurGezeigt } from "../sofort1224.js"; import { mitRest, restHinweis } from "../restGesagt1225.js"; import { schirmVonSelbst } from "../../../lib/assistent/antwortZuerst1225.js"; import { tagesFrage } from "../../../lib/assistent/tagesFrage1225.js"; import { genauOeffnen } from "../genauOeffnen1224.js"; import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { zusammenGesagt } from "../kurzAuftrag1225.js"; import { zweiBitten } from "../voll1224/zweiAuftraege1225.js"; import { zusammenBefehl, zusammenLesen } from "../zusammen1224.js"; import { gewacht } from "../voll1224/kartenWache.js"; import { fadenGewacht } from "../voll1224/antwortTraegt1225.js"; import { planFrei } from "../voll1224/planFrei.js"; import { mitTelefon } from "../telefonLink.jsx"; import { mitDatei } from "../antwortDatei1224.js"; import { offeneAntwort, vorFolge } from "../alltag1224.js"; import { anzeigeSetzen } from "../anzeige1224.js"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { tlSatz, eigenerSatz, mitwachsen, unterwegs, ganzerKurzAuftrag, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen, mundFrueh, UNFALL_AKTE, nurAufGezeigtes } from "../unterwegs.js"; import { notfallStufe } from "../notfall1225.js"; import { weltMitPlan, zwillingFragt, warumSache, motorSagt, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatErlaubt, dikatErlauben,
@@ -383,11 +383,11 @@ export default function AssistentFrage({
   // SMART-JA09 — le plan que l'hôte du Mitarbeiter tient déjà (`data.weeks`), lu seulement sous `josan.ma_heute`.
   maWochen = null,
   // G6 (12.11) — banc seulement : la liste brute des leçons ; absente, la requête de la Lage.
-  lehren = undefined, ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null, reiter: reiterWirt = null, onReiter = null, ohneKi: ohneKiKnopf = false, ganzerFaden = false, klassen = null, diktatAus = null, fadenHalter = null,   // `fadenHalter` { faden(), setze(tu), hoere(f) → ab } : das Gespräch gehört dem Wirt und bleibt beim Schirmwechsel stehen (MAQUETTE, 24.12.) ; `ganzerFaden` : ohne `gross` bleibt jede Frage und Antwort des Besuchs stehen (« Frag Wily » in Team › Chats) ; `klassen` { faden, eingabe } : Klassen des Wirts // S5 24.12 (Bildschirm « Wily », MAQUETTE) : der Rahmen gehört dem Wirt ; `startFrage` { text, t } geht von selbst weg, `onAntwort` sagt ihm jede Antwort
+  lehren = undefined, ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null, reiter: reiterWirt = null, onReiter = null, ohneKi: ohneKiKnopf = false, ganzerFaden = false, mitReitern = false /* 26.12 : die Reiter der großen Fassung (Heute, Verlauf, Favoriten, der Stern), im Kleid des Wirts ; « Frag Wily » im Team des Büros */, klassen = null, diktatAus = null, fadenHalter = null,   // `fadenHalter` { faden(), setze(tu), hoere(f) → ab } : das Gespräch gehört dem Wirt und bleibt beim Schirmwechsel stehen (MAQUETTE, 24.12.) ; `ganzerFaden` : ohne `gross` bleibt jede Frage und Antwort des Besuchs stehen (« Frag Wily » in Team › Chats) ; `klassen` { faden, eingabe } : Klassen des Wirts // S5 24.12 (Bildschirm « Wily », MAQUETTE) : der Rahmen gehört dem Wirt ; `startFrage` { text, t } geht von selbst weg, `onAntwort` sagt ihm jede Antwort
 }) {
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []); useInsertionEffect(() => { frageLesbarEinsetzen(); });   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher; const ohrWahl = useOhr(sprache, kontext, sp), ohr = ohrWahl.ohr;   // josan:stimme_sprachen_1224 : dans quelle langue le Mitarbeiter parle
-  const zeigen = (x) => leichterEintrag(x, !(kontext && kontext.drole)), viel = gross || ganzerFaden, klasse = (k) => (klassen && klassen[k] ? ` ${klassen[k]}` : ""), maModus = maHeuteAn() && istMaHeute({ gross, kontext }), ruhig = ruhigFuer(kontext, maModus);   // SMART-JA09 : AUS → false, l'écran d'hier
+  const zeigen = (x) => leichterEintrag(x, !(kontext && kontext.drole)), viel = gross || ganzerFaden, voll = gross || mitReitern, klasse = (k) => (klassen && klassen[k] ? ` ${klassen[k]}` : ""), maModus = maHeuteAn() && istMaHeute({ gross, kontext }), ruhig = ruhigFuer(kontext, maModus);   // SMART-JA09 : AUS → false, l'écran d'hier
   const [text, setText] = useState(startText);
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
   // injectée (`jetzt`, pour le banc) y entre : « heute » et « morgen » se
@@ -443,13 +443,13 @@ export default function AssistentFrage({
   // Clause 536 : le code brut du navigateur, à côté de la phrase.
   const [stimmCode, setStimmCode] = useState(null);
   const [reiterEigen, setReiterEigen] = useState("gespraech"), reiter = reiterWirt == null ? reiterEigen : reiterWirt, setReiter = (id) => { setReiterEigen(id); if (typeof onReiter === "function") onReiter(id); };   // ein Reiter des Wirts, den es hier nicht gibt (« start ») : nur das Feld
-  const [verlauf, setVerlauf] = useState(() => (gross ? verlaufLesen(sp) : null));
+  const [verlauf, setVerlauf] = useState(() => (voll ? verlaufLesen(sp) : null));
   const [favoriten, setFavoriten] = useState(() => favoritenLesen(sp));
   // LOT F et M — LUS UNE FOIS, AU MONTAGE, ET PARESSEUSEMENT. Un `setState`
   // dans un effet relirait le stockage a chaque rendu et ferait clignoter la
   // liste ; `null` veut dire « non lu », et les deux panneaux ecrivent alors
   // « nicht gemessen » au lieu de « rien ».
-  const [auftraege, setAuftraege] = useState(() => (gross ? auftraegeLesen(sp) : null));
+  const [auftraege, setAuftraege] = useState(() => (voll ? auftraegeLesen(sp) : null));
   const [rueckmeldungen, setRueckmeldungen] = useState(() => rueckmeldungenLesen(sp));
   // SMART JA8 (12.11) : ce que le COMPTE a appris des refus (josan.lernen). AUS : `undefined`, rien ne bouge.
   const lernProfil = kontext && kontext.drole ? kontext.drole : (kontext && kontext.person && kontext.person.maId ? "mitarbeiter" : null);
@@ -461,18 +461,18 @@ export default function AssistentFrage({
     return () => { lebt = false; };
   }, [lernProfil]);
   // Wortlaut 455 lot C — les ordres permanents de l'appareil (`null` = non lus).
-  const [dauer, setDauer] = useState(() => (gross ? dauerauftraegeLesen(sp) : null));
+  const [dauer, setDauer] = useState(() => (voll ? dauerauftraegeLesen(sp) : null));
   const diktat = useRef(null);
   const ende = useRef(null); useFeldUnten(ende, ruhig && gross, faden.length);
   const jetztDa = useRef({ ergebnis: null, reiter: null }); useEffect(() => { jetztDa.current = { ergebnis, reiter }; });   // was der Mensch gerade sieht, für eine späte Antwort
   const zaehler = useRef(fadenHalter ? Math.max(0, ...(fadenHalter.faden() || []).map((x) => Number(/^a(\d+)$/.exec(x.id)?.[1]) || 0)) : 0); const jaRef = useRef(false); const sprichDann = useRef(null);
   // JOSAN HANDELN 3 : le livre des ordres change aussi quand un AUTRE appareil écrit ; les ordres qu une app fermée a laissés « offen » se soldent.
   useEffect(() => {
-    if (!gross || !kontoHandelnAn()) return undefined;
+    if (!voll || !kontoHandelnAn()) return undefined;
     const neu = () => { verwaisteLaeufeSchliessen(sp); setAuftraege(auftraegeLesen(sp)); };
     window.addEventListener(KONTO_EREIGNIS, neu); const t = setTimeout(neu, 0);
     return () => { window.removeEventListener(KONTO_EREIGNIS, neu); clearTimeout(t); };
-  }, [gross, sp]);
+  }, [voll, sp]);
 
   // La voix s'arrête avec l'écran : un assistant qui parle encore après
   // qu'on a quitté sa page est un défaut, pas un confort.
@@ -498,7 +498,7 @@ export default function AssistentFrage({
   /** Ein Satz, gelesen wie ein getippter, bis zur Karte ; nichts wird geschrieben (Knöpfe und Antworten auf eine Karte, fehltKnopf1225.js). */
   const karteLesen = (w0) => { const o = { welt: w0, kontext, tueren, jetzt: jetzt || new Date(), lesen: quellenEinmal() }; return { o, lies: async (s) => { const b = (/^erinnere\s+mich\b/iu.test(s) && kontoHandelnAn() ? wacheBefehl(s, { baustellen: woerterDerWelt(w0).baustellen, stammdaten: w0 && w0.data && w0.data.stammdaten, jetzt: o.jetzt }) : null) || bueroBefehl(s, o) || vollBefehl(empfaengerBefehl(auftragAusSatz(satzDeutsch(s, w0), { tueren, woerter: woerterDerWelt(w0), jetzt: o.jetzt.toISOString() }), satzDeutsch(s, w0), o), { welt: w0 }); return !b ? null : b.buero ? bueroLesen(b, o) : b.gruppe ? empfaengerLesen(b, o) : (await handelnBefehl(b, { tueren })) || b; } }; };
   /** Z1 25.12 (COORD) : bricht etwas auf dem Weg, bleibt Wily nicht stumm. Er liest den Satz noch als Frage ; geht auch das nicht, sagt er es. Der Bruch steht im Fehlerjournal (fest1225.js). */
-  const stellen = (frage, o = {}) => { try { return stellenGanz(frage, o); } catch (fehler) { gebrochen("stellen", fehler); const q = String((o && o.zeigt) || (frage == null ? text : frage)).trim(); if (!q) return undefined;
+  const stellen = (frage, o = {}) => { if (ohneBriefing && reiterWirt != null && reiter !== "gespraech" && faden.length && !o.entwurfId && !o.dauerId && !o.tiefe && nurAufGezeigtes(frage == null ? text : frage)) { setText(""); setReiter("gespraech"); return undefined; } /* 26.12 : « ja » auf der Übersicht in Team führte eine vorbereitete Sache aus, die niemand sah */ try { return stellenGanz(frage, o); } catch (fehler) { gebrochen("stellen", fehler); const q = String((o && o.zeigt) || (frage == null ? text : frage)).trim(); if (!q) return undefined;
     let e = { erkannt: true, frage: null, verstanden: [] }, f = null; try { const y = frageStellen(q, kontext, weltJetzt()); if (y && y.erkannt && !y.refus) { const g = formulieren(y, sprache); if (g) { e = y; f = g; } } } catch (z) { gebrochen("frageStellen", z); }
     zaehler.current += 1; const x = { id: `a${zaehler.current}`, text: q, e, f: f || { sprache: "de", art: "antwort", kurz: true, saetze: [{ text: "Das konnte ich gerade nicht lesen. Es ist nichts passiert.", kopf: true }, { text: "Sag es bitte noch einmal mit anderen Worten." }], gesten: [] }, zeit: (jetzt || new Date()).toISOString() };
     setErgebnis(null); setFaden((l) => (viel ? [...l, x] : [x])); setText(""); setReiter("gespraech"); return undefined; } };
@@ -581,7 +581,7 @@ export default function AssistentFrage({
         b2 = gewacht([q, kiSatz && kiSatz.frage, ...[...new Set([gesagt, zeigt, roh && roh.split(/\s+/u).length > 3 ? roh : null])].map((x) => (x && !/^(?:nein|nee|nö|nicht|sondern|doch|lieber|besser|ja)\b|,\s*(?:nein|nee|noi|nö|verzeihung|quatsch)(?![\p{L}])/iu.test(x) ? x : null)), /^(?:nein|nee)\s+mach\b/iu.test(roh || "") && roh.split(/\s+/u).length > 7 ? roh : null], b2 || befehl, { welt: w0, jetzt: jetzt || new Date(), kontext }); if (b2 === befehl) { knoepfe(b2); return; } if (b2.antwort) { b2 = { ...b2, antwort: mitWeg(q, b2.antwort, { kontext, jetzt: jetzt || new Date() }) }; fadenSetzen(eintragB.id, { befehl: undefined, stand: undefined, e: { erkannt: true, frage: null, verstanden: [] }, f: b2.antwort }); merken(q, b2.antwort, eintragB.zeit); return; }   // un calcul (voll1224/rechnen.js) : la réponse prend la place de la carte
         const eid = entwurfId ? entwurfId : b2.auftrag && !b2.blockiert && !vorbereitung && !((b2.gruppe || b2.buero) && /:vorbereitet$/.test(b2.auftrag.id)) ? entwurfMerken(sp, b2, { akteur: akteurJetzt(), frage: q }) : null;
         if (sofort) b2 = aufGezeigte(sofort, b2, w0); fadenSetzen(eintragB.id, { befehl: b2, entwurfId: eid }); if (sofort && !b2.blockiert && nurGezeigt(sofort, b2, w0)) befehlJa({ ...eintragB, befehl: b2, entwurfId: eid });   // MA-1 : « Soll ich das Büro fragen? Ja » ist schon das Ja
-        if (gross) setAuftraege(auftraegeLesen(sp));
+        if (voll) setAuftraege(auftraegeLesen(sp));
         knoepfe(b2);
       };
       const knoepfe = (b2) => {
@@ -611,7 +611,7 @@ export default function AssistentFrage({
     if (!e.erkannt && !fH && !kiSatz) nachbarnZeigen({ q, w0, kontext, sprache }).then((fN) => { if (fN) fadenSetzen(eintrag.id, { f: fN, e: { ...e, erkannt: true, refus: null } }); }, () => {}); if (!fragen.wartet(e)) merken(q, fH || f, eintrag.zeit); if (zwei && !fragen.wartet(e)) zwillingAntwort(zwei, kontext, { alt: () => eintrag.f }).then((f2) => fadenSetzen(eintrag.id, { f: f2 })); /* EIN KOPF (S7-EINS) : la réponse parle aussi du cas ouvert dans la ville */ szenarioNachrechnen(e).then((e2) => { if (e2) fadenSetzen(eintrag.id, { e: e2, f: formulieren(e2, sprache) }); }, () => {});   /* Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> » — la lecture du simulateur commun (AUS : null, aucun appel) */ // audit 11.11 : le Verlauf garde la réponse MONTRÉE (la citation du manuel, pas le refus qu'elle remplace)
   };
   const stellenStets = useRef(stellen); useEffect(() => { stellenStets.current = stellen; });
-  const auftragNimm = useAuftragPost({ an: gross, wissen: wissenQ, text, setText, stellen });   /** JOSAN UNTERWEGS (24.12, unterwegs.js) : la phrase dite devient une réponse courte, une phrase que Josan prépare déjà, ou la réponse à SA question. */
+  const auftragNimm = useAuftragPost({ an: voll, wissen: wissenQ, text, setText, stellen });   /** JOSAN UNTERWEGS (24.12, unterwegs.js) : la phrase dite devient une réponse courte, une phrase que Josan prépare déjà, ou la réponse à SA question. */
   /** S5 24.12 : la phrase rendue par l'IA passe aussi par les phrases courtes de tous les jours (« Was ist heute wichtig? »). Jamais un « Ja », un « Nein » ni un bouton : l'IA ne confirme rien. */
   const kiUnterwegs = (q, { kiSatz, ersetzt, dauerId, tiefe, w0, istOrdre }) => {
     const u = unterwegs(q, { welt: w0, kontext, faden: [], ordre: istOrdre, kennt: (s) => { const y = frageStellen(s, kontext, w0); return !!y.erkannt && !y.refus && !y.praezisierung && ((y.frageStand && y.frageStand.id) || true); }, jetzt: jetzt || new Date() }, true);
@@ -633,7 +633,7 @@ export default function AssistentFrage({
     return true;
   };
   const folge = (q, w0) => { const z0 = faden.at(-1); return (z0 && z0.f && z0.f.weiter) || (kontoHandelnAn() && (vorFolge(q) || (!!(kontext && kontext.drole) && ganzerAmtSatz(q, { welt: w0, ordre: (s) => !!bueroBefehl(s, { welt: w0, kontext, jetzt: jetzt || new Date() }) })) || ganzerKurzAuftrag(q, { faden, woerter: woerterDerWelt(w0), drole: (kontext && kontext.drole) || null, jetzt: jetzt || new Date() }))) ? null : fragen.folge(q, { drole: (kontext && kontext.drole) || null, wahl: z0 && z0.f && (z0.f.folge || z0.f.kurz) ? z0.f.vorschlaege : null, woerter: woerterDerWelt(w0), jetzt: jetzt || new Date(), orteAm: (tage) => orteAnTagen(w0, tage), auftragOffen: !!(z0 && z0.befehl && z0.stand === "offen") }); }, folgeTun = (fo, q, gesprochen) => { if (fo.satz) return stellen(fo.satz, { gesprochen, tiefe: 1, zeigt: q }); unterwegsTun({ f: fo.f || { sprache: "de", art: "antwort", folge: true, saetze: [{ text: schirmVonSelbst(q) ? "Ich öffne dir die Seite dazu." : "Die Seite dazu steht hier als Knopf.", kopf: true }], gesten: [fo.geste] } }, q, null, gesprochen, 0); if (fo.geste && schirmVonSelbst(q)) ausfuehren({ e: null }, fo.geste); return undefined; };
-  const merken = (q, f0, zeit) => { const f = sprache === "de" && kontoHandelnAn() ? fadenGewacht([{ text: worte.current.get(q) || q, f: f0 }], wachWelt)[0].f : f0; fragen.antwort(q, f0, woerterDerWelt(weltBasis())); const neu = verlaufMerken(sp, verlaufEintrag({ text: worte.current.get(q) || q, sprache, art: f.art, saetze: f.saetze, zeit })); if (neu && gross) setVerlauf(neu); };
+  const merken = (q, f0, zeit) => { const f = sprache === "de" && kontoHandelnAn() ? fadenGewacht([{ text: worte.current.get(q) || q, f: f0 }], wachWelt)[0].f : f0; fragen.antwort(q, f0, woerterDerWelt(weltBasis())); const neu = verlaufMerken(sp, verlaufEintrag({ text: worte.current.get(q) || q, sprache, art: f.art, saetze: f.saetze, zeit })); if (neu && voll) setVerlauf(neu); };
 
   // ------------------------------------------------------------
   //  Wortlaut 456 ④ — LE OUI, LE NON, ET LE RETOUR EN ARRIÈRE D'UN ORDRE.
@@ -656,12 +656,12 @@ export default function AssistentFrage({
       const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitBueroTueren(mitEmpfaengerTueren(mitKontoTueren(mitVollTueren(tueren)))), speicher: sp, frage: x.text, wahl: kontoHandelnAn(), ausstand }); gemeldet(x, lauf); if (fragen.nachAuftrag) fragen.nachAuftrag();   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
       fadenSetzen(x.id, { lauf, stand: "lauf" }); if (lauf && lauf.ok && !x.weiterAlle && kontext && kontext.drole && denktAn()) { const frisch = () => { try { return weltStets.current() || weltJetzt(); } catch { return weltJetzt(); } }; new Promise((r) => setTimeout(r, 1200)).then(() => { const w0 = frisch(), { o, lies } = karteLesen(w0); return folgenLesen(x.befehl, { welt: w0, kontext, jetzt: jetzt || new Date(), lies, waehlen: (b, satz) => fehltKnoepfe(b, satz, { ...o, lies }) }); }).then((weiter) => { if (weiter.length) fadenSetzen(x.id, { weiter }); }, () => {}); }   // S1 25.12 (josan:wily_denkt_weiter_1225) : was als Nächstes kommt
       if (x.entwurfId) entwurfNachLauf(sp, x.entwurfId, lauf);   // AUDIT2-1113 A2-outils-04 : la ligne prend l'état réel du lauf (SMART JA5 : le oui solde la ligne « wartet auf Ja »)
-      if (gross) setAuftraege(auftraegeLesen(sp));
+      if (voll) setAuftraege(auftraegeLesen(sp));
       if (x.dauerId) dauerGetan(x.dauerId);
     } finally { setLaeuft(false); jaRef.current = false; if (fadenHalter) fadenSetzen(x.id, { laeuft: false }); }
   };
   const weiterMachen = async (x, liste) => { const neu = liste.map((w) => { zaehler.current += 1; return { id: `a${zaehler.current}`, text: w.text, befehl: w.befehl, stand: "offen", laufId: laufIdNeu(), zeit: (jetzt || new Date()).toISOString(), ...(liste.length > 1 ? { weiterAlle: true } : {}) }; }); setFaden((l) => [...l.map((y) => (y.id === x.id ? { ...y, weiter: (y.weiter || []).filter((w) => !liste.includes(w)) } : y)), ...neu]); mitwachsen(ende.current); for (const [i, z] of neu.entries()) if (liste[i].alle) await befehlJa(z); };   // Geld und Endgültiges : nur die Karte, ihr eigenes « Ja »
-  const befehlNein = (x) => { nehmen(x, false); fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); if (x.entwurfId) { entwurfSchliessen(sp, x.entwurfId, false); if (gross) setAuftraege(auftraegeLesen(sp)); } };   // SMART JA5 : le non écarte la ligne « wartet auf Ja »
+  const befehlNein = (x) => { nehmen(x, false); fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); if (x.entwurfId) { entwurfSchliessen(sp, x.entwurfId, false); if (voll) setAuftraege(auftraegeLesen(sp)); } };   // SMART JA5 : le non écarte la ligne « wartet auf Ja »
   const befehlZurueck = async (x) => {
     if (laeuft || !x || !x.lauf) return;
     setLaeuft(true);
@@ -687,7 +687,7 @@ export default function AssistentFrage({
       const nein = await laufNehmen(`${x.entwurfId || x.laufId}:gegen`, a.titel);
       const r = nein ? { ok: false, refus: nein, bericht: [] } : await auftragAusfuehren(a, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text, wahl: kontoHandelnAn(), ausstand });
       if (fragen.nachAuftrag) fragen.nachAuftrag(); fadenSetzen(x.id, nein && nein.code === "server_stumm" ? { gegenRefus: nein } : { gegen: r });
-      if (gross) setAuftraege(auftraegeLesen(sp));
+      if (voll) setAuftraege(auftraegeLesen(sp));
     } finally { setLaeuft(false); jaRef.current = false; }
   };
   // « Mach das rückgängig » : la carte du dernier ordre revient en bas du fil, avec son propre oui.
@@ -798,7 +798,7 @@ export default function AssistentFrage({
         tueren: eins ? { ...(tueren || {}), sende: () => josanRelaisStellen(v.meldung, { ansicht: v.ansicht }) } : tueren, speicher: sp, frage: eintrag.text, wahl: kontoHandelnAn(), ausstand,
       });
       setErgebnis(relaisErgebnis(r)); if (r && r.ok) { fadenSetzen(eintrag.id, { relaisGesendet: true }); relaisStellen(v.meldung); }   // SMART CH4 (12.11) : la question rangée pour la Lage du profil cible (smart.staffelstab_lage ; AUS : aucun appel)   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif ; revue 11.11 : parti, il ne repart pas au 2e clic
-      if (gross) setAuftraege(auftraegeLesen(sp));
+      if (voll) setAuftraege(auftraegeLesen(sp));
     } finally { setLaeuft(false); }
   };
 
@@ -903,12 +903,12 @@ export default function AssistentFrage({
         </nav>
       ) : null}
 
-      {gross && reiter === "auftraege" ? (
+      {voll && reiter === "auftraege" ? (
         <AuftraegeListe auftraege={auftraege} lage={auftraegeLage(auftraege, { jetzt: jetzt ? new Date(jetzt).toISOString() : null })}
           busy={laeuft} onAnnehmen={auftragAnnehmen} onVerwerfen={auftragVerwerfen} />
       ) : null}
 
-      {gross && reiter === "heute" ? (
+      {voll && reiter === "heute" ? (
         <HeuteReiter busy={laeuft} liste={kontext && kontext.drole ? { profil: kontext.drole, welt: fileWeltJetzt() || null, auftraege, jetzt, schreibRechte: kontext.schreibRechte || null, plan: () => { const w = weltBasis() || {}, d = w.data || {}; return { weeks: d.weeks, sd: d.stammdaten, antraege: w.antraege }; }, oeffnen: (z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false), onAuftrag: (a) => { setReiter("gespraech"); auftragNimm(a); } } : null}
           lage={heuteLage({ profil: kontext && kontext.drole, welt: fileWeltJetzt() || null, auftraege,
             dauerauftraege: dauer, aufschuebe, jetzt: (jetzt || new Date()).toISOString() })}
@@ -917,7 +917,7 @@ export default function AssistentFrage({
           onNeu={dauerNeu} onStand={dauerStand} person={kontext && kontext.person ? kontext.person.name : null} onKonto={(v) => stellen(v.satz, { vorbereitung: v })} />
       ) : null}
 
-      {gross && reiter === "favoriten" ? (
+      {voll && reiter === "favoriten" ? (
         <div className="ja-liste" data-anker="assistent.favoriten">
           {favoriten === null ? <p className="ja-stumm">{tt("Die Favoriten dieses Geräts sind nicht lesbar.")}</p>
             : !favoriten.length ? <p className="ja-stumm">{tt("Noch kein Favorit. Der Stern an einer Frage merkt sie hier.")}</p>
@@ -931,7 +931,7 @@ export default function AssistentFrage({
         </div>
       ) : null}
 
-      {gross && reiter === "verlauf" ? (
+      {voll && reiter === "verlauf" ? (
         <div className="ja-liste" data-anker="assistent.verlauf">
           {verlauf === null ? <p className="ja-stumm">{tt("Der Verlauf dieses Geräts ist nicht lesbar.")}</p>
             : !verlauf.length ? <p className="ja-stumm">{tt("Noch keine Frage auf diesem Gerät.")}</p>
@@ -982,9 +982,9 @@ export default function AssistentFrage({
                 <p className="ja-briefing" data-anker="assistent.briefing">{tt("Das Wichtigste für heute")}</p>
               ) : null}
               {viel && !x.briefing ? (
-                <div className="ja-frage" data-anker="assistent.frage" style={gross ? undefined : { paddingInlineEnd: "var(--sp-4)" }}>
+                <div className="ja-frage" data-anker="assistent.frage" style={voll ? undefined : { paddingInlineEnd: "var(--sp-4)" }}>
                   <span className="ja-frage-t">{x.text}</span>
-                  {gross ? <button type="button" className={"ja-ic" + (istFavorit(favoriten, x.text) ? " ja-ic-an" : "")}
+                  {voll ? <button type="button" className={"ja-ic" + (istFavorit(favoriten, x.text) ? " ja-ic-an" : "")}
                     data-anker="assistent.stern" aria-pressed={istFavorit(favoriten, x.text)}
                     title={tt(istFavorit(favoriten, x.text) ? "Favorit entfernen" : "Als Favorit merken")}
                     aria-label={tt(istFavorit(favoriten, x.text) ? "Favorit entfernen" : "Als Favorit merken")}

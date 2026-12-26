@@ -648,7 +648,7 @@ const _roh = {
   // ============================================================
   async durchfuehrungSetzen({ sid, tag, person, ort, schichtDatum, status,
     grundId, notiz, akteur, rolle, baustelle, datumLabel, maId,
-    kanal = "einsatzleiter", erwartet = null } = {}) {   // REV-ZB-19 : `erwartet` = le statut de Durchführung que l'écran VOYAIT (absent : pas de contrôle)
+    kanal = "einsatzleiter", erwartet = null, trotzAbsage = false } = {}) {   // REV-ZB-19 : `erwartet` = le statut de Durchführung que l'écran VOYAIT (absent : pas de contrôle)
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler); if (status === "durchgefuehrt" && tagInDerZukunft(schichtDatum || tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : « durchgeführt » ouvre la paie — jamais avant le jour de la Schicht
     const id = zeitbefundId({ sid, tag, person });
@@ -664,7 +664,7 @@ const _roh = {
       tag: ort.weekTag, name, maId: maId || null,
       schichtKey: zurueck.durchfuehrung.schichtSchluessel,
       status, grundId, notiz, akteur, rolle, baustelle, datumLabel,
-      schichtDatum: schichtDatum || tag, ...(erwartet != null ? { gesehen: clean(erwartet) || "offen" } : {}),   // P051-F4 : la porte de la Durchführung juge aussi ce que l'écran voyait
+      schichtDatum: schichtDatum || tag, ...(trotzAbsage ? { trotzAbsage: true } : {}), ...(erwartet != null ? { gesehen: clean(erwartet) || "offen" } : {}),   // P051-F4 : la porte de la Durchführung juge aussi ce que l'écran voyait
     });
     const quelle = quelleVon({ wer: akteur, wann: jetztIso(), kanal });
     // 17.10.2026 (BUGS-947 · train 4, D1) — LE SECOND CLIC QUI N'A RIEN
