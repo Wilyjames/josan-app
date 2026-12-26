@@ -21,6 +21,14 @@ function sorten(l, gesteVon) {
 }
 /** Heute ausgeführt oder zurückgenommen : wie `ausListe` und der Server der Steuerung. */
 export const heuteVon = (alle, jetzt) => { const tag = berlinUhr(jetzt).slice(0, 10); return L(alle).filter((a) => a && !istLohnAuftrag(a) && [a.ausgefuehrt_am, a.rueckgaengig_am].some((t) => berlinUhr(t).slice(0, 10) === tag)); };
+/** Je Schritt eine kurze Zeile, für « gestern », « am Montag », « diese Woche » : getan (allein oder nach einem Ja), zurückgenommen, nicht geklappt, vorgeschlagen (wartete auf ein Ja). Ohne Namen, ohne Lohn. */
+export const RUECKBLICK = 62;
+export function rueckblick(l, { jetzt, gesteVon = () => null } = {}) {
+  const ab = new Date(new Date(jetzt).getTime() - RUECKBLICK * 864e5).toISOString().slice(0, 10), aus = [];
+  for (const a of L(l)) { if (!a || istLohnAuftrag(a)) continue; const g = gesteVon(a.geste), thema = txt(g && g.text) || "Schritt ohne Beschreibung", person = personVon(a), dazu = (zeit, art) => { const tag = berlinUhr(zeit).slice(0, 10); if (tag >= ab) aus.push({ tag, art, thema, person }); };
+    if (a.stufe === 2 || a.stufe === 3) dazu(a.erstellt_am, "vorschlag"); if (a.status === "ausgefuehrt") dazu(a.ausgefuehrt_am, a.stufe === 3 ? "nachJa" : "allein"); else if (a.status === "rueckgaengig") dazu(a.rueckgaengig_am, "zurueck"); else if (a.status === "fehler") dazu(a.ausgefuehrt_am, "fehler"); }
+  return aus;
+}
 /** @param mein (a) → ist das für diese Person ? (die Leitung : alles). → null : nicht gelesen */
 export function tagUndNacht(alle, { jetzt, gesteVon = () => null, mein = () => true, gestoppt = null, domaeneVon = () => null } = {}) {
   if (!Array.isArray(alle)) return null;
@@ -30,6 +38,7 @@ export function tagUndNacht(alle, { jetzt, gesteVon = () => null, mein = () => t
   return {
     heute: { zahl: getan.length, allein: getan.filter((a) => a.stufe !== 3).length, nachJa: getan.filter((a) => a.stufe === 3).length, zurueck: l.filter((a) => a.status === "rueckgaengig").length, fehler: l.filter((a) => a.status === "fehler").length,
       sorten: sorten(getan, gesteVon).map(({ l: z, ...g }) => ({ ...g, allein: z.filter((a) => a.stufe !== 3).length })) },
+    zeilen: rueckblick(alle.filter((a) => a && mein(a)), { jetzt, gesteVon }),
     nacht: { zahl: laeuft.length, personen: personenIn(laeuft), angehalten: gestoppt ? nacht.length - laeuft.length : null, bis: bis.slice(11),
       sorten: sorten(laeuft, gesteVon).map(({ l: z, ...g }) => { const u = z.map((a) => berlinUhr(a.einspruch_bis)).filter((t) => t > j).sort(); return { ...g, ab: u.length === z.length ? u[0] : "", ids: z.filter((a) => a.darf_entscheiden !== false).map((a) => a.id) }; }) },
   };
