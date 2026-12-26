@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/181550115543/scratchpad; cd $S/e; cp $S/w/kn.test.js src/__tests__/wily-1224/zzkn.test.js; Q="$1" AUS=$S/kn.txt npx vitest run src/__tests__/wily-1224/zzkn.test.js 2>&1 | grep rror; rm src/__tests__/wily-1224/zzkn.test.js; cat $S/kn.txt
