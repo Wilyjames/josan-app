@@ -9,6 +9,13 @@ import { entwurfFuer, stelleLesen, stelleZeile } from "./weiterTeam.js";
 
 const lies = () => (vierAppsAn() ? reiseFuer("team") : null);
 export const useReise = () => useSyncExternalStore(reiseAbo, lies, () => null);
+/** Die Zeile der Ankunft kommt, wächst oder geht : der Rahmen von Team misst seine Höhe neu (useResthoehe hört auf « resize »). */
+export function useRahmenMass(ref, da) {
+  useEffect(() => {
+    if (!da || !ref.current || typeof ResizeObserver !== "function") return undefined; const mess = () => window.dispatchEvent(new Event("resize")), ro = new ResizeObserver(() => window.requestAnimationFrame(mess)); ro.observe(ref.current);
+    return () => { ro.disconnect(); window.requestAnimationFrame(mess); };
+  }, [ref, da]);
+}
 
 export function useSacheEntwurf(faden, text, setText, darf = true) {
   const r = useReise(), jetzt = useRef(text); useEffect(() => { jetzt.current = text; }, [text]);
@@ -26,7 +33,7 @@ export function useRueckNachricht(ref, rueck) {
     const halt = () => { window.clearInterval(uhr); for (const g of GESTEN) window.removeEventListener(g, halt, true); };
     const schritt = () => {
       const t = Date.now(); if (t - t0 > FRIST || (ruhig && t - ruhig > RUHE)) { halt(); return; }
-      const z = ref.current && [...ref.current.querySelectorAll("[data-eintrag]")].find((e) => e.getAttribute("data-eintrag") === ziel), box = z && z.closest(".msgs"); if (!box) return;
+      const z = ref.current && [...ref.current.querySelectorAll("[data-eintrag]")].find((e) => e.getAttribute("data-eintrag") === ziel), box = z && z.closest(".msgs, .bubbles"); if (!box) return;
       const a = z.getBoundingClientRect(), b = box.getBoundingClientRect(), vor = box.scrollTop; box.scrollTop = vor + a.top - b.top - Math.max(0, (b.height - a.height) / 2); if (Math.abs(box.scrollTop - vor) > 2) ruhig = 0; else ruhig ||= t;
     };
     for (const g of GESTEN) window.addEventListener(g, halt, { capture: true, passive: true }); uhr = window.setInterval(schritt, 120); return halt;

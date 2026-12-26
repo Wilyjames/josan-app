@@ -11,3 +11,7 @@ html[data-komm-voll] .km-ankunft+#komm-maquette.teamapp{margin-top:0}
 #komm-maquette.teamapp .km-weiter .va-wort{flex:1 0 100%}
 #komm-maquette.teamapp .bub>.km-weiter{margin:8px 0 0;padding:8px 0 2px}
 #komm-maquette.teamapp .km-weiter-chat .va{margin:0;padding:8px 16px;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
+/* Die Feuille von Team streckt jeden Knopf eines Menüs auf die ganze Breite ; diese stehen nebeneinander. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-weiter .va button.va-knopf.va-knopf{display:inline-flex;flex:0 0 auto;width:auto;height:auto;min-height:36px;margin:0;padding:0 12px;border-radius:8px;font-size:13.5px;line-height:20px}
+@media (hover:none),(pointer:coarse){#komm-maquette#komm-maquette#komm-maquette.teamapp .km-weiter .va button.va-knopf.va-knopf{min-height:44px}}
+#komm-maquette.teamapp .km-akte .km-weiter-chat .va{padding:4px 0 0;border:0}

@@ -3,6 +3,7 @@
 //    <TeamAnkunft faden={cur} />                 mit welcher Sache man in Team ankommt, « Zurück zu … », und « In die Nachricht »
 //    <WeiterNachricht m={m} data={…} />          unter einer Nachricht : die Sache, von der sie spricht, in Smart, Wily und Zwilling
 // ============================================================
+import { useRef } from "react";
 import { tt } from "../../../i18n.js";
 import Ankunft from "../../../components/vierApps/Ankunft.jsx";
 import Weiter from "../../../components/vierApps/Weiter.jsx";
@@ -10,12 +11,12 @@ import { reiseNachtragen } from "../../../lib/vierApps/reise.js";
 import { sacheWort } from "../../../lib/vierApps/sache.js";
 import { vierAppsAn } from "../../../lib/vierApps/schalter.js";
 import { sachenVon, stelleZeile } from "./weiterTeam.js";
-import { useReise } from "./weiterTeamHaken.js";
+import { useRahmenMass, useReise } from "./weiterTeamHaken.js";
 import "./weiterTeam.css";
 
 export function TeamAnkunft({ faden = "", schreibt = false }) {
-  const r = useReise(); if (!r) return null;
-  return <div className="km-ankunft no-print" data-eintrag={stelleZeile(faden)}><Ankunft app="team">{() => (schreibt && !r.faden ? <div className="va-wahl"><button type="button" className="va-knopf" data-geste="weiter-in-nachricht" onClick={() => reiseNachtragen(r.nr, { faden, gelegt: false, satz: "", statt: null, wahl: null })}>{tt("In die Nachricht")}</button></div> : null)}</Ankunft></div>;
+  const r = useReise(), ref = useRef(null); useRahmenMass(ref, !!r); if (!r) return null;
+  return <div ref={ref} className="km-ankunft no-print" data-eintrag={stelleZeile(faden)}><Ankunft app="team">{() => (schreibt && !r.faden && !r.wahl && !r.statt ? <div className="va-wahl"><button type="button" className="va-knopf" data-geste="weiter-in-nachricht" onClick={() => reiseNachtragen(r.nr, { faden, gelegt: false, satz: "", statt: null, wahl: null })}>{tt("In die Nachricht")}</button></div> : null)}</Ankunft></div>;
 }
 
 export function WeiterNachricht({ m, data = null, vorher = null }) {
