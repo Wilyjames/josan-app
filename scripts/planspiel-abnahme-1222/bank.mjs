@@ -77,6 +77,15 @@ export function kartelesen(datei) {
   return aus;
 }
 
+/** Die Stadt ist da: die alte meldet PL_BEREIT ; die von heute liegt im Rahmen stadt.html und ist bereit, wenn sie gezeichnet ist (FERTIG) und kein Teil mehr gelesen wird (REST.wird). Der Rahmen wird jedes Mal neu gesucht: neue Daten ersetzen ihn (A6, 26.12.2026). */
+async function stadtBereit(page, frist = 90000) {
+  for (const bis = Date.now() + frist; Date.now() < bis; await page.waitForTimeout(250)) {
+    if (await page.evaluate(() => window.PL_BEREIT === true).catch(() => false)) return true;
+    for (const f of page.frames()) if (/\/stadt\.html/.test(f.url()) && await f.evaluate(() => !!window.FERTIG && typeof REST !== "undefined" && !REST.wird).catch(() => false)) return true;
+  }
+  return false;
+}
+
 /** quelle : l'adresse d'un serveur « vite » local ; le banc sert alors les fichiers source, sans build (une machine de 15 Go ne finit plus le build, 24.12.). */
 export async function bankStarten({ karte, an = [], ohne = [], dist, quelle = null, bauen = !dist && !quelle, neueWelt = false, zusatz = "", nachSchreiben = null, weltFertig = null, welt = null } = {}) {
   if (!karte) throw new Error("karte : le fichier des clés de la prod manque (docs/plan-1217/controle/CLES-PROD-….tsv du bus)");
@@ -175,7 +184,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, quelle = nu
     if (!(await page.waitForSelector(':is([data-anker="zentrale.zwilling.mein_zwilling.stadt"], [data-geste="planspiel-reiter-planspiel"]):visible', { timeout: 30000 }).then(() => true, () => false))) { s.griff = "onglet Planspiel absent"; return s; }
     const t1 = performance.now();
     await page.click(':is([data-anker="zentrale.zwilling.mein_zwilling.stadt"], [data-geste="planspiel-reiter-planspiel"]):visible');
-    if (!(await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }).then(() => true, () => false))) { s.griff = "ville non prête"; return s; }
+    if (!(await stadtBereit(page))) { s.griff = "ville non prête"; return s; }
     s.zeiten.stadtBereit = Math.round(performance.now() - t1);
     await page.waitForFunction(() => !!(window.PL_APP && window.PL_APP.lesen), null, { timeout: 60000 }).catch(() => {}); s.zeiten.gelesen = Math.round(performance.now() - t1);
     await s.ruhig(20000);

@@ -741,9 +741,9 @@
    "id": "assistent.entwurfVorbereiten",
    "titre_de": "Auftrag als Entwurf vorbereiten (wartet auf Ja)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:584",
-    "src/modules/assistent/components/AssistentFrage.jsx:584",
-    "src/modules/assistent/components/AssistentFrage.jsx:584",
+    "src/modules/assistent/components/AssistentFrage.jsx:587",
+    "src/modules/assistent/components/AssistentFrage.jsx:587",
+    "src/modules/assistent/components/AssistentFrage.jsx:587",
     "src/modules/assistent/handeln.js:95",
     "src/modules/assistent/handeln.js:197"
    ],
@@ -782,7 +782,7 @@
    "id": "assistent.befehlAblehnen",
    "titre_de": "Auftrag ablehnen (Nein)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:653",
+    "src/modules/assistent/components/AssistentFrage.jsx:656",
     "src/modules/assistent/handeln.js:203"
    ],
    "ecrit": [
@@ -830,8 +830,8 @@
    "id": "assistent.auftragAusfuehren",
    "titre_de": "Auftrag nach Ja ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:646",
-    "src/modules/assistent/components/AssistentFrage.jsx:648",
+    "src/modules/assistent/components/AssistentFrage.jsx:649",
+    "src/modules/assistent/components/AssistentFrage.jsx:651",
     "src/modules/assistent/handeln.js:281",
     "src/lib/assistent/auftragLauf.js:224"
    ],
@@ -920,7 +920,7 @@
    "id": "assistent.auftragZuruecknehmen",
    "titre_de": "Ausgeführten Auftrag rückgängig machen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:659",
+    "src/modules/assistent/components/AssistentFrage.jsx:662",
     "src/modules/assistent/vollHandelnTueren.js:85",
     "src/lib/assistent/auftragLauf.js:328"
    ],
@@ -948,7 +948,7 @@
    "appels": [
     "src/modules/assistent/vollHandelnTueren.js:77",
     "src/modules/assistent/vollHandelnTueren.js:94",
-    "src/modules/assistent/components/AssistentFrage.jsx:801"
+    "src/modules/assistent/components/AssistentFrage.jsx:804"
    ],
    "ecrit": [
     {
@@ -982,7 +982,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:784",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:787",
      "quoi": "meldung du relais (porte sende)",
      "devrait": false
     },
@@ -998,8 +998,8 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:788",
-    "src/modules/assistent/components/AssistentFrage.jsx:788",
+    "src/modules/assistent/components/AssistentFrage.jsx:791",
+    "src/modules/assistent/components/AssistentFrage.jsx:791",
     "src/modules/smart/relaisRepository.js:42"
    ],
    "ecrit": [
@@ -1054,7 +1054,7 @@
    "id": "assistent.gesteAusfuehren",
    "titre_de": "Vorgeschlagene Geste ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:805",
+    "src/modules/assistent/components/AssistentFrage.jsx:808",
     "src/lib/assistent/geste.js:74",
     "src/lib/assistent/geste.js:84"
    ],
@@ -1092,8 +1092,8 @@
    "id": "assistent.auftragAnnehmen",
    "titre_de": "Auftrag aus der Liste annehmen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:820",
-    "src/modules/assistent/components/AssistentFrage.jsx:825"
+    "src/modules/assistent/components/AssistentFrage.jsx:823",
+    "src/modules/assistent/components/AssistentFrage.jsx:828"
    ],
    "ecrit": [
     {
@@ -1133,7 +1133,7 @@
    "id": "assistent.auftragVerwerfen",
    "titre_de": "Auftrag aus der Liste verwerfen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:834"
+    "src/modules/assistent/components/AssistentFrage.jsx:837"
    ],
    "ecrit": [
     {
@@ -1171,8 +1171,8 @@
    "id": "assistent.dauerauftragAnlegen",
    "titre_de": "Dauerauftrag anlegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:691",
-    "src/modules/assistent/components/AssistentFrage.jsx:693"
+    "src/modules/assistent/components/AssistentFrage.jsx:694",
+    "src/modules/assistent/components/AssistentFrage.jsx:696"
    ],
    "ecrit": [
     {
@@ -1207,7 +1207,7 @@
    "id": "assistent.dauerauftragStand",
    "titre_de": "Dauerauftrag pausieren, fortsetzen oder beenden",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:701"
+    "src/modules/assistent/components/AssistentFrage.jsx:704"
    ],
    "ecrit": [
     {
@@ -1242,9 +1242,9 @@
    "id": "assistent.dauerauftragGetan",
    "titre_de": "Dauerauftrag-Termin als erledigt buchen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:638",
-    "src/modules/assistent/components/AssistentFrage.jsx:541",
-    "src/modules/assistent/components/AssistentFrage.jsx:640"
+    "src/modules/assistent/components/AssistentFrage.jsx:641",
+    "src/modules/assistent/components/AssistentFrage.jsx:544",
+    "src/modules/assistent/components/AssistentFrage.jsx:643"
    ],
    "ecrit": [
     {
@@ -1366,8 +1366,8 @@
    "id": "assistent.rueckmeldungGeben",
    "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:848",
-    "src/modules/assistent/components/AssistentFrage.jsx:848",
+    "src/modules/assistent/components/AssistentFrage.jsx:851",
+    "src/modules/assistent/components/AssistentFrage.jsx:851",
     "src/modules/assistent/lernenRepository.js:29",
     "src/modules/assistent/lernenRepository.js:68"
    ],
@@ -1409,7 +1409,7 @@
    "id": "assistent.lernenZuruecksetzen",
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:851",
+    "src/modules/assistent/components/AssistentFrage.jsx:854",
     "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
@@ -1825,7 +1825,7 @@
       ]
      ],
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:584 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:587 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
      "stufen": {
       "1": "Ligne « wartet auf Ja » dans la Lage/Kompass (wartendeEntwuerfe)",
       "2": "Brouillon préparé, l'écran du geste ouvert seulement (niveau de la ligne < requis)",
@@ -1868,7 +1868,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:79",
       "2": "src/lib/assistent/wissen/vollHandeln.js:162",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:646",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:649",
       "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:155)",
       "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
      }
@@ -1895,7 +1895,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftragKarte.jsx:133",
       "2": "src/modules/assistent/components/AuftragKarte.jsx:135",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:659",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:662",
       "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
       "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
      }
@@ -1911,10 +1911,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:554"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:557"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:554 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:557 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
     "brancher": "Faire produire l'ordre par le jumeau sur un fait (file zwilling_fakten / Lage) : zustandLesen → auftragAusSatz → entwurfMerken, sans phrase"
    },
    "signal_aus": [
@@ -2069,8 +2069,8 @@
      },
      "ausfuehrung": {
       "1": "src/modules/assistent/zustaendig.js:95",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:332",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:784",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:334",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:787",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucune lecture des réponses pour régler le relais"
      }
@@ -2083,17 +2083,17 @@
    "ereignis": {
     "art": "signal",
     "quoi": "refus de droit dans une réponse de Wily",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:767"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:770"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:765 (relaisFuer au rendu de la réponse)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:768 (relaisFuer au rendu de la réponse)",
     "brancher": null
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "meldung relais (porte sende)",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:784",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:787",
      "soll": false
     },
     {
@@ -2146,9 +2146,9 @@
       "5": "Apprendre les gestes utiles"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:341",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:344",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:805",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:343",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:346",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:808",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucun apprentissage des gestes"
      }
@@ -2161,10 +2161,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "réponse de Wily portant un geste",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:341"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:343"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:341",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:343",
     "brancher": "Lier le geste à un fait de la file (Lage) au lieu d'une question"
    },
    "signal_aus": [
@@ -2225,7 +2225,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:65",
       "2": "src/modules/assistent/components/AuftraegeListe.jsx:98",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:820",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:823",
       "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -2289,7 +2289,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:112",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:132",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:693",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:696",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
      }
@@ -2299,7 +2299,7 @@
      "profil": "einsatzleiter",
      "ecran": "Wily › Heute → fil",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:638 (dauerGetan appelé après le oui l.532 ou le non l.535)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:641 (dauerGetan appelé après le oui l.532 ou le non l.535)",
      "stufen": {
       "1": "« fällig seit » dans Heute",
       "2": "« Jetzt vorbereiten »",
@@ -2310,7 +2310,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:102",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:105",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:904",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:907",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -2474,7 +2474,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/RueckmeldungLeiste.jsx:52",
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:839",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:842",
       "4": "Regler ohne Wirkung — aucun avis implicite",
       "5": "src/modules/assistent/lernenRepository.js:89"
      }
@@ -2499,9 +2499,9 @@
       "5": "Oublier les refus anciens"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:1072",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:1077",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:851",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:1075",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:1080",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:854",
       "4": "Regler ohne Wirkung — aucune remise automatique",
       "5": "Regler ohne Wirkung — aucun oubli dans le temps"
      }
@@ -2512,10 +2512,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "réponse affichée sous une question",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:1013"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:1016"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:1013 (zeigtRueckmeldung)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:1016 (zeigtRueckmeldung)",
     "brancher": null
    },
    "signal_aus": [
@@ -2984,28 +2984,28 @@
   {
    "id": "assistent.verlaufMerken",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:626"
+    "src/modules/assistent/components/AssistentFrage.jsx:629"
    ],
    "raison": "Historique des questions sur l'appareil (gedaechtnis.js ; sur le compte sous josan.gedaechtnis) : mémoire d'affichage, pas un geste métier."
   },
   {
    "id": "assistent.favoritUmschalten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:854"
+    "src/modules/assistent/components/AssistentFrage.jsx:857"
    ],
    "raison": "Favori d'une question (étoile), préférence de l'appareil."
   },
   {
    "id": "assistent.verlaufLeeren",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:936"
+    "src/modules/assistent/components/AssistentFrage.jsx:939"
    ],
    "raison": "Effacer l'historique de l'appareil : préférence locale."
   },
   {
    "id": "assistent.diktatErlauben",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:755",
+    "src/modules/assistent/components/AssistentFrage.jsx:758",
     "src/modules/assistent/stimme.js:47"
    ],
    "raison": "Accord du micro stocké en localStorage (josan:assistent:stimme) : préférence de l'appareil."
@@ -3013,7 +3013,7 @@
   {
    "id": "assistent.planSatzAblegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:1010"
+    "src/modules/assistent/components/AssistentFrage.jsx:1013"
    ],
    "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:27) ; rien n'est écrit au plan."
   },

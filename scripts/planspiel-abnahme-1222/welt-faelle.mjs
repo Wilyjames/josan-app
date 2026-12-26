@@ -8,7 +8,7 @@ const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(
 const NR = Math.round((Date.parse(HEUTE) - Date.parse(MONTAG)) / 864e5), TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 export const LEER = "Lindental Abzweig";
 export const weltFaelle = ({ tuevBis = null } = {}) => async (db) => {
-  if (NR > 4) throw new Error("welt-faelle : il faut un jour du lundi au vendredi (les Schichten à venir de cette semaine servent)");
+  if (NR > 5) throw new Error("welt-faelle : il faut un jour du lundi au samedi (les Schichten à venir de cette semaine servent)");
   const als = (k) => db.query("select set_config('request.jwt.claims', $1, false)", [k ? JSON.stringify({ sub: k.id, role: "authenticated" }) : ""]); await als(null);
   const hol = async (k, leer) => { const r = (await db.query("select value from public.app_state where key = $1", [k])).rows[0]; return r ? (typeof r.value === "string" ? JSON.parse(r.value) : r.value) : leer; };
   const setz = (k, v) => db.query("insert into public.app_state (key, value, version) values ($1, $2, 900001) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [k, JSON.stringify(v)]);
