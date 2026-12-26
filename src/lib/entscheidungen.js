@@ -1674,7 +1674,7 @@ export const SCHALTER_REGELN = Object.freeze([
       antwort: {
         text: "Kette wartet auf deine Antwort",
         ursache: "Die Kette hat dir eine Aufgabe gestellt. Sie geht weiter, sobald deine Aufgabe erledigt ist.",
-      },
+      }, zusage: { text: "Der Ersatz hat noch nicht zugesagt", ursache: "Die Kette wartet auf die Zusage der Person, die einspringt." }, steht: { text: "Eine Kette steht: Aufgabe blockiert", ursache: "Die Abteilung kann ihre Aufgabe nicht erledigen. Der Grund steht dabei." }, aufgabe_fehlt: { text: "Eine Kette steht: ihre Aufgabe fehlt", ursache: "Die Aufgabe wurde gelöscht oder storniert. Ohne sie geht die Kette nicht weiter." }, fehler: { text: "Ein Schritt einer Kette ging nicht", ursache: "Der Schritt wurde versucht und nicht gemacht. Er lässt sich wiederholen." }, vorbei: { text: "Eine Ersatz-Kette ist nicht geschlossen", ursache: "Die Schicht ist vorbei, und nicht alle Schritte sind gemacht." },
     },
   },
   // P84 (T41) · QCM E4 (Inhaber, 30.10.2026) : la liste de travail du QM pour les écarts neufs (Audit 24-5).
