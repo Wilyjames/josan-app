@@ -133,6 +133,7 @@ josan-antwort.js
 stadt-sprechen.js
 liegt.js
 zuerst.js
+leit-lage.js
 antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
@@ -144,6 +145,7 @@ ruhe.js
 motoren-vorn.js
 ziel-plan.js
 motoren-klar.js
+leit-instrumente.js
 regler-zurueck.js
 vorschlag-schild.js
 dossier-stadt.js

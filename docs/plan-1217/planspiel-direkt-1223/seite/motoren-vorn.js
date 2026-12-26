@@ -67,7 +67,8 @@ const MOTV = (() => {
   /* ---- das Band ---- */
   const E = document.createElement('div'); E.id = 'motoren'; E.setAttribute('role', 'navigation'); E.setAttribute('aria-label', 'Die neun Motoren'); $('flaeche').before(E);
   const stand = MOTOR.map(() => RECH()), alt = [];
-  const schild = i => { const q = stand[i], w = q.s === 'fehlt' && BALD ? 'liest …' : WORT[q.s]; return `<span class="mvn"><i class="pkt"></i><b>${kurz[i]}</b> <i class="mvs">${w}</i></span> <span class="mvz">${q.z ? `<b>${q.z}</b>${q.e ? ` ${q.e}` : ''}` : q.s === 'zu' ? `<em class="mvl">${ico('lock')}</em>` : `<em>${q.w || w}${q.s === 'rechnet' ? ' …' : ''}</em>`}</span> <span class="mvt">${q.t}</span>`; };
+  const LI = () => window.LEITI && window.LEITI.an ? window.LEITI : null;   /* Leitstand: dieselben neun, eine Form (leit-instrumente.js) */
+  const schild = i => { const q = stand[i]; if (LI() && q.I) return LI().schild(i, q, kurz[i]); const w = q.s === 'fehlt' && BALD ? 'liest …' : WORT[q.s]; return `<span class="mvn"><i class="pkt"></i><b>${kurz[i]}</b> <i class="mvs">${w}</i></span> <span class="mvz">${q.z ? `<b>${q.z}</b>${q.e ? ` ${q.e}` : ''}` : q.s === 'zu' ? `<em class="mvl">${ico('lock')}</em>` : `<em>${q.w || w}${q.s === 'rechnet' ? ' …' : ''}</em>`}</span> <span class="mvt">${q.t}</span>`; };
   const schildH = i => `<button type="button" data-do="motor:${i}" data-motor="${i}"></button>`;
   /* Drei Gruppen (DOSSIER-SMART-1225.md): dieselben neun, geordnet nach dem, was man mit ihnen tut */
   const GRM = [['Verstehen', [5, 2, 1]], ['Entscheiden', [0, 3, 4]], ['Kontrollieren', [6, 8, 7]]], folge = DOS.an ? GRM.flatMap(g => g[1]) : MOTOR.map((_, i) => i);
@@ -83,8 +84,8 @@ const MOTV = (() => {
   if (DOS.an) { ACT.mvgr = g => { const zu = !G[g].classList.contains('zu'); GZ[g] = zu ? 1 : 0; gPlatz(); if (zu) gZu(g, true); }; }
   /* ---- das Feld eines Motors: beim Zeigen und beim Tastatur-Fokus (Chef, 25.12.2026) : wie es steht, was er sagt. EIN Feld für alle neun ; es liegt über der Seite, damit das Band rollen darf und an keinem Rand etwas fehlt. ---- */
   const blase = document.createElement('div'); blase.id = 'mvblase'; blase.setAttribute('role', 'tooltip'); blase.hidden = true; E.after(blase); let BI = -1;
-  const standT = i => { const q = stand[i], w = q.s === 'fehlt' && BALD ? 'liest …' : WORT[q.s]; return { w, e: [q.z && q.z !== '–' ? q.z : q.w && q.w !== w && q.s !== 'fehlt' ? q.w + ':' : '', q.z && q.z !== '–' ? q.e : '', q.t].filter(Boolean).join(' ').replace(/([^\s,:]) (zuerst|dann)\b/, '$1, $2').replace(/^(Heute|Jetzt) /, '$1: ') }; };
-  const blaseT = i => { const x = standT(i); return `${DOS.an ? `<p class="mvbn">${MOTN[i][0]}</p>` : ''}<p class="mvbw" style="--t:${FARBE[stand[i].s]}"><i class="pkt"></i><b>${x.w[0].toUpperCase() + x.w.slice(1)}</b></p>${x.e ? `<p class="mvbe">${x.e}</p>` : ''}<p id="mvbs">${MOTN[i][1]}</p>`; };
+  const standT = i => { const q = stand[i], w = q.s === 'fehlt' && BALD ? 'liest …' : q.I ? q.w : WORT[q.s]; return { w, e: [q.z && q.z !== '–' ? q.z : q.w && q.w !== w && q.s !== 'fehlt' ? q.w + ':' : '', q.z && q.z !== '–' ? q.e : '', q.t].filter(Boolean).join(' ').replace(/([^\s,:]) (zuerst|dann)\b/, '$1, $2').replace(/^(Heute|Jetzt) /, '$1: ') }; };
+  const blaseT = i => { if (LI() && stand[i].I) return LI().blase(i, stand[i], MOTN[i][0]); const x = standT(i); return `${DOS.an ? `<p class="mvbn">${MOTN[i][0]}</p>` : ''}<p class="mvbw" style="--t:${FARBE[stand[i].s]}"><i class="pkt"></i><b>${x.w[0].toUpperCase() + x.w.slice(1)}</b></p>${x.e ? `<p class="mvbe">${x.e}</p>` : ''}<p id="mvbs">${MOTN[i][1]}</p>`; };
   const blaseZu = () => { if (BI < 0) return; K[BI].removeAttribute('aria-describedby'); BI = -1; blase.hidden = true; };
   const blaseAuf = (i, lang) => { if ((!lang && (!RUHE.an && !DOS.an || innerWidth <= 950)) || K[i].hasAttribute('aria-current')) return blaseZu(); if (BI >= 0 && BI !== i) K[BI].removeAttribute('aria-describedby'); BI = i; blase.innerHTML = blaseT(i); blase.hidden = false; K[i].setAttribute('aria-describedby', 'mvbs');
     const k = K[i].getBoundingClientRect(), v = blase.offsetParent ? blase.offsetParent.getBoundingClientRect() : { left: 0, top: 0 }, b = blase.offsetWidth; blase.style.left = Math.max(8, Math.min(k.left + 4, innerWidth - b - 8)) - v.left + 'px'; blase.style.top = k.bottom + 6 - v.top + 'px'; };
@@ -96,7 +97,7 @@ const MOTV = (() => {
     K.forEach((k, i) => { k.addEventListener('pointerdown', e => { war = false; if (e.pointerType !== 'touch') return; halt(); uhr = setTimeout(() => { uhr = 0; war = true; blaseAuf(i, true); }, 450); }); for (const a of ['pointerup', 'pointercancel', 'pointerleave']) k.addEventListener(a, halt); k.addEventListener('contextmenu', e => { if (uhr || war) e.preventDefault(); }); k.addEventListener('click', e => { if (!war) return; war = false; e.preventDefault(); e.stopImmediatePropagation(); }, true); });
     document.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') blaseZu(); }, true); }
   E.addEventListener('scroll', blaseZu, { passive: true }); E.addEventListener('keydown', e => { if (e.key === 'Escape' && BI >= 0) { e.stopPropagation(); blaseZu(); } });
-  const zeige = i => { const h = geh(schild(i)); if (alt[i] === h) return; alt[i] = h; K[i].innerHTML = h; K[i].dataset.z = stand[i].s; K[i].style.setProperty('--t', FARBE[stand[i].s]); { const x = standT(i), t = document.createElement('i'); t.innerHTML = `${MOTN[i][0]}: ${x.w}${x.e ? ', ' + x.e : ''}`; K[i].setAttribute('aria-label', t.textContent); } if (BI === i) blase.innerHTML = blaseT(i); gZahl(); };
+  const zeige = i => { const h = geh(schild(i)); if (alt[i] === h) return; alt[i] = h; K[i].innerHTML = h; K[i].dataset.z = stand[i].s; K[i].style.setProperty('--t', stand[i].I && LI() ? LI().FARBE[stand[i].I.stufe] : FARBE[stand[i].s]); { const x = standT(i), t = document.createElement('i'); t.innerHTML = `${MOTN[i][0]}: ${x.w}${x.e ? ', ' + x.e : ''}`; K[i].setAttribute('aria-label', t.textContent); } if (BI === i) blase.innerHTML = blaseT(i); gZahl(); };
   K.forEach((_, i) => zeige(i));
   let haltNr = -1, ruhe = false, sig = '', akt = -2, reihe = [], lauf = 0;
   const pause = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 250 }) : f => setTimeout(f, 60);
@@ -107,7 +108,7 @@ const MOTV = (() => {
   const rechne = i => {
     let q; const d = R.datenStand, an = AN.zahl() > 0, k = i + '|' + S.profil + '|' + S.fall /* je Profil: Geld sieht nicht jeder */; if (echtD !== d) { echtD = d; echt = {}; }
     if (an && MITAN.has(i) && echtV() && echt[k]) q = echt[k];
-    else { try { q = ERG[i](); } catch (e) { q = fehlt('Dieser Motor hat gerade kein Ergebnis.', 'nicht gerechnet'); } if (!an) { if (q.s !== 'rechnet') echt[k] = q; } else if (MITAN.has(i) && echtV() && q.z) q = { ...q, t: 'mit deiner Probe: ' + q.t }; }
+    else { try { q = ERG[i](); if (LI()) q = LI().erg(i, q); } catch (e) { q = fehlt('Dieser Motor hat gerade kein Ergebnis.', 'nicht gerechnet'); } if (!an) { if (q.s !== 'rechnet') echt[k] = q; } else if (MITAN.has(i) && echtV() && q.z) q = { ...q, t: 'mit deiner Probe: ' + q.t }; }
     stand[i] = q; zeige(i);
   };
   /* so viele Schilder, wie in eine Pause passen: höchstens 12 ms am Stück */
@@ -178,6 +179,6 @@ const MOTV = (() => {
   { const f = faelleVon('gf')[0]; if (f && GERECHNET(f.id)) R.fall(f.id); R.woche(); R.ziel('woche'); }
   /* Das Fenster „Die neun Motoren“ sagt zuerst denselben Satz wie das Schild. Für Ziel, Folgen und Plan stand dort eine zweite Zählung mit anderer Zahl: Sie entfällt, damit eine Frage eine Antwort hat. */
   MOTOR.forEach(([, , id], i) => { const alt = MSATZ[id] || (() => RE.m[id].satz), allein = ['ziel', 'folgen', 'plan'].includes(id); MSATZ[id] = () => { const q = stand[i]; if (q && q.s === 'zu') return q.t; if (!q || q.s === 'rechnet' || (q.s === 'fehlt' && !q.z)) return alt(); const t = [q.z, q.e, q.t].filter(Boolean).join(' ').replace(/(\S) zuerst\b/, (m, x) => (/[,:]/.test(x) ? m : x + ', zuerst')).replace(/^(Heute|Jetzt) /, '$1: '); return (/[.!?]$/.test(t) ? t : t + '.') + (allein ? '' : ' ' + alt()); }; });
-  return { stand, FKT, kurz, knoepfe, offen, puls, get fertig() { return ruhe && !reihe.length && !lauf && !R.laeuft; } };
+  return { stand, FKT, kurz, knoepfe, offen, puls, leit: () => { if (!LI()) return; alt.length = 0; echt = {}; sig = ''; stand.forEach((q, i) => { if (!q.I) stand[i] = LI().erg(i, q); zeige(i); }); puls(); }, get fertig() { return ruhe && !reihe.length && !lauf && !R.laeuft; } };
 })();
 window.MOTV = MOTV;

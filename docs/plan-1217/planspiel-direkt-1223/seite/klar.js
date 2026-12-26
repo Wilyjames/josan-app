@@ -44,7 +44,7 @@ const KLAR = (() => {
   /* ---------- Was in Gefahr ist: jede Schicht einmal, mit Grund. Quelle: der Wochenplan (rot) und die Fälle, die eine Schicht kosten ---------- */
   let GEF = null, EOI = null; const GRUND = { niemand: 'niemand eingeteilt', abwesend: 'Person ist abwesend', 'absage-gemeldet': 'Absage gemeldet', abgesagt: 'abgelehnt, Ersatz fehlt', fahrzeug: 'Fahrzeug oder Fahrer fehlt', tuev: 'Auto ohne TÜV', pflicht: 'Prüfungsschein fehlt' };
   const plan = PLAN, grundD = o => fkt(String(o.g || '').replace(/^Niemand/, 'niemand')) || 'nicht vollständig';
-  function gefahr() {
+  function gefahrApp() {
     if (GEF) return GEF; const m = new Map(), k = s => (s.d >= 0 ? 'd' + s.d : s.bn.toLowerCase() + '|' + s.von);
     plan().forEach(s => { if (OBJ[s.d].z === 'x' && s.bis > J()) m.set(k(s), { ...s, gr: grundD(OBJ[s.d]), f: '' }); });
     FALL.forEach(f => { const so = SORTE(f.id); if (!EINSATZ.test(so)) return; offen(f).forEach(s => { const x = m.get(k(s)), gr = so === 'posten' ? (stelle(f).n > 1 ? stelle(f).n + ' Personen fehlen' : (stelle(f).fn || 'eine Person') + ' fehlt') : GRUND[so]; if (x) { if (!x.f) { x.f = f.id; if (so === 'posten') x.gr = gr; } } else m.set(k(s), { ...s, gr, f: f.id }); }); });
@@ -52,6 +52,8 @@ const KLAR = (() => {
     m.forEach(s => { if (!s.f) { const f = FALL.find(q => EINSATZ.test(SORTE(q.id)) && offen(q).some(y => y.bn === s.bn) && (/niemand/i.test(s.gr) ? /^niemand/ : /TÜV/.test(s.gr) ? /^tuev/ : /fehl/.test(s.gr) ? /^posten/ : /^$/).test(q.id)); if (f) s.f = f.id; } });
     return (GEF = [...m.values()].sort((a, b) => a.von - b.von || (a.bn < b.bn ? -1 : 1)));
   }
+  /* Leitstand: Dazu kommt, was der Rechner offen findet (leit-instrumente.js) ; jede Zahl und jede Liste „in Gefahr“ liest hier. Ohne den Schalter bleibt es die Liste der App */
+  let GEFMIT = null; const gefahr = () => (GEFMIT ? GEFMIT(gefahrApp()) : gefahrApp());
   /* ---------- Funktion einer Schicht (aus dem Plan des Rechenkerns) ---------- */
   function fnVon(d) { if (!EOI) { EOI = new Map(Object.entries(ZUSATZ.kern.eo || {}).map(([id, x]) => [x, id])); EOI.e = new Map(L((ZUSATZ.kern.welt || {}).engagements).map(e => [e.engagementId, e])); } const e = EOI.e.get(EOI.get(d)); return e ? L(e.posten).map(p => (p.anzahl > 1 ? p.anzahl + ' × ' : '') + (FN[p.funktion] || p.funktion)).join(' und ') : ''; }
   /* „eine 150 SA fehlt“, „zwei Stellen fehlen“ → { n, fn } */
@@ -139,7 +141,7 @@ const KLAR = (() => {
   /* ---------- Die Woche auf einen Blick ---------- */
   /* Schichten dieser Woche, die noch kommen, nicht in Gefahr sind und noch keine Zusage haben */
   const wartet = () => { const g = new Set(gefahr().map(s => s.d)); return plan().filter(s => s.von > J() && !g.has(s.d) && stV(OBJ[s.d], 'Bestätigt')[1] !== 'ok'); };
-  let WOT = null; function woche() { if (WOT) return WOT; const l = plan(), t = [...new Set(l.map(s => s.tag))].sort(); if (!t.length) return (WOT = []); const g = gefahr(); return (WOT = t.map(x => { const q = l.filter(s => s.tag === x), y = g.filter(s => s.tag === x), offenZ = q.filter(s => s.von > J() && stV(OBJ[s.d], 'Bestätigt')[1] !== 'ok' && !y.some(z => z.d === s.d)).length; return { tag: x, kurz: tagKurz(x), n: q.length, rot: y.length, gelb: offenZ, vorbei: x < HEUTE(), heute: x === HEUTE() }; })); }
+  let WOT = null, WOG = null; function woche() { const g = gefahr(); if (WOT && WOG === g) return WOT; WOG = g; const l = plan(), t = [...new Set(l.map(s => s.tag))].sort(); if (!t.length) return (WOT = []); return (WOT = t.map(x => { const q = l.filter(s => s.tag === x), y = g.filter(s => s.tag === x), offenZ = q.filter(s => s.von > J() && stV(OBJ[s.d], 'Bestätigt')[1] !== 'ok' && !y.some(z => z.d === s.d)).length; return { tag: x, kurz: tagKurz(x), n: q.length, rot: y.length, gelb: offenZ, vorbei: x < HEUTE(), heute: x === HEUTE() }; })); }
   const PNPL = { gf: 1, ad: 1 };
-  return { fkt, FN, tagName, tagWort, tagKurz, tageW, uhr, sorte: f => SORTE(f.id), gruppe, GN, rang, nach, schichten, offen, wann, ort, titel, satz, karte, schild, frist, mittel, vorschlag, schritt: schrittNaechster, griff, log, logT, ereig: EREIG, gefahr, wartet, woche, summe, hs, fnVon, leitung: p => !!PNPL[p], kurzJahr };
+  return { fkt, FN, tagName, tagWort, tagKurz, tageW, uhr, sorte: f => SORTE(f.id), gruppe, GN, rang, nach, schichten, offen, wann, ort, titel, satz, karte, schild, frist, mittel, vorschlag, schritt: schrittNaechster, griff, log, logT, ereig: EREIG, gefahr, gefahrApp, gefMit: f => { GEFMIT = f; }, wartet, woche, summe, hs, fnVon, leitung: p => !!PNPL[p], kurzJahr };
 })();
