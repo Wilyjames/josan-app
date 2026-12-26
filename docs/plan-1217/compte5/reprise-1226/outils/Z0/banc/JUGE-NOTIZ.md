@@ -1,0 +1,1 @@
+- 26.12. 15:11, FONCTIONS-1 : q855, neu0, neu1, neu2, neuo und 46 von schwelle-1226 stehen in l5 (Lehrer E). Nie mehr zum Urteilen nehmen. geheimE : 1 Satz bekannt ; juge-Z0 : 14.
