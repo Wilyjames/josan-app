@@ -62,6 +62,8 @@ export function textDerSprache(roh, sprache) {
   const z = zahlenSchreiben(t, sprache), x = z !== t && sicherVerstanden(z, sprache) < sicherVerstanden(t, sprache) ? t : z;
   return x ? x[0].toLocaleUpperCase(sprache) + x.slice(1) : "";
 }
+/** So lange wartet ein schon gesagter Satz auf den Motor des Geräts, wenn der Server ausfällt. */
+export const NACH_MODELL_MS = 30000;
 /** Stille nach dem Start, ohne ein einziges Wort : dann « no-speech ». */
 export const STILLE_MS = 9000;
 /** Vosk schließt einen Satz nach 20 s Ton von selbst, auch mitten im Wort. Ab so viel Ton gilt sein Satzende nicht als Pause :
@@ -306,6 +308,19 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
     try { if (ctx && ctx.state !== "closed") ctx.close(); } catch { /* schon zu */ }
     try { if (h) h.zu(); } catch { /* schon zu */ }
   };
+  /** Der Server hat nicht geantwortet (Kontingent leer, zu langsam, Panne), und das Gerät hat seinen Motor noch nicht : der Satz geht nicht verloren, er wartet auf den Motor. */
+  const nachModell = async (ton) => {
+    wartetZweit = true; zustand("genauer", { text: "" }); let uhr = null, m = null; const teile = [];
+    const hoeren = async () => {
+      const st = await geraet.stand(); if (!st || !st.kann) throw new Error("kein Motor"); if (!st.da) { await ladenBisDa(); if (!motor && (fremd || hoertSprache("fr"))) GERAET.nurSprache(sprache); }
+      const liste = hausHolen(); if (liste) await Promise.race([liste, new Promise((ok) => { w.setTimeout(ok, 5000); })]);
+      if (fertig || !wartetZweit) return ""; m = geraet.hoerer({ saetze: null, onTeil: () => {}, onText: (t, mehr) => { if (mehr && mehr.woerter) woerter.push(...mehr.woerter); if (t) teile.push(String(t)); } });
+      for (let i = 0; i < ton.length; i += 4096) m.ton(ton.slice(i, i + 4096), ZWEIT_TAKT); return m.fertig();
+    };
+    const t = await Promise.race([hoeren(), new Promise((_, nein) => { uhr = w.setTimeout(() => nein(new Error("zu lange")), NACH_MODELL_MS); })]).catch(() => null); w.clearTimeout(uhr); try { if (m) m.zu(); } catch { /* schon zu */ }
+    if (!wartetZweit) return; wartetZweit = false; if (fertig || verworfen) return; if (t === null) { fertig = true; if (onEnde) onEnde("fehler:network"); return; }
+    nurServer = false; gehoert = String(t || "").trim() || teile.join(" ").trim(); ende(gehoert ? "ende" : "fehler:no-speech");
+  };
   const ende = (g) => {
     if (fertig || wartetZweit) return; if (g === "fehler:no-speech" && runde && runde.folge) g = "ende"; behaelt = !!runde && !verworfen && !!gehoert.trim() && (g === "ende" || gestoppt);
     if (fernDran && !verworfen && !gesagt && (gehoert.trim() || nurServer) && (g === "ende" || gestoppt) && aufnahmeLaenge > ZWEIT_TAKT * 0.3 && aufnahmeLaenge <= ZWEIT_TAKT * OHR_MAX_S) {
@@ -324,6 +339,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
         if (u && u.schlecht) { fertig = true; if (onText) onText("", false); if (onEnde) onEnde("fehler:unklar"); return; }
         if (u) return sag(u.text, u.mehr); if (v && !(t === "" && !v.haus && ohrGeraten())) { if (v.anderer && t === "") return sag(v.text, { gleich: { meinst: [v.text, v.anderer], schlecht: true } }); if (v.gleich) return sag(v.text, { gleich: v.gleich }); if (v.vertraut) return sag(v.text); }
         if (t === "" && !(v && v.haus) && ohrGeraten()) { fertig = true; if (onText) onText("", false); if (onEnde) onEnde("fehler:unklar"); return; }   // der Server hat nur geraten, das Gerät keinen Satz erkannt
+        if (!gehoert.trim() && t === null && nurServer) return nachModell(alles);
         if (!gehoert.trim()) { fertig = true; if (onEnde) onEnde(t === "" ? "fehler:no-speech" : "fehler:network"); return; }
         if (v) vorab = { n: woerter.length, p: Promise.resolve(v) }; ende(g);
       });

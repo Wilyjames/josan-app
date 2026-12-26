@@ -21,3 +21,7 @@ it("zweite Reihe : die Sache zuerst, das Amt danach ; eine Regel erfragt man ; n
 it("« Aufgabe » mit einem Vorlauf stellt keine Warnzeit um", () => { expect(sagt("aufgabe für mich tüv kombi 4 und drei tage vorher erinnern", "fuhrpark")).not.toMatch(/Stell die Frist/u); });
 it("das Passwort einer Person öffnet ihre Karte, auch mit dem Grund dahinter", () => { for (const s of ["setz der alba das passwort zurück sie kommt nicht rein", "enno hat sein passwort vergessen"]) expect([s, lies(s, "master").ziel]).toEqual([s, "g:konto_passwort"]); });
 it("eine Zustimmung ohne Sache wird gefragt, nie als Auftrag verstanden", () => { for (const s of ["Okay dann machen wir das so", "ja gut, so machen wir's", "dann lassen wir das so"]) expect([s, sagt(s, "chefin")]).toEqual([s, expect.stringMatching(/Was meinst du damit/u)]); expect(sagt("ja dann machen wir das morgen in testdorf", "chefin")).not.toMatch(/Was meinst du damit/u); });
+it("den TÜV mit seinem Datum eintragen und erinnert werden : das Datum am Wagen, nie die Vorwarnzeit der ganzen Firma", () => {
+  expect(sagt("Trag den TÜV vom Bus 5 bis 16.04.2028 ein und erinnere mich vier Wochen vorher.", "fuhrpark")).not.toMatch(/Stell die Frist/u);
+  expect(sagt("beim tüv will ich vier wochen vorher erinnert werden", "fuhrpark")).toBe("Stell die Frist für TÜV auf vier Wochen");
+});

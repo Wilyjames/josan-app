@@ -16,6 +16,7 @@
 //  was die Maske vorlädt — App, den MA-Einstieg, oder (ohne Merker) nichts.
 //  Bank : src/__tests__/r355-ma-schlank-weiche.test.js
 // ============================================================
+import { wilySteht } from "./nachDerLage.js";
 import { umgebungVonHost, HOSTS_PRODUKTION } from "./umgebung.js";
 // R3637A · 31.10.2026 : der Merker lebt in lib/letzteRolle.js (ohne Seiteneffekt) ; hier weitergereicht.
 import { letzteRolleLesen, letzteRolleMerken as merken } from "./letzteRolle.js"; import { nachDerWelle } from "./startSchlank.jsx";
@@ -24,7 +25,7 @@ export { LETZTE_ROLLE_KEY, letzteRolleLesen } from "./letzteRolle.js";
 let bereitGeplant = false;
 export function letzteRolleMerken(role) {
   merken(role); if (bereitGeplant || !role || typeof window === "undefined") return; bereitGeplant = true;
-  nachDerWelle(() => { import("./stimme/bereitHalten1225.js").then((m) => m.bereitHalten({ rolle: letzteRolleLesen() || role })).catch(() => {}); }, 12000);
+  nachDerWelle(() => { wilySteht().then(() => import("./stimme/bereitHalten1225.js")).then((m) => m.bereitHalten({ rolle: letzteRolleLesen() || role })).catch(() => {}); }, 12000);
 }
 export const UEBERSTEUERUNG_KEY = "v2:ma_schlank";
 

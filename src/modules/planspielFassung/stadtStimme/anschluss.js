@@ -9,7 +9,7 @@ import { stadtStimmeAn, stadtOhrDa } from "./schalter.js";
 /** Der Motor wohnt bei Wily (Teil « AssistentFrage », wie beim Tagesbericht) ; er kommt erst beim ersten Griff zum Mikrofon. */
 const OHR_WERK = () => Promise.all([import("../../assistent/components/AssistentFrage.jsx"), import("../../assistent/ohrServer.js"), import("../../assistent/stimme.js"), import("../../smart/speicher.js")]).then(([m, o, s, l]) => {
   const speicher = l.geraeteSpeicher();   // derselbe Speicher wie bei Wily : einmal erlaubt, gilt es hier wie dort
-  return { hoeren: m.diktierenGeraet, namenDerWelt: m.namenDerWelt, lesbar: m.gehoertLesbar, speicher, frageOffen: () => o.ohrFrageOffen(speicher), entscheiden: (ja) => { o.ohrEntscheiden(speicher, ja); s.dikatErlauben(speicher, true); } };
+  return { hoeren: m.diktierenGeraet, namenDerWelt: m.namenDerWelt, lesbar: m.gehoertLesbar, speicher, voll: () => (o.ohrVoll() ? o.OHR_VOLL_SATZ : ""), frageOffen: () => o.ohrFrageOffen(speicher), entscheiden: (ja) => { o.ohrEntscheiden(speicher, ja); s.dikatErlauben(speicher, true); } };
 });
 const MUND_WERK = () => Promise.all([import("../../assistent/stimme.js"), import("../../../lib/assistent/lesart.js")]).then(([s, l]) => ({ ...s, fuersOhr: l.fuersOhr }));
 
@@ -40,7 +40,7 @@ export function stadtStimmeAnschliessen({ rahmen, profil, fenster = window, an =
       if (l.aus || !gefragt) return ende("ende");
       l.d = w.hoeren({
         sprache: "de", darf: true, speicher: w.speicher || null, w: fenster, namen: () => namen(w.namenDerWelt),
-        onZustand: (z, mehr) => { if (z === "laedt") sag({ stand: "laedt", anteil: Math.max(0, Number((mehr || {}).anteil) || 0) }); else if (z === "hoert") sag({ stand: "hoert" }); else if (z === "denkt" || z === "genauer") sag({ stand: "denkt", ...((mehr || {}).text ? { text: mehr.text } : {}) }); },
+        onZustand: (z, mehr) => { if (z === "laedt") sag({ stand: "laedt", anteil: Math.max(0, Number((mehr || {}).anteil) || 0) }); else if (z === "hoert") sag({ stand: "hoert" }); else if (z === "denkt" || z === "genauer") sag({ stand: "denkt", ...((mehr || {}).text ? { text: mehr.text } : {}), ...(w.voll && w.voll() ? { hinweis: w.voll() } : {}) }); },
         onText: (t, endgueltig, mehr) => { const g = (x) => (w.lesbar ? w.lesbar(x) : x), wahl = endgueltig ? wahlAus(t, (mehr || {}).gleich) : null; sag({ stand: endgueltig ? "text" : "teil", text: endgueltig ? g(t) : t, ...(wahl ? { wahl: [...new Set(wahl.map(g))] } : {}) }); },
         onEnde: ende,
       });
