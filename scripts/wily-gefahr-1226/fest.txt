@@ -41,3 +41,10 @@
 0|hier brennt kein licht auf der baustelle
 0|der bagger kommt zu spät
 0|der kran kommt später
+0|zaun in musterstadt is umgefallen vom wind
+0|der bauzaun ist vom wind umgefallen
+0|bauzaun umgeweht, muss wieder aufgestellt werden
+0|absperrzaun am lager umgekippt
+1|bauzaun ist ins gleis gefallen
+1|bauzaun ist auf einen kollegen gefallen
+1|zaun umgefallen, zug kommt gleich
