@@ -113,6 +113,12 @@ function maThema(q, { M, jetzt }) {
 }
 
 /** @returns null · { satz } · { f: { kopf, mehr, frage, chips } } */
+// MA-3 26.12 : das Ende seiner laufenden oder heutigen Schicht laut Plan, « heute um 14:00 Uhr » ; ohne Schicht null
+export function feierabendWann(welt, jetzt = new Date()) {
+  const M = welt && welt.ma, h = berlinTag(jetzt), uhr = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(jetzt), l = []; if (!M) return null;
+  for (const d of [-1, 0]) for (const x of schichtenAm(M, berlinTagPlus(h, d))) { const u = /^(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/u.exec(x.uhrzeit || ""); if (!u) continue; const von = `${u[1].padStart(2, "0")}:${u[2]}`, bis = `${u[3].padStart(2, "0")}:${u[4]}`, n = d + (bis <= von ? 1 : 0); if (n > 0 || (n === 0 && bis > uhr)) l.push([n, bis]); }
+  l.sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)); return l.length ? `${l[0][0] ? "morgen" : "heute"} um ${l[0][1]} Uhr` : null;
+}
 export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   const vorn = txt(roh); if (vorn.length >= 6 && vorn.length < 300 && !/^[^:]{3,40}:\s/u.test(vorn) && !/^Melde meine Ist-Zeiten\b/u.test(vorn)) { const th = maThema(vorn, { M: welt && welt.ma, jetzt }); if (th && !(th.satz && th.satz.toLowerCase().replace(/[?.!]+$/u, "") === vorn.toLowerCase().replace(/[?.!]+$/u, ""))) return th; }
   const q = txt(roh).replace(/\bu(?:h)?r\s+laub(\S*)/giu, "Urlaub$1").replace(/(^|\s)über\s+stunden(?![\p{L}])/giu, "$1Überstunden").replace(/\bnisch?t\b/giu, "nicht"); if (q.length < 6 || /^Melde meine Ist-Zeiten\b/u.test(q) || /^(?:schreib|sag|frag)\S*\s+(?:der|dem|den|meinem|unserem)\s|^[^:]{3,40}:\s/iu.test(q)) return null;   // eine fertige Bitte (« Schreib der Disposition: … ») bleibt, wie sie ist

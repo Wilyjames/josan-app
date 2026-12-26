@@ -552,7 +552,7 @@
 {"schluessel":"ausstattung","satz":null,"kopf":"Küche, Internet oder Parkplatz einer Unterkunft führt die App nicht.","statt":"Ich kenne Plätze, Adresse, Entfernung, Preis und Vertrag."},
 {"schluessel":"zimmer","satz":"Wer hat ein Einzelzimmer?","kopf":"Wer mit wem ein Zimmer teilt, führt die App nicht.","statt":"Eingetragen ist das Haus. Frag mich: „Wer wohnt in den Unterkünften?“"},
 {"schluessel":"entfernung","satz":null,"kopf":"Eine Entfernung zur Baustelle rechne ich hier nicht aus.","statt":"Die Karte und die Wege zeigt die Seite Fahrgemeinschaft."},
-{"schluessel":"fahrtkosten","satz":null,"kopf":"Was die Fahrten kosten, führt die App nicht je Fahrt.","statt":"Gesparte Kilometer und Tankbelege kenne ich."},
+{"schluessel":"fahrtkosten","satz":null,"kopf":"Ob und wie Fahrten mit dem eigenen Auto bezahlt werden, führt die App nicht.","statt":"Das steht in deinem Arbeitsvertrag oder ist mit dem Büro abgemacht. Heb die Belege auf."},
 {"schluessel":"lnpruefer","satz":null,"kopf":"Wer einen Leistungsnachweis geprüft hat, sage ich hier nicht.","statt":"Den Stand sage ich dir. Wer etwas geändert hat, steht im Verlauf."},
 {"schluessel":"hochrechnung","satz":null,"kopf":"Eine Hochrechnung bis zum Jahresende rechnet die App nicht.","statt":"Was bis heute berechnet ist, sage ich dir. Frag mich: „Wie hoch ist der Umsatz in diesem Jahr?“"},
 {"schluessel":"lnspaet","satz":null,"kopf":"Wie viele Leistungsnachweise zu spät kamen, zählt die App nicht als Anteil.","statt":"Welche gerade fehlen und seit wann, sage ich dir. Frag mich: „Welche Leistungsnachweise fehlen?“"},
@@ -678,6 +678,10 @@
 {"schluessel":"fahrklasse","satz":null,"kopf":"Welche Führerscheinklasse ein Fahrzeug braucht, führt die App nicht.","statt":"Fahr nur, was in deinem Führerschein steht. Bist du nicht sicher, frag vorher den Fuhrpark."},
 {"schluessel":"lnunterschrift","satz":null,"kopf":"Den Leistungsnachweis unterschreibt der Kunde oder seine Aufsicht auf der Baustelle.","statt":"Wer das an dem Tag ist, steht nicht in deinem Plan. Frag den Sakra."},
 {"schluessel":"stundenpdf","satz":null,"kopf":"Eine Datei oder einen Ausdruck deiner Stunden mache ich hier nicht.","statt":"Du siehst deine Stunden im Bereich „Stunden“. Einen Stundennachweis auf Papier oder als PDF bekommst du vom Büro."},
+{"schluessel":"fremdnachweis","satz":null,"kopf":"Die Nachweise und Scheine von Kollegen siehst du hier nicht, nur deine eigenen.","statt":"Ohne gültigen Schein arbeitet niemand am Gleis. Sag es dem Sakra, bevor ihr anfangt."},
+{"schluessel":"tankstelle","satz":null,"kopf":"Welche Tankstellen deine Tankkarte nehmen, steht nicht in der App.","statt":"Der Fuhrpark kann es dir sagen."},
+{"schluessel":"buchpflicht","satz":null,"kopf":"Wann genau ein Eintrag im Bautagebuch Pflicht ist, steht nicht in der App.","statt":"Fällt eine Schicht aus, schreib den Grund kurz auf. Das hilft später bei Fragen des Kunden."},
+{"schluessel":"sperrzeit","satz":null,"kopf":"Welche Strecke wie lange gesperrt ist, steht nicht in deinem Plan.","statt":"Verlass dich nur auf die Sicherungsaufsicht vor Ort. Ins Gleis geht ihr erst, wenn sie es freigibt."},
 {"schluessel":"zufriedenheit","satz":null,"kopf":"Zufriedenheit und Stimmung misst die App nicht.","statt":"Reklamationen und offene Anträge sage ich dir."}
 ]
 }
